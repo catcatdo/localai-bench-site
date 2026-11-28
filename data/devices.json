@@ -1,0 +1,1655 @@
+[
+  {
+    "id": "m4-max-64gb",
+    "name": "M4 Max 64 GB",
+    "chip": "M4 Max",
+    "machine": "Mac Studio (2025)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 546,
+    "gpu_cores": 40,
+    "release_date": "2025-03-12",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/122211",
+    "release_source": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/"
+  },
+  {
+    "id": "m4-max-48gb",
+    "name": "M4 Max 48 GB",
+    "chip": "M4 Max",
+    "machine": "Mac Studio (2025)",
+    "platform": "apple",
+    "memory_gb": 48,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 546,
+    "gpu_cores": 40,
+    "release_date": "2025-03-12",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/122211",
+    "release_source": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/"
+  },
+  {
+    "id": "m4-max-128gb",
+    "name": "M4 Max 128 GB",
+    "chip": "M4 Max",
+    "machine": "Mac Studio (2025)",
+    "platform": "apple",
+    "memory_gb": 128,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 546,
+    "gpu_cores": 40,
+    "release_date": "2025-03-12",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/122211",
+    "release_source": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/"
+  },
+  {
+    "id": "m4-max-36gb",
+    "name": "M4 Max 36 GB",
+    "chip": "M4 Max",
+    "machine": "Mac Studio (2025)",
+    "platform": "apple",
+    "memory_gb": 36,
+    "memory_options_gb": [
+      36
+    ],
+    "bandwidth_gbs": 410,
+    "gpu_cores": 32,
+    "release_date": "2025-03-12",
+    "price_usd": 1999,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/122211",
+    "release_source": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/"
+  },
+  {
+    "id": "m3-ultra-96gb",
+    "name": "M3 Ultra 96 GB",
+    "chip": "M3 Ultra",
+    "machine": "Mac Studio (2025)",
+    "platform": "apple",
+    "memory_gb": 96,
+    "memory_options_gb": [
+      96
+    ],
+    "bandwidth_gbs": 819,
+    "gpu_cores": 60,
+    "release_date": "2025-03-12",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/122211",
+    "release_source": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/"
+  },
+  {
+    "id": "m3-ultra-256gb",
+    "name": "M3 Ultra 256 GB",
+    "chip": "M3 Ultra",
+    "machine": "Mac Studio (2025)",
+    "platform": "apple",
+    "memory_gb": 256,
+    "memory_options_gb": [
+      256,
+      512
+    ],
+    "bandwidth_gbs": 819,
+    "gpu_cores": 80,
+    "release_date": "2025-03-12",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/122211",
+    "release_source": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/"
+  },
+  {
+    "id": "m3-ultra-512gb",
+    "name": "M3 Ultra 512 GB",
+    "chip": "M3 Ultra",
+    "machine": "Mac Studio (2025)",
+    "platform": "apple",
+    "memory_gb": 512,
+    "memory_options_gb": [
+      256,
+      512
+    ],
+    "bandwidth_gbs": 819,
+    "gpu_cores": 80,
+    "release_date": "2025-03-12",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/122211",
+    "release_source": "https://www.apple.com/newsroom/2025/03/apple-unveils-new-mac-studio-the-most-powerful-mac-ever/",
+    "capacity_source": "https://www.apple.com/newsroom/2025/03/apple-reveals-m3-ultra-taking-apple-silicon-to-a-new-extreme/"
+  },
+  {
+    "id": "m1-8gb",
+    "name": "M1 8 GB",
+    "chip": "M1",
+    "machine": "Mac mini (2020)",
+    "platform": "apple",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8,
+      16
+    ],
+    "bandwidth_gbs": null,
+    "gpu_cores": 8,
+    "release_date": "2020-11",
+    "price_usd": 699,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/111894",
+    "release_source": "https://www.apple.com/newsroom/2020/11/introducing-the-next-generation-of-mac/",
+    "bandwidth_note": "Apple omits a bandwidth figure from this model's technical specifications."
+  },
+  {
+    "id": "m1-16gb",
+    "name": "M1 16 GB",
+    "chip": "M1",
+    "machine": "Mac mini (2020)",
+    "platform": "apple",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      8,
+      16
+    ],
+    "bandwidth_gbs": null,
+    "gpu_cores": 8,
+    "release_date": "2020-11",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111894",
+    "release_source": "https://www.apple.com/newsroom/2020/11/introducing-the-next-generation-of-mac/",
+    "bandwidth_note": "Apple omits a bandwidth figure from this model's technical specifications."
+  },
+  {
+    "id": "m1-pro-16gb",
+    "name": "M1 Pro 16 GB",
+    "chip": "M1 Pro",
+    "machine": "MacBook Pro (16-inch, 2021)",
+    "platform": "apple",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16,
+      32
+    ],
+    "bandwidth_gbs": 200,
+    "gpu_cores": 16,
+    "release_date": "2021-10-26",
+    "price_usd": 2499,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/111901",
+    "release_source": "https://www.apple.com/newsroom/2021/10/apple-unveils-game-changing-macbook-pro/"
+  },
+  {
+    "id": "m1-pro-32gb",
+    "name": "M1 Pro 32 GB",
+    "chip": "M1 Pro",
+    "machine": "MacBook Pro (16-inch, 2021)",
+    "platform": "apple",
+    "memory_gb": 32,
+    "memory_options_gb": [
+      16,
+      32
+    ],
+    "bandwidth_gbs": 200,
+    "gpu_cores": 16,
+    "release_date": "2021-10-26",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111901",
+    "release_source": "https://www.apple.com/newsroom/2021/10/apple-unveils-game-changing-macbook-pro/"
+  },
+  {
+    "id": "m1-max-32gb",
+    "name": "M1 Max 32 GB",
+    "chip": "M1 Max",
+    "machine": "MacBook Pro (16-inch, 2021)",
+    "platform": "apple",
+    "memory_gb": 32,
+    "memory_options_gb": [
+      32,
+      64
+    ],
+    "bandwidth_gbs": 400,
+    "gpu_cores": 32,
+    "release_date": "2021-10-26",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111901",
+    "release_source": "https://www.apple.com/newsroom/2021/10/apple-unveils-game-changing-macbook-pro/"
+  },
+  {
+    "id": "m1-max-64gb",
+    "name": "M1 Max 64 GB",
+    "chip": "M1 Max",
+    "machine": "MacBook Pro (16-inch, 2021)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      32,
+      64
+    ],
+    "bandwidth_gbs": 400,
+    "gpu_cores": 32,
+    "release_date": "2021-10-26",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111901",
+    "release_source": "https://www.apple.com/newsroom/2021/10/apple-unveils-game-changing-macbook-pro/"
+  },
+  {
+    "id": "m1-ultra-64gb",
+    "name": "M1 Ultra 64 GB",
+    "chip": "M1 Ultra",
+    "machine": "Mac Studio (2022)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      64,
+      128
+    ],
+    "bandwidth_gbs": 800,
+    "gpu_cores": 48,
+    "release_date": "2022-03-18",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111900",
+    "release_source": "https://www.apple.com/newsroom/2022/03/apple-unveils-all-new-mac-studio-and-studio-display/"
+  },
+  {
+    "id": "m1-ultra-128gb",
+    "name": "M1 Ultra 128 GB",
+    "chip": "M1 Ultra",
+    "machine": "Mac Studio (2022)",
+    "platform": "apple",
+    "memory_gb": 128,
+    "memory_options_gb": [
+      64,
+      128
+    ],
+    "bandwidth_gbs": 800,
+    "gpu_cores": 48,
+    "release_date": "2022-03-18",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111900",
+    "release_source": "https://www.apple.com/newsroom/2022/03/apple-unveils-all-new-mac-studio-and-studio-display/"
+  },
+  {
+    "id": "m2-8gb",
+    "name": "M2 8 GB",
+    "chip": "M2",
+    "machine": "Mac mini (2023)",
+    "platform": "apple",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8,
+      16,
+      24
+    ],
+    "bandwidth_gbs": 100,
+    "gpu_cores": 10,
+    "release_date": "2023-01-24",
+    "price_usd": 599,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/111837",
+    "release_source": "https://www.apple.com/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever/"
+  },
+  {
+    "id": "m2-16gb",
+    "name": "M2 16 GB",
+    "chip": "M2",
+    "machine": "Mac mini (2023)",
+    "platform": "apple",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      8,
+      16,
+      24
+    ],
+    "bandwidth_gbs": 100,
+    "gpu_cores": 10,
+    "release_date": "2023-01-24",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111837",
+    "release_source": "https://www.apple.com/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever/"
+  },
+  {
+    "id": "m2-24gb",
+    "name": "M2 24 GB",
+    "chip": "M2",
+    "machine": "Mac mini (2023)",
+    "platform": "apple",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      8,
+      16,
+      24
+    ],
+    "bandwidth_gbs": 100,
+    "gpu_cores": 10,
+    "release_date": "2023-01-24",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111837",
+    "release_source": "https://www.apple.com/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever/"
+  },
+  {
+    "id": "m2-pro-16gb",
+    "name": "M2 Pro 16 GB",
+    "chip": "M2 Pro",
+    "machine": "Mac mini (2023)",
+    "platform": "apple",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16,
+      32
+    ],
+    "bandwidth_gbs": 200,
+    "gpu_cores": 16,
+    "release_date": "2023-01-24",
+    "price_usd": 1299,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/111837",
+    "release_source": "https://www.apple.com/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever/"
+  },
+  {
+    "id": "m2-pro-32gb",
+    "name": "M2 Pro 32 GB",
+    "chip": "M2 Pro",
+    "machine": "Mac mini (2023)",
+    "platform": "apple",
+    "memory_gb": 32,
+    "memory_options_gb": [
+      16,
+      32
+    ],
+    "bandwidth_gbs": 200,
+    "gpu_cores": 16,
+    "release_date": "2023-01-24",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111837",
+    "release_source": "https://www.apple.com/newsroom/2023/01/apple-introduces-new-mac-mini-with-m2-and-m2-pro-more-powerful-capable-and-versatile-than-ever/"
+  },
+  {
+    "id": "m2-max-32gb",
+    "name": "M2 Max 32 GB",
+    "chip": "M2 Max",
+    "machine": "Mac Studio (2023)",
+    "platform": "apple",
+    "memory_gb": 32,
+    "memory_options_gb": [
+      32,
+      64
+    ],
+    "bandwidth_gbs": 400,
+    "gpu_cores": 30,
+    "release_date": "2023-06-13",
+    "price_usd": 1999,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/111835",
+    "release_source": "https://www.apple.com/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/"
+  },
+  {
+    "id": "m2-max-64gb",
+    "name": "M2 Max 64 GB",
+    "chip": "M2 Max",
+    "machine": "Mac Studio (2023)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      32,
+      64
+    ],
+    "bandwidth_gbs": 400,
+    "gpu_cores": 30,
+    "release_date": "2023-06-13",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111835",
+    "release_source": "https://www.apple.com/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/"
+  },
+  {
+    "id": "m2-max-96gb",
+    "name": "M2 Max 96 GB",
+    "chip": "M2 Max",
+    "machine": "Mac Studio (2023)",
+    "platform": "apple",
+    "memory_gb": 96,
+    "memory_options_gb": [
+      96
+    ],
+    "bandwidth_gbs": 400,
+    "gpu_cores": 38,
+    "release_date": "2023-06-13",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111835",
+    "release_source": "https://www.apple.com/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/"
+  },
+  {
+    "id": "m2-ultra-64gb",
+    "name": "M2 Ultra 64 GB",
+    "chip": "M2 Ultra",
+    "machine": "Mac Studio (2023)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      64,
+      128,
+      192
+    ],
+    "bandwidth_gbs": 800,
+    "gpu_cores": 60,
+    "release_date": "2023-06-13",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111835",
+    "release_source": "https://www.apple.com/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/"
+  },
+  {
+    "id": "m2-ultra-128gb",
+    "name": "M2 Ultra 128 GB",
+    "chip": "M2 Ultra",
+    "machine": "Mac Studio (2023)",
+    "platform": "apple",
+    "memory_gb": 128,
+    "memory_options_gb": [
+      64,
+      128,
+      192
+    ],
+    "bandwidth_gbs": 800,
+    "gpu_cores": 60,
+    "release_date": "2023-06-13",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111835",
+    "release_source": "https://www.apple.com/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/"
+  },
+  {
+    "id": "m2-ultra-192gb",
+    "name": "M2 Ultra 192 GB",
+    "chip": "M2 Ultra",
+    "machine": "Mac Studio (2023)",
+    "platform": "apple",
+    "memory_gb": 192,
+    "memory_options_gb": [
+      64,
+      128,
+      192
+    ],
+    "bandwidth_gbs": 800,
+    "gpu_cores": 60,
+    "release_date": "2023-06-13",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/111835",
+    "release_source": "https://www.apple.com/newsroom/2023/06/apple-unveils-new-mac-studio-and-brings-apple-silicon-to-mac-pro/"
+  },
+  {
+    "id": "m3-8gb",
+    "name": "M3 8 GB",
+    "chip": "M3",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8,
+      16,
+      24
+    ],
+    "bandwidth_gbs": 100,
+    "gpu_cores": 10,
+    "release_date": "2023-11-07",
+    "price_usd": 1599,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/117735",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-16gb",
+    "name": "M3 16 GB",
+    "chip": "M3",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      8,
+      16,
+      24
+    ],
+    "bandwidth_gbs": 100,
+    "gpu_cores": 10,
+    "release_date": "2023-11-07",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/117735",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-24gb",
+    "name": "M3 24 GB",
+    "chip": "M3",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      8,
+      16,
+      24
+    ],
+    "bandwidth_gbs": 100,
+    "gpu_cores": 10,
+    "release_date": "2023-11-07",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/117735",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-pro-18gb",
+    "name": "M3 Pro 18 GB",
+    "chip": "M3 Pro",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 18,
+    "memory_options_gb": [
+      18,
+      36
+    ],
+    "bandwidth_gbs": 150,
+    "gpu_cores": 14,
+    "release_date": "2023-11-07",
+    "price_usd": 1999,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/117736",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-pro-36gb",
+    "name": "M3 Pro 36 GB",
+    "chip": "M3 Pro",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 36,
+    "memory_options_gb": [
+      18,
+      36
+    ],
+    "bandwidth_gbs": 150,
+    "gpu_cores": 14,
+    "release_date": "2023-11-07",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/117736",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-max-36gb",
+    "name": "M3 Max 36 GB",
+    "chip": "M3 Max",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 36,
+    "memory_options_gb": [
+      36,
+      96
+    ],
+    "bandwidth_gbs": 300,
+    "gpu_cores": 30,
+    "release_date": "2023-11-07",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/117736",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-max-96gb",
+    "name": "M3 Max 96 GB",
+    "chip": "M3 Max",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 96,
+    "memory_options_gb": [
+      36,
+      96
+    ],
+    "bandwidth_gbs": 300,
+    "gpu_cores": 30,
+    "release_date": "2023-11-07",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/117736",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-max-48gb",
+    "name": "M3 Max 48 GB",
+    "chip": "M3 Max",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 48,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 400,
+    "gpu_cores": 40,
+    "release_date": "2023-11-07",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/117736",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-max-64gb",
+    "name": "M3 Max 64 GB",
+    "chip": "M3 Max",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 400,
+    "gpu_cores": 40,
+    "release_date": "2023-11-07",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/117736",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m3-max-128gb",
+    "name": "M3 Max 128 GB",
+    "chip": "M3 Max",
+    "machine": "MacBook Pro (14-inch, 2023)",
+    "platform": "apple",
+    "memory_gb": 128,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 400,
+    "gpu_cores": 40,
+    "release_date": "2023-11-07",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/117736",
+    "release_source": "https://www.apple.com/newsroom/2023/10/apple-unveils-new-macbook-pro-featuring-m3-chips/"
+  },
+  {
+    "id": "m4-16gb",
+    "name": "M4 16 GB",
+    "chip": "M4",
+    "machine": "Mac mini (2024)",
+    "platform": "apple",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16,
+      24,
+      32
+    ],
+    "bandwidth_gbs": 120,
+    "gpu_cores": 10,
+    "release_date": "2024-11-08",
+    "price_usd": 599,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/121555",
+    "release_source": "https://www.apple.com/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/"
+  },
+  {
+    "id": "m4-24gb",
+    "name": "M4 24 GB",
+    "chip": "M4",
+    "machine": "Mac mini (2024)",
+    "platform": "apple",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      16,
+      24,
+      32
+    ],
+    "bandwidth_gbs": 120,
+    "gpu_cores": 10,
+    "release_date": "2024-11-08",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/121555",
+    "release_source": "https://www.apple.com/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/"
+  },
+  {
+    "id": "m4-32gb",
+    "name": "M4 32 GB",
+    "chip": "M4",
+    "machine": "Mac mini (2024)",
+    "platform": "apple",
+    "memory_gb": 32,
+    "memory_options_gb": [
+      16,
+      24,
+      32
+    ],
+    "bandwidth_gbs": 120,
+    "gpu_cores": 10,
+    "release_date": "2024-11-08",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/121555",
+    "release_source": "https://www.apple.com/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/"
+  },
+  {
+    "id": "m4-pro-24gb",
+    "name": "M4 Pro 24 GB",
+    "chip": "M4 Pro",
+    "machine": "Mac mini (2024)",
+    "platform": "apple",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      24,
+      48,
+      64
+    ],
+    "bandwidth_gbs": 273,
+    "gpu_cores": 16,
+    "release_date": "2024-11-08",
+    "price_usd": 1399,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/121555",
+    "release_source": "https://www.apple.com/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/"
+  },
+  {
+    "id": "m4-pro-48gb",
+    "name": "M4 Pro 48 GB",
+    "chip": "M4 Pro",
+    "machine": "Mac mini (2024)",
+    "platform": "apple",
+    "memory_gb": 48,
+    "memory_options_gb": [
+      24,
+      48,
+      64
+    ],
+    "bandwidth_gbs": 273,
+    "gpu_cores": 16,
+    "release_date": "2024-11-08",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/121555",
+    "release_source": "https://www.apple.com/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/"
+  },
+  {
+    "id": "m4-pro-64gb",
+    "name": "M4 Pro 64 GB",
+    "chip": "M4 Pro",
+    "machine": "Mac mini (2024)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      24,
+      48,
+      64
+    ],
+    "bandwidth_gbs": 273,
+    "gpu_cores": 16,
+    "release_date": "2024-11-08",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/121555",
+    "release_source": "https://www.apple.com/newsroom/2024/10/apples-new-mac-mini-is-more-mighty-more-mini-and-built-for-apple-intelligence/"
+  },
+  {
+    "id": "m5-16gb",
+    "name": "M5 16 GB",
+    "chip": "M5",
+    "machine": "MacBook Pro (14-inch, 2025)",
+    "platform": "apple",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16,
+      24,
+      32
+    ],
+    "bandwidth_gbs": 153,
+    "gpu_cores": 10,
+    "release_date": "2025-10-22",
+    "price_usd": 1599,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/125405",
+    "release_source": "https://www.apple.com/newsroom/2025/10/apple-unveils-new-14-inch-macbook-pro-powered-by-the-m5-chip/"
+  },
+  {
+    "id": "m5-24gb",
+    "name": "M5 24 GB",
+    "chip": "M5",
+    "machine": "MacBook Pro (14-inch, 2025)",
+    "platform": "apple",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      16,
+      24,
+      32
+    ],
+    "bandwidth_gbs": 153,
+    "gpu_cores": 10,
+    "release_date": "2025-10-22",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/125405",
+    "release_source": "https://www.apple.com/newsroom/2025/10/apple-unveils-new-14-inch-macbook-pro-powered-by-the-m5-chip/"
+  },
+  {
+    "id": "m5-32gb",
+    "name": "M5 32 GB",
+    "chip": "M5",
+    "machine": "MacBook Pro (14-inch, 2025)",
+    "platform": "apple",
+    "memory_gb": 32,
+    "memory_options_gb": [
+      16,
+      24,
+      32
+    ],
+    "bandwidth_gbs": 153,
+    "gpu_cores": 10,
+    "release_date": "2025-10-22",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/125405",
+    "release_source": "https://www.apple.com/newsroom/2025/10/apple-unveils-new-14-inch-macbook-pro-powered-by-the-m5-chip/"
+  },
+  {
+    "id": "m5-pro-24gb",
+    "name": "M5 Pro 24 GB",
+    "chip": "M5 Pro",
+    "machine": "MacBook Pro (16-inch, 2026)",
+    "platform": "apple",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      24,
+      48,
+      64
+    ],
+    "bandwidth_gbs": 307,
+    "gpu_cores": 20,
+    "release_date": "2026-03-11",
+    "price_usd": 2699,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/126319",
+    "release_source": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+  },
+  {
+    "id": "m5-pro-48gb",
+    "name": "M5 Pro 48 GB",
+    "chip": "M5 Pro",
+    "machine": "MacBook Pro (16-inch, 2026)",
+    "platform": "apple",
+    "memory_gb": 48,
+    "memory_options_gb": [
+      24,
+      48,
+      64
+    ],
+    "bandwidth_gbs": 307,
+    "gpu_cores": 20,
+    "release_date": "2026-03-11",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/126319",
+    "release_source": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+  },
+  {
+    "id": "m5-pro-64gb",
+    "name": "M5 Pro 64 GB",
+    "chip": "M5 Pro",
+    "machine": "MacBook Pro (16-inch, 2026)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      24,
+      48,
+      64
+    ],
+    "bandwidth_gbs": 307,
+    "gpu_cores": 20,
+    "release_date": "2026-03-11",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/126319",
+    "release_source": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+  },
+  {
+    "id": "m5-max-36gb",
+    "name": "M5 Max 36 GB",
+    "chip": "M5 Max",
+    "machine": "MacBook Pro (16-inch, 2026)",
+    "platform": "apple",
+    "memory_gb": 36,
+    "memory_options_gb": [
+      36
+    ],
+    "bandwidth_gbs": 460,
+    "gpu_cores": 32,
+    "release_date": "2026-03-11",
+    "price_usd": 3899,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/126319",
+    "release_source": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+  },
+  {
+    "id": "m5-max-48gb",
+    "name": "M5 Max 48 GB",
+    "chip": "M5 Max",
+    "machine": "MacBook Pro (16-inch, 2026)",
+    "platform": "apple",
+    "memory_gb": 48,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 614,
+    "gpu_cores": 40,
+    "release_date": "2026-03-11",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/126319",
+    "release_source": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+  },
+  {
+    "id": "m5-max-64gb",
+    "name": "M5 Max 64 GB",
+    "chip": "M5 Max",
+    "machine": "MacBook Pro (16-inch, 2026)",
+    "platform": "apple",
+    "memory_gb": 64,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 614,
+    "gpu_cores": 40,
+    "release_date": "2026-03-11",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/126319",
+    "release_source": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+  },
+  {
+    "id": "m5-max-128gb",
+    "name": "M5 Max 128 GB",
+    "chip": "M5 Max",
+    "machine": "MacBook Pro (16-inch, 2026)",
+    "platform": "apple",
+    "memory_gb": 128,
+    "memory_options_gb": [
+      48,
+      64,
+      128
+    ],
+    "bandwidth_gbs": 614,
+    "gpu_cores": 40,
+    "release_date": "2026-03-11",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/126319",
+    "release_source": "https://www.apple.com/newsroom/2026/03/apple-introduces-macbook-pro-with-all-new-m5-pro-and-m5-max/"
+  },
+  {
+    "id": "m5-ultra-96gb",
+    "name": "M5 Ultra 96 GB",
+    "chip": "M5 Ultra",
+    "machine": "Mac Studio (2026)",
+    "platform": "apple",
+    "memory_gb": 96,
+    "memory_options_gb": [
+      96
+    ],
+    "bandwidth_gbs": 1200,
+    "gpu_cores": 64,
+    "release_date": "2026-09-22",
+    "price_usd": 5499,
+    "price_basis": "U.S. launch starting price for this base Mac configuration, before tax.",
+    "source": "https://support.apple.com/en-us/128107",
+    "release_source": "https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/"
+  },
+  {
+    "id": "m5-ultra-256gb",
+    "name": "M5 Ultra 256 GB",
+    "chip": "M5 Ultra",
+    "machine": "Mac Studio (2026)",
+    "platform": "apple",
+    "memory_gb": 256,
+    "memory_options_gb": [
+      256,
+      512
+    ],
+    "bandwidth_gbs": 1200,
+    "gpu_cores": 80,
+    "release_date": "2026-09-22",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/128107",
+    "release_source": "https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/"
+  },
+  {
+    "id": "m5-ultra-512gb",
+    "name": "M5 Ultra 512 GB",
+    "chip": "M5 Ultra",
+    "machine": "Mac Studio (2026)",
+    "platform": "apple",
+    "memory_gb": 512,
+    "memory_options_gb": [
+      256,
+      512
+    ],
+    "bandwidth_gbs": 1200,
+    "gpu_cores": 80,
+    "release_date": "2026-10",
+    "price_usd": null,
+    "price_basis": null,
+    "source": "https://support.apple.com/en-us/128107",
+    "release_source": "https://www.apple.com/newsroom/2026/08/apple-introduces-new-mac-studio-with-m5-max-and-m5-ultra/"
+  },
+  {
+    "id": "rtx-3060-12gb",
+    "name": "RTX 3060 12 GB",
+    "chip": "RTX 3060",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 12,
+    "memory_options_gb": [
+      12
+    ],
+    "bandwidth_gbs": 360,
+    "gpu_cores": null,
+    "cuda_cores": 3584,
+    "release_date": "2021-02-25",
+    "price_usd": 329,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3060-out-now/",
+    "price_source": "https://nvidianews.nvidia.com/news/nvidia-introduces-geforce-rtx-3060-next-generation-of-the-worlds-most-popular-gpu",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/rtx-3060-12gb-dual-fan-brochure.pdf"
+  },
+  {
+    "id": "rtx-3060-ti-8gb",
+    "name": "RTX 3060 Ti 8 GB",
+    "chip": "RTX 3060 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8
+    ],
+    "bandwidth_gbs": 448,
+    "gpu_cores": null,
+    "cuda_cores": 4864,
+    "release_date": "2020-12-02",
+    "price_usd": 399,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://nvidianews.nvidia.com/news/nvidia-debuts-geforce-rtx-3060-family-for-the-holidays",
+    "memory_type": "GDDR6",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/pny-geforce-rtx-3060ti-df-lhr-b.pdf"
+  },
+  {
+    "id": "rtx-3070-8gb",
+    "name": "RTX 3070 8 GB",
+    "chip": "RTX 3070",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8
+    ],
+    "bandwidth_gbs": 448,
+    "gpu_cores": null,
+    "cuda_cores": 5888,
+    "release_date": "2020-10-29",
+    "price_usd": 499,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3070-available-october-29/",
+    "bandwidth_source": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/GeForce%20Graphics/English/Consumer-GeForce-Linecard-03-07-23.pdf"
+  },
+  {
+    "id": "rtx-3070-ti-8gb",
+    "name": "RTX 3070 Ti 8 GB",
+    "chip": "RTX 3070 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8
+    ],
+    "bandwidth_gbs": 608,
+    "gpu_cores": null,
+    "cuda_cores": 6144,
+    "release_date": "2021-06-10",
+    "price_usd": 599,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/rtx-3080-ti-3070-ti-graphics-cards/",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-06-21-23.pdf"
+  },
+  {
+    "id": "rtx-3080-10gb",
+    "name": "RTX 3080 10 GB",
+    "chip": "RTX 3080",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 10,
+    "memory_options_gb": [
+      10
+    ],
+    "bandwidth_gbs": 760,
+    "gpu_cores": null,
+    "cuda_cores": 8704,
+    "release_date": "2020-09-17",
+    "price_usd": 699,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/introducing-rtx-30-series-graphics-cards/",
+    "bandwidth_source": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/GeForce%20Graphics/English/Consumer-GeForce-Linecard-03-07-23.pdf"
+  },
+  {
+    "id": "rtx-3080-ti-12gb",
+    "name": "RTX 3080 Ti 12 GB",
+    "chip": "RTX 3080 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 12,
+    "memory_options_gb": [
+      12
+    ],
+    "bandwidth_gbs": 912,
+    "gpu_cores": null,
+    "cuda_cores": 10240,
+    "release_date": "2021-06-03",
+    "price_usd": 1199,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/rtx-3080-ti-3070-ti-graphics-cards/",
+    "bandwidth_source": "https://www.pny.com/geforce-rtx-3080-ti-uprising"
+  },
+  {
+    "id": "rtx-3090-24gb",
+    "name": "RTX 3090 24 GB",
+    "chip": "RTX 3090",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      24
+    ],
+    "bandwidth_gbs": 936,
+    "gpu_cores": null,
+    "cuda_cores": 10496,
+    "release_date": "2020-09-24",
+    "price_usd": 1499,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/introducing-rtx-30-series-graphics-cards/",
+    "bandwidth_source": "https://www.pny.com/File%20Library/Company/Support/Product%20Brochures/GeForce%20Graphics/English/Consumer-GeForce-Linecard-03-07-23.pdf"
+  },
+  {
+    "id": "rtx-3090-ti-24gb",
+    "name": "RTX 3090 Ti 24 GB",
+    "chip": "RTX 3090 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      24
+    ],
+    "bandwidth_gbs": 1008,
+    "gpu_cores": null,
+    "cuda_cores": 10752,
+    "release_date": "2022-03-29",
+    "price_usd": 1999,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-3090-ti-out-now/",
+    "bandwidth_source": "https://www.pny.com/geforce-rtx-3090ti-xlr8-gaming-uprising-epic-x-rgb-triple-fan"
+  },
+  {
+    "id": "rtx-4060-8gb",
+    "name": "RTX 4060 8 GB",
+    "chip": "RTX 4060",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8
+    ],
+    "bandwidth_gbs": 272,
+    "gpu_cores": null,
+    "cuda_cores": 3072,
+    "release_date": "2023-06-29",
+    "price_usd": 299,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/rtx-4060-stranded-alien-dawn-dlss-released/",
+    "price_source": "https://nvidianews.nvidia.com/news/geforce-rtx-4060-family-is-here-nvidias-revolutionary-ada-lovelace-architecture-comes-to-core-gamers-everywhere-starting-at-299",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-4060-ti-8gb",
+    "name": "RTX 4060 Ti 8 GB",
+    "chip": "RTX 4060 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8,
+      16
+    ],
+    "bandwidth_gbs": 288,
+    "gpu_cores": null,
+    "cuda_cores": 4352,
+    "release_date": "2023-05-24",
+    "price_usd": 399,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://nvidianews.nvidia.com/news/geforce-rtx-4060-family-is-here-nvidias-revolutionary-ada-lovelace-architecture-comes-to-core-gamers-everywhere-starting-at-299",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-4060-ti-16gb",
+    "name": "RTX 4060 Ti 16 GB",
+    "chip": "RTX 4060 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      8,
+      16
+    ],
+    "bandwidth_gbs": 288,
+    "gpu_cores": null,
+    "cuda_cores": 4352,
+    "release_date": "2023-07",
+    "price_usd": 499,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://nvidianews.nvidia.com/news/geforce-rtx-4060-family-is-here-nvidias-revolutionary-ada-lovelace-architecture-comes-to-core-gamers-everywhere-starting-at-299",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-4070-12gb",
+    "name": "RTX 4070 12 GB",
+    "chip": "RTX 4070",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 12,
+    "memory_options_gb": [
+      12
+    ],
+    "bandwidth_gbs": 504,
+    "gpu_cores": null,
+    "cuda_cores": 5888,
+    "release_date": "2023-04-13",
+    "price_usd": 599,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4070/",
+    "memory_type": "GDDR6X",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-4070-super-12gb",
+    "name": "RTX 4070 SUPER 12 GB",
+    "chip": "RTX 4070 SUPER",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 12,
+    "memory_options_gb": [
+      12
+    ],
+    "bandwidth_gbs": 504,
+    "gpu_cores": null,
+    "cuda_cores": 7168,
+    "release_date": "2024-01-17",
+    "price_usd": 599,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4080-4070-ti-4070-super-gpu/",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-4070-ti-12gb",
+    "name": "RTX 4070 Ti 12 GB",
+    "chip": "RTX 4070 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 12,
+    "memory_options_gb": [
+      12
+    ],
+    "bandwidth_gbs": 504,
+    "gpu_cores": null,
+    "cuda_cores": 7680,
+    "release_date": "2023-01-05",
+    "price_usd": 799,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4070-ti/",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-4070-ti-super-16gb",
+    "name": "RTX 4070 Ti SUPER 16 GB",
+    "chip": "RTX 4070 Ti SUPER",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16
+    ],
+    "bandwidth_gbs": 672,
+    "gpu_cores": null,
+    "cuda_cores": 8448,
+    "release_date": "2024-01-24",
+    "price_usd": 799,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4080-4070-ti-4070-super-gpu/",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-4080-16gb",
+    "name": "RTX 4080 16 GB",
+    "chip": "RTX 4080",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16
+    ],
+    "bandwidth_gbs": 716.8,
+    "gpu_cores": null,
+    "cuda_cores": 9728,
+    "release_date": "2022-11-16",
+    "price_usd": 1199,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4080-out-now/",
+    "price_source": "https://nvidianews.nvidia.com/news/nvidia-delivers-quantum-leap-in-performance-introduces-new-era-of-neural-rendering-with-geforce-rtx-40-series",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-4080-super-16gb",
+    "name": "RTX 4080 SUPER 16 GB",
+    "chip": "RTX 4080 SUPER",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16
+    ],
+    "bandwidth_gbs": 736,
+    "gpu_cores": null,
+    "cuda_cores": 10240,
+    "release_date": "2024-01-31",
+    "price_usd": 999,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-4080-4070-ti-4070-super-gpu/",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/pny-geforce-rtx-4080-super-16gb-led-oc.pdf"
+  },
+  {
+    "id": "rtx-4090-24gb",
+    "name": "RTX 4090 24 GB",
+    "chip": "RTX 4090",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      24
+    ],
+    "bandwidth_gbs": 1008,
+    "gpu_cores": null,
+    "cuda_cores": 16384,
+    "release_date": "2022-10-12",
+    "price_usd": 1599,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://nvidianews.nvidia.com/news/nvidia-delivers-quantum-leap-in-performance-introduces-new-era-of-neural-rendering-with-geforce-rtx-40-series",
+    "bandwidth_source": "https://www.pny.com/file%20library/company/support/product%20brochures/geforce%20graphics/english/consumer-geforce-linecard-01-08-24.pdf"
+  },
+  {
+    "id": "rtx-5060-8gb",
+    "name": "RTX 5060 8 GB",
+    "chip": "RTX 5060",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8
+    ],
+    "bandwidth_gbs": 448,
+    "gpu_cores": null,
+    "cuda_cores": 3840,
+    "release_date": "2025-05-19",
+    "price_usd": 299,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/even-more-dlss-4-multi-frame-gen-games-and-updates-released/"
+  },
+  {
+    "id": "rtx-5060-ti-8gb",
+    "name": "RTX 5060 Ti 8 GB",
+    "chip": "RTX 5060 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 8,
+    "memory_options_gb": [
+      8,
+      16
+    ],
+    "bandwidth_gbs": 448,
+    "gpu_cores": null,
+    "cuda_cores": 4608,
+    "release_date": "2025-04-16",
+    "price_usd": 379,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Blackwell-GeForce-RTX-Arrives-for-Every-Gamer-Starting-at-299/default.aspx"
+  },
+  {
+    "id": "rtx-5060-ti-16gb",
+    "name": "RTX 5060 Ti 16 GB",
+    "chip": "RTX 5060 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      8,
+      16
+    ],
+    "bandwidth_gbs": 448,
+    "gpu_cores": null,
+    "cuda_cores": 4608,
+    "release_date": "2025-04-16",
+    "price_usd": 429,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Blackwell-GeForce-RTX-Arrives-for-Every-Gamer-Starting-at-299/default.aspx"
+  },
+  {
+    "id": "rtx-5070-12gb",
+    "name": "RTX 5070 12 GB",
+    "chip": "RTX 5070",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 12,
+    "memory_options_gb": [
+      12
+    ],
+    "bandwidth_gbs": 672,
+    "gpu_cores": null,
+    "cuda_cores": 6144,
+    "release_date": "2025-03-05",
+    "price_usd": 549,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/geforce-rtx-5070-game-ready-driver/",
+    "price_source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics"
+  },
+  {
+    "id": "rtx-5070-ti-16gb",
+    "name": "RTX 5070 Ti 16 GB",
+    "chip": "RTX 5070 Ti",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16
+    ],
+    "bandwidth_gbs": 896,
+    "gpu_cores": null,
+    "cuda_cores": 8960,
+    "release_date": "2025-02-20",
+    "price_usd": 749,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://www.nvidia.com/en-us/geforce/news/rtx-5070-ti-out-now/",
+    "price_source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics"
+  },
+  {
+    "id": "rtx-5080-16gb",
+    "name": "RTX 5080 16 GB",
+    "chip": "RTX 5080",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16
+    ],
+    "bandwidth_gbs": 960,
+    "gpu_cores": null,
+    "cuda_cores": 10752,
+    "release_date": "2025-01-30",
+    "price_usd": 999,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics"
+  },
+  {
+    "id": "rtx-5090-32gb",
+    "name": "RTX 5090 32 GB",
+    "chip": "RTX 5090",
+    "machine": "GeForce desktop graphics card",
+    "platform": "nvidia",
+    "memory_gb": 32,
+    "memory_options_gb": [
+      32
+    ],
+    "bandwidth_gbs": 1792,
+    "gpu_cores": null,
+    "cuda_cores": 21760,
+    "release_date": "2025-01-30",
+    "price_usd": 1999,
+    "price_basis": "U.S. launch starting price for the graphics card, before tax.",
+    "source": "https://www.nvidia.com/en-us/geforce/graphics-cards/compare/",
+    "release_source": "https://nvidianews.nvidia.com/news/nvidia-blackwell-geforce-rtx-50-series-opens-new-world-of-ai-computer-graphics"
+  },
+  {
+    "id": "rx-7900-xt-20gb",
+    "name": "RX 7900 XT 20 GB",
+    "chip": "RX 7900 XT",
+    "machine": "Radeon desktop graphics card",
+    "platform": "amd",
+    "memory_gb": 20,
+    "memory_options_gb": [
+      20
+    ],
+    "bandwidth_gbs": 800,
+    "gpu_cores": null,
+    "compute_units": 84,
+    "release_date": "2022-12-13",
+    "price_usd": 899,
+    "price_basis": "U.S. suggested launch price for the graphics card, before tax.",
+    "source": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xt.html",
+    "release_source": "https://www.amd.com/en/newsroom/press-releases/2022-11-3-amd-unveils-world-s-most-advanced-gaming-graphics-.html"
+  },
+  {
+    "id": "rx-7900-xtx-24gb",
+    "name": "RX 7900 XTX 24 GB",
+    "chip": "RX 7900 XTX",
+    "machine": "Radeon desktop graphics card",
+    "platform": "amd",
+    "memory_gb": 24,
+    "memory_options_gb": [
+      24
+    ],
+    "bandwidth_gbs": 960,
+    "gpu_cores": null,
+    "compute_units": 96,
+    "release_date": "2022-12-13",
+    "price_usd": 999,
+    "price_basis": "U.S. suggested launch price for the graphics card, before tax.",
+    "source": "https://www.amd.com/en/products/graphics/desktops/radeon/7000-series/amd-radeon-rx-7900xtx.html",
+    "release_source": "https://www.amd.com/en/newsroom/press-releases/2022-11-3-amd-unveils-world-s-most-advanced-gaming-graphics-.html"
+  },
+  {
+    "id": "rx-9070-16gb",
+    "name": "RX 9070 16 GB",
+    "chip": "RX 9070",
+    "machine": "Radeon desktop graphics card",
+    "platform": "amd",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16
+    ],
+    "bandwidth_gbs": 640,
+    "gpu_cores": null,
+    "compute_units": 56,
+    "release_date": "2025-03-06",
+    "price_usd": 549,
+    "price_basis": "U.S. suggested launch price for the graphics card, before tax.",
+    "source": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070.html",
+    "release_source": "https://ir.amd.com/news-events/press-releases/detail/1238/amd-unveils-next-generation-amd-rdna-4-architecture-with-the-launch-of-amd-radeon-rx-9000-series-graphics-cards"
+  },
+  {
+    "id": "rx-9070-xt-16gb",
+    "name": "RX 9070 XT 16 GB",
+    "chip": "RX 9070 XT",
+    "machine": "Radeon desktop graphics card",
+    "platform": "amd",
+    "memory_gb": 16,
+    "memory_options_gb": [
+      16
+    ],
+    "bandwidth_gbs": 640,
+    "gpu_cores": null,
+    "compute_units": 64,
+    "release_date": "2025-03-06",
+    "price_usd": 599,
+    "price_basis": "U.S. suggested launch price for the graphics card, before tax.",
+    "source": "https://www.amd.com/en/products/graphics/desktops/radeon/9000-series/amd-radeon-rx-9070xt.html",
+    "release_source": "https://ir.amd.com/news-events/press-releases/detail/1238/amd-unveils-next-generation-amd-rdna-4-architecture-with-the-launch-of-amd-radeon-rx-9000-series-graphics-cards"
+  }
+]

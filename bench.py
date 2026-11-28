@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""Run one isolated, independently attributable benchmark at a time."""
+import argparse
+import fcntl
+import importlib
+import json
+import logging
+import os
+import re
+import shutil
+import statistics
+import subprocess
+import time
+import uuid
+from datetime import datetime, timezone
+from pathlib import Path
+
+import yaml
+
+from backends.common import Busy, CACHE, ROOT, checkpoint, hardware, oom_error, thermal
+from export import atomic, export, key
+
+RESULTS = ROOT / "results"
+METRICS = ("prompt_tps", "gen_tps", "ttft_ms", "load_time_s", "peak_memory_gb", "avg_power_w")
+PROTOCOL = 1
+
+
+def idle():
+    while True:
+        try:
+            checkpoint()
+            return
+        except Busy as exc:
+            logging.info("Paused: %s", exc)
+            time.sleep(15)
+
+
+def reconcile():
+    """A durable raw record can reconstruct the journal after any interruption."""
+    raw = [json.loads(p.read_text())["record"] for p in (RESULTS / "raw").glob("*.json")]
+    raw.sort(key=lambda x: x["timestamp"])
+    atomic(RESULTS / "results.jsonl", "".join(json.dumps(r) + "\n" for r in raw))
+    return raw
+
+
+def persist(record, samples, warmup, artifact, thermal_state):
+    raw = {"record": record, "samples": samples, "warmup": warmup,
+           "weights": artifact["weights"], "thermal": thermal_state}
+    atomic(RESULTS / "raw" / f"{record['id']}.json", json.dumps(raw, indent=2, allow_nan=False) + "\n")
+    with (RESULTS / "results.jsonl").open("a") as handle:
+        handle.write(json.dumps(record, allow_nan=False) + "\n")
+        handle.flush()
+        os.fsync(handle.fileno())
+    export()
+
+
+def measure(backend, record, artifact, power):
+    samples, warmup = [], None
+    thermal_state = [thermal()]
+    try:
+        for index in range(record["test"]["repeats"] + 1):
+            idle()
+            logging.info("%s %s %s / %d tokens: %s", record["model"]["id"], record["quant"]["name"],
+                         record["backend"]["name"], record["test"]["prompt_tokens"],
+                         "warm-up" if index == 0 else f"sample {index}")
+            if power:
+                from backends.power import power_sample
+                with power_sample() as reading:
+                    sample = backend.sample(artifact, record["test"])
+                sample["avg_power_w"] = reading.get("watts")
+            else:
+                sample = backend.sample(artifact, record["test"])
+            if index == 0:
+                warmup = sample
+            else:
+                samples.append(sample)
+            checkpoint()
+            for field in ("prompt_tokens", "gen_tokens"):
+                if sample[field] != record["test"][field]:
+                    raise ValueError(f"Observed {sample[field]} {field}, requested {record['test'][field]}")
+            time.sleep(10)
+        for field in METRICS:
+            values = [s[field] for s in samples if s.get(field) is not None]
+            if len(values) == len(samples):
+                record["results"][field] = max(values) if field == "peak_memory_gb" else statistics.mean(values)
+                record["results"][field + "_stdev"] = statistics.stdev(values)
+        record["status"] = "ok"
+    except Exception as exc:
+        record["status"] = "oom" if oom_error(str(exc)) else "error"
+        record["notes"] = re.sub(r"https?://[^\s]+", "[download URL]", str(exc)).replace(
+            str(ROOT), "$PROJECT").replace(str(Path.home()), "~")[:1800]
+        logging.error("%s", exc)
+        time.sleep(10)
+    thermal_state.append(thermal())
+    if any(("warning level" in x.lower() and "No thermal warning" not in x and "Failed" not in x)
+           or ("CPU_Speed_Limit" in x and "CPU_Speed_Limit = 100" not in x) for x in thermal_state):
+        record["notes"] += " Thermal warning or CPU speed limit reported by pmset."
+    if any("Failed to get" in x for x in thermal_state):
+        record["notes"] += " Thermal telemetry unavailable."
+    record["notes"] = record["notes"].strip()
+    persist(record, samples, warmup, artifact, thermal_state)
+    logging.info("Recorded %s %s", record["status"], record["results"]["gen_tps"])
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--models", default=str(ROOT / "models.yaml"))
+    parser.add_argument("--catalog", default=str(ROOT / "data/models.json"))
+    parser.add_argument("--backends", default="llamacpp,mlx,ollama")
+    parser.add_argument("--only", help="Comma-separated model slugs")
+    parser.add_argument("--quant", help="Comma-separated quantizations")
+    parser.add_argument("--prompts", default="512,4096,16384", help="Comma-separated prompt token counts")
+    parser.add_argument("--max-weight-gb", type=float, help="Select variants at or below this download size")
+    parser.add_argument("--limit", type=int, help="Maximum number of model variants selected")
+    parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--cleanup", action="store_true")
+    parser.add_argument("--power", action="store_true", help="Use previously authorized sudo -n powermetrics")
+    args = parser.parse_args()
+    (RESULTS / "raw").mkdir(parents=True, exist_ok=True)
+    CACHE.mkdir(exist_ok=True)
+    lock = (RESULTS / ".lock").open("a")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except BlockingIOError:
+        parser.exit(2, "Another benchmark process owns the GPU lock.\n")
+    logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s",
+                        handlers=[logging.StreamHandler(), logging.FileHandler(RESULTS / "bench.log")])
+    for logger in ("httpx", "httpcore", "huggingface_hub"):
+        logging.getLogger(logger).setLevel(logging.WARNING)
+    rows = reconcile()
+    export()
+    device = hardware()
+    logging.info("Device %s, free disk %.1f GB, %s", device, shutil.disk_usage(ROOT).free / 1e9,
+                 subprocess.check_output(["pmset", "-g", "ps"], text=True).strip())
+    models = {m["slug"]: m for m in json.loads(Path(args.catalog).read_text())}
+    matrix = yaml.safe_load(Path(args.models).read_text())["models"]
+    selected = [v for v in matrix if v["backend"] in args.backends.split(",")
+                and (not args.only or v["slug"] in args.only.split(","))
+                and (not args.quant or v["quant"] in args.quant.split(","))]
+    def byte_size(v):
+        return v.get("download_bytes") or v.get("expected_bytes") or 0
+    selected.sort(key=byte_size)
+    if args.max_weight_gb:
+        selected = [v for v in selected if 0 < byte_size(v) <= args.max_weight_gb * 1e9]
+    if args.limit:
+        selected = selected[:args.limit]
+    if not selected:
+        parser.exit(2, "No matching variants.\n")
+    prompts = list(dict.fromkeys(map(int, args.prompts.split(","))))
+    if any(p < 1 for p in prompts):
+        parser.error("Prompt lengths must be positive")
+    versions = {}
+    for v in selected:
+        backend = importlib.import_module("backends." + v["backend"])
+        if v["backend"] not in versions:
+            versions[v["backend"]] = backend.version()
+        version = versions[v["backend"]]
+        name = "llama.cpp" if v["backend"] == "llamacpp" else v["backend"]
+        m = models[v["slug"]]
+        artifact = None
+        needed = byte_size(v)
+        for p in prompts:
+            if p + 128 > (m.get("max_context") or 0):
+                logging.info("Skipping unsupported context for %s (%s)", m["name"], p)
+                continue
+            context = max(8192, 2 ** (p + 127).bit_length())
+            if name == "llama.cpp":
+                context = p + 128
+            test = dict(prompt_tokens=p, gen_tokens=128, context_size=context, repeats=3, batch=1)
+            model = {k: m.get(k) for k in ("family", "name", "params_b", "active_params_b", "architecture", "hf_repo")}
+            model["id"] = v["slug"]
+            record = dict(id=str(uuid.uuid4()), timestamp=datetime.now(timezone.utc).isoformat(), device=device,
+                          backend={"name": name, "version": version}, model=model,
+                          quant={"name": v["quant"]}, test=test, results=dict.fromkeys((*METRICS, "gen_tps_stdev")),
+                          status="error", notes="", protocol=PROTOCOL, artifact_revision=v.get("revision") or v.get("sha256"))
+            if args.resume and any(key(r) == key(record) and r["backend"]["version"] == version
+                and r["device"] == device and r["status"] in ("ok", "oom")
+                and r.get("artifact_revision") == record["artifact_revision"] for r in rows):
+                continue
+            if artifact is None:
+                idle()
+                if needed and needed > device["memory_gb"] * 1e9 and v["backend"] != "ollama":
+                    logging.warning("Deferred %s: weights exceed physical memory; no observed OOM.", v)
+                    break
+                if needed + 10e9 > shutil.disk_usage(ROOT).free:
+                    logging.warning("Deferred %s: insufficient free disk with 10 GB reserve.", v)
+                    break
+                try:
+                    artifact = backend.prepare(v)
+                    if v.get("sha256") and artifact["sha256"] != v["sha256"]:
+                        raise ValueError("Artifact hash differs from catalog")
+                except Exception as exc:
+                    logging.error("Artifact preparation failed for %s %s %s: %s", m["name"], name, v["quant"], exc)
+                    break
+            record["model"].update(file=artifact["file"], sha256=artifact["sha256"][:12],
+                                   artifact_repo=v.get("repo"), revision=v.get("revision"))
+            count = artifact.get("parameters") or (m["params_b"] * 1e9 if m.get("params_b") else None)
+            record["quant"].update(file_size_gb=artifact["bytes"] / 1e9,
+                bits_per_weight=artifact["bytes"] * 8 / count if count else None)
+            record["measurement"] = {"memory": {"mlx":"MLX peak allocated bytes","ollama":"sampled private runner RSS",
+                 "llama.cpp":"sampled llama-bench RSS"}[name], "power": "CPU + GPU, 500 ms" if args.power else None}
+            measure(backend, record, artifact, args.power)
+            rows.append(record)
+        if args.cleanup and artifact:
+            backend.cleanup(v, artifact)
+
+
+if __name__ == "__main__":
+    main()

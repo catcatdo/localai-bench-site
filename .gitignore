@@ -1,0 +1,13 @@
+.venv/
+.cache/
+__pycache__/
+.DS_Store
+results/bench.log
+results/.lock
+results/*.tmp
+.env*
+!.env.example
+node_modules/
+dist/
+.astro/
+.wrangler/

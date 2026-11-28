@@ -1,0 +1,50 @@
+# Local AI Bench
+
+An English hardware reference for running language models locally. Every **Measured** result is backed by three recorded runs on identified hardware. **Estimated** figures use published architecture or device specifications and an explicit model of memory or speed. Browse the [public repository](https://github.com/catcatdo/localai-bench-site).
+
+## Run on Apple silicon
+
+Install Python 3.13, Homebrew Ollama, and llama.cpp. Use an isolated virtual environment.
+
+```sh
+brew install llama.cpp
+python3.13 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+./scripts/serve-ollama.sh
+```
+
+Keep the private daemon running in one terminal. It serves only loopback port 11541 and keeps all its blobs under `.cache/ollama`. The separate production Ollama service at 11434 and ComfyUI at 8188 are observed for activity. A queued or running job pauses the next measurement. Plug in the Mac and close or pause your own unrelated GPU workloads before starting. The runner does not control those applications.
+
+```sh
+source .venv/bin/activate
+python bench.py --models models.yaml --backends llamacpp,mlx,ollama --resume
+python export.py
+python scripts/validate.py --gate
+```
+
+Choose `--prompts 512` for a short pass or `--only qwen3-0-6b --backends ollama` for a single model. The default tests 512, 4,096 and 16,384 input tokens, each with 128 output tokens and one sequence. Use `--cleanup` to reclaim only the selected variant's project-local weights after its workloads finish. The default retains weights. The 10 GB disk reserve, model context limit, and host capacity preflights can defer a selection. A preflight skip is logged and never published as an observed OOM. Supply `--power` only with authorization for `sudo -n powermetrics`; CPU and GPU samples are summed in watts, and unavailable values stay null.
+
+## Measurement protocol
+
+- One discarded warm-up, three separately timed repetitions and ten seconds between runs. A process lock prevents concurrent benchmark drivers. Ollama unloads the model after each request, MLX exits its worker, and llama.cpp uses short-lived processes. File-system caches may be warm.
+- **Ollama** uses raw non-streaming generate requests, a deterministic repeated prompt, and the API's observed counts and nanosecond durations. The prompt token count is calibrated for the tokenizer. Cached input, short generation and mismatched counts invalidate a test. Context limits are 8,192 for the two shorter workloads and 32,768 for the longest. Time to first token is unavailable from this endpoint. Load time is the engine's reported duration.
+- **llama.cpp** reports a prefill test from an empty cache and a separate generation test with a pre-populated cache at exactly the requested prompt depth. A conventional standalone `tg128` would measure decoding at zero depth. Prefill uses a context of the prompt length and decode requests prompt length plus 128. The record's context is the requested decode context; runtimes can internally pad their allocation. Built-in preliminary warm-up is disabled because the driver handles it.
+- **MLX** uses a fresh process for model load and `stream_generate` on an exact-length token array. EOS termination is disabled for the fixed-length decode test. TTFT starts after the weights are loaded, and memory uses the MLX peak-allocation counter. The configured KV limit is an upper bound, not a claim about preallocated physical memory.
+- Throughput is the arithmetic mean of the three rates. Dispersion is the sample standard deviation. Peak memory is the largest observed peak across repetitions, in decimal GB. MLX allocator peaks and sampled runner RSS (50 ms interval) cover different resources. These memory figures should be compared within their measurement method. Unavailable values are JSON null.
+- The weight identity is the actual file SHA-256 (first 12 characters on site records). Multi-shard weights have a deterministic SHA-256 of the sorted file/digest/size manifest; full per-shard hashes appear in raw evidence. Effective file bits per parameter include format metadata and depend on the recorded parameter count. Model labels may use vendor-rounded parameter counts.
+- `results/raw/<id>.json` is authoritative and includes the native samples, discarded warm-up, device, runtime version and thermal snapshots. The cumulative journal and static export are rebuilt after an interrupted run. A fresh run without `--resume` creates a new independent series. The export selects the latest successful or OOM result for each equivalent workload. Diagnostic errors stay in raw results and the journal. A generic process crash has status error unless the backend supplies an identifiable memory failure.
+
+## Website and deployment
+
+```sh
+npm --prefix site ci
+npm --prefix site run build
+npm --prefix site run dev
+```
+
+The Astro build reads the repository's data directory. For Cloudflare Pages Git integration select this repository, set the production branch to `main`, leave the root at the repository root, set the build command to `npm --prefix site ci && npm --prefix site run build`, and publish `site/dist`. Set the verified origin in `SITE_URL` before building for a custom domain. Never commit Wrangler credentials or third-party publisher identifiers. Site options are documented in `site/.env.example`.
+
+## Coverage and future submissions
+
+Hardware and model specifications link to their publishers. An unavailable price, parameter count or memory-bandwidth figure remains null. Catalog inclusion is independent of completed measurement. GitHub Issues can be used to propose or correct configurations. A future community intake would accept the public runner's result JSON with its manifest and raw samples, validate it, and add the **Community** designation after review. New model releases can have estimated pages before a local run is available.
