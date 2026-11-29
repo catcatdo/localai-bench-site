@@ -1,5 +1,479 @@
 [
   {
+    "id": "42c4d557-44bf-4887-98ee-e96023a6b202",
+    "timestamp": "2026-11-29T02:10:44.050796+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "sha256-8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+      "sha256": "8ecb5d4ad617",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "MXFP4",
+      "file_size_gb": 13.793422816,
+      "bits_per_weight": 5.2760537240383005
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 16512,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1455.6541243548331,
+      "gen_tps": 89.12116091452236,
+      "ttft_ms": null,
+      "load_time_s": 1.041571875,
+      "peak_memory_gb": 14.571831296,
+      "avg_power_w": null,
+      "gen_tps_stdev": 1.5663144325366143,
+      "prompt_tps_mean": 1455.6835238650847,
+      "prompt_tps_stdev": 0.610225871063357,
+      "gen_tps_mean": 89.53948991415518,
+      "load_time_s_mean": 1.0414153056666666,
+      "load_time_s_stdev": 0.0003546325380931429,
+      "peak_memory_gb_mean": 14.571257855999999,
+      "peak_memory_gb_stdev": 0.001517179631816261,
+      "peak_memory_gb_max": 14.572404736
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 2,
+    "artifact_revision": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private runner RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "5ca2987d-6714-4fbe-bbef-9396712bd3c4",
+    "timestamp": "2026-11-29T02:09:38.015215+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "sha256-8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+      "sha256": "8ecb5d4ad617",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "MXFP4",
+      "file_size_gb": 13.793422816,
+      "bits_per_weight": 5.2760537240383005
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1781.4628698079448,
+      "gen_tps": 100.07317851178675,
+      "ttft_ms": null,
+      "load_time_s": 1.039784708,
+      "peak_memory_gb": 14.21541376,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.3638846838995737,
+      "prompt_tps_mean": 1782.3627378536887,
+      "prompt_tps_stdev": 2.690800650267002,
+      "gen_tps_mean": 100.11384722742642,
+      "load_time_s_mean": 1.0401359163333332,
+      "load_time_s_stdev": 0.0008496598335348256,
+      "peak_memory_gb_mean": 14.215020544,
+      "peak_memory_gb_stdev": 0.0015613015006514725,
+      "peak_memory_gb_max": 14.216347648
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 2,
+    "artifact_revision": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private runner RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "df89193f-f498-4d6c-b1aa-70baad09a94f",
+    "timestamp": "2026-11-29T02:08:39.192533+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "sha256-8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+      "sha256": "8ecb5d4ad617",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "MXFP4",
+      "file_size_gb": 13.793422816,
+      "bits_per_weight": 5.2760537240383005
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1654.9387963552558,
+      "gen_tps": 102.75116237252433,
+      "ttft_ms": null,
+      "load_time_s": 1.040993875,
+      "peak_memory_gb": 14.055276544,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.273807862101448,
+      "prompt_tps_mean": 1654.9392477101826,
+      "prompt_tps_stdev": 15.778902887773638,
+      "gen_tps_mean": 102.84584693882455,
+      "load_time_s_mean": 1.040737347,
+      "load_time_s_stdev": 0.0008281467480779838,
+      "peak_memory_gb_mean": 14.054992554666667,
+      "peak_memory_gb_stdev": 0.001835178658731077,
+      "peak_memory_gb_max": 14.056669184
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 2,
+    "artifact_revision": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private runner RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "6c9d683a-0e0d-4327-ab7b-c7229f13ba9f",
+    "timestamp": "2026-11-29T02:07:07.191675+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "model-00001-of-00003.safetensors, model-00002-of-00003.safetensors, model-00003-of-00003.safetensors",
+      "sha256": "b6d152e3c5e1",
+      "artifact_repo": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+      "revision": "f356f2747216d7e98fee755df25987459fc19089"
+    },
+    "quant": {
+      "name": "MXFP4-Q4",
+      "file_size_gb": 11.178569159,
+      "bits_per_weight": 4.275859025531205
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 16512,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1575.2154879727482,
+      "gen_tps": 124.15403393423944,
+      "ttft_ms": 10468.320582993329,
+      "load_time_s": 0.7829369170358405,
+      "peak_memory_gb": 12.441855654,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.04705535655319292,
+      "prompt_tps_mean": 1575.1723769960454,
+      "prompt_tps_stdev": 0.5806270616752636,
+      "gen_tps_mean": 124.15620341343975,
+      "ttft_ms_mean": 10470.031722332351,
+      "ttft_ms_stdev": 3.4905922318893743,
+      "load_time_s_mean": 0.7806958473520353,
+      "load_time_s_stdev": 0.0047003426212992834,
+      "peak_memory_gb_mean": 12.437661428666667,
+      "peak_memory_gb_stdev": 0.015122701588342927,
+      "peak_memory_gb_max": 12.450244318
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "f356f2747216d7e98fee755df25987459fc19089",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "1c746b38-c3b8-461f-be4d-f778e2497974",
+    "timestamp": "2026-11-29T02:06:08.324541+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "model-00001-of-00003.safetensors, model-00002-of-00003.safetensors, model-00003-of-00003.safetensors",
+      "sha256": "b6d152e3c5e1",
+      "artifact_repo": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+      "revision": "f356f2747216d7e98fee755df25987459fc19089"
+    },
+    "quant": {
+      "name": "MXFP4-Q4",
+      "file_size_gb": 11.178569159,
+      "bits_per_weight": 4.275859025531205
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1783.161735916025,
+      "gen_tps": 142.9084873465437,
+      "ttft_ms": 2365.425540949218,
+      "load_time_s": 0.7901000420097262,
+      "peak_memory_gb": 12.122777182,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.1754659525850864,
+      "prompt_tps_mean": 1786.982844860603,
+      "prompt_tps_stdev": 7.168887543918518,
+      "gen_tps_mean": 142.9471733715509,
+      "ttft_ms_mean": 2367.7313469816,
+      "ttft_ms_stdev": 5.758681047800531,
+      "load_time_s_mean": 0.7829093753049771,
+      "load_time_s_stdev": 0.014190355705627695,
+      "peak_memory_gb_mean": 12.118501063333333,
+      "peak_memory_gb_stdev": 0.00740656564138848,
+      "peak_memory_gb_max": 12.12277731
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "f356f2747216d7e98fee755df25987459fc19089",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "12aa1736-b41b-4ff3-9ee4-a8986f299e2f",
+    "timestamp": "2026-11-29T02:04:26.041088+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "model-00001-of-00003.safetensors, model-00002-of-00003.safetensors, model-00003-of-00003.safetensors",
+      "sha256": "b6d152e3c5e1",
+      "artifact_repo": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+      "revision": "f356f2747216d7e98fee755df25987459fc19089"
+    },
+    "quant": {
+      "name": "MXFP4-Q4",
+      "file_size_gb": 11.178569159,
+      "bits_per_weight": 4.275859025531205
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1719.536203054913,
+      "gen_tps": 150.01951412954406,
+      "ttft_ms": 389.3789160065353,
+      "load_time_s": 0.8053145409794524,
+      "peak_memory_gb": 11.686243614,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.2286617189502815,
+      "prompt_tps_mean": 1691.8644290703448,
+      "prompt_tps_stdev": 51.932256098311214,
+      "gen_tps_mean": 150.00727856070023,
+      "ttft_ms_mean": 387.05591632363695,
+      "ttft_ms_stdev": 5.209498927740866,
+      "load_time_s_mean": 0.7953968746587634,
+      "load_time_s_stdev": 0.018303608114524285,
+      "peak_memory_gb_mean": 11.676107742000001,
+      "peak_memory_gb_stdev": 0.017555845283014626,
+      "peak_memory_gb_max": 11.686243614
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "f356f2747216d7e98fee755df25987459fc19089",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
     "id": "64ef11af-eade-42ba-ab86-17d5a7cc3e62",
     "timestamp": "2026-11-29T02:01:34.828236+00:00",
     "device": {
