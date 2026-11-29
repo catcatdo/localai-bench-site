@@ -9,15 +9,26 @@ git_remote() {
     git -c credential.helper= -c 'credential.https://github.com.helper=!gh auth git-credential' "$@"
 }
 git_remote fetch -q origin main
-# Leave unpublished source edits and diverging histories for their owner.
-[ "$(git rev-parse HEAD)" = "$(git rev-parse origin/main)" ] || {
-    echo "Local and remote source revisions differ; data retained locally." >&2
-    exit 1
-}
+# Recover a failed push of a data-only publication before adding the next batch.
+if [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/main)" ]; then
+    git merge-base --is-ancestor origin/main HEAD &&
+        [ "$(git log -1 --format=%s)" = "Publish verified Mac Studio benchmark results" ] &&
+        [ "$(git rev-list --count origin/main..HEAD)" = 1 ] &&
+        git_remote push origin main || {
+            echo "Source revisions differ; data retained locally." >&2
+            exit 1
+        }
+fi
 .venv/bin/python scripts/validate.py
+if git diff --quiet -- data/benchmarks.json data/attempts.json results/results.jsonl && [ -z "$(git ls-files -o --exclude-standard -- results/raw/ data/attempts.json)" ]; then
+    exit 0
+fi
 npm --prefix site run build
-git add -- data/benchmarks.json results/results.jsonl results/raw/
-if ! git diff --cached --quiet -- data/benchmarks.json results/results.jsonl results/raw/; then
-    git commit --only -m 'Publish verified Mac Studio benchmark results' -- data/benchmarks.json results/results.jsonl results/raw/
+if [ -f deliverables/refresh_drafts.py ]; then
+    .venv/bin/python deliverables/refresh_drafts.py
+fi
+git add -- data/benchmarks.json data/attempts.json results/results.jsonl results/raw/
+if ! git diff --cached --quiet -- data/benchmarks.json data/attempts.json results/results.jsonl results/raw/; then
+    git commit --only -m 'Publish verified Mac Studio benchmark results' -- data/benchmarks.json data/attempts.json results/results.jsonl results/raw/
     git_remote push origin main
 fi

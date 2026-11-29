@@ -29,18 +29,22 @@ def request(url, data=None, timeout=1800):
 
 def checkpoint():
     """Read the production services without changing their state."""
-    for url, fields in [
-        ("http://127.0.0.1:8188/queue", ("queue_running", "queue_pending")),
-        ("http://127.0.0.1:11434/api/ps", ("models",)),
+    observations = {}
+    for name, url, fields in [
+        ("comfyui", "http://127.0.0.1:8188/queue", ("queue_running", "queue_pending")),
+        ("ollama", "http://127.0.0.1:11434/api/ps", ("models",)),
     ]:
         try:
             state = request(url, timeout=5)
         except urllib.error.URLError as exc:
             if isinstance(exc.reason, ConnectionRefusedError):
+                observations[name] = "offline"
                 continue
             raise
         if any(state[key] for key in fields):
             raise Busy(f"GPU in use or work queued at {url}")
+        observations[name] = "online, queue empty" if name == "comfyui" else "online, no loaded models"
+    return observations
 
 
 class Busy(Exception):

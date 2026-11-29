@@ -1,5 +1,6 @@
 """Use only the dedicated benchmark daemon and its private model store."""
 import json
+import logging
 from hashlib import sha256
 import subprocess
 import urllib.request
@@ -91,14 +92,21 @@ def sample(artifact, test):
             r = generate(prompt, test["gen_tokens"])
         if r.get("prompt_eval_cached_count", 0):
             raise ValueError("Unexpected reused prompt tokens")
-        return {"prompt_tokens": r["prompt_eval_count"], "gen_tokens": r["eval_count"],
+        sample_result = {"prompt_tokens": r["prompt_eval_count"], "gen_tokens": r["eval_count"],
                 "prompt_tps": r["prompt_eval_count"] * 1e9 / r["prompt_eval_duration"],
                 "gen_tps": r["eval_count"] * 1e9 / r["eval_duration"],
                 "load_time_s": r["load_duration"] / 1e9, "ttft_ms": None,
                 "peak_memory_gb": monitor.peak / 1e9 or None, "prompt_sha256": sha256(prompt.encode()).hexdigest(), "native":
                 {k: v for k, v in r.items() if k.endswith(("_duration", "_count", "_reason"))}}
-    finally:
-        unload()
+    except BaseException:
+        # Preserve the generation diagnostic if the runner also fails to unload.
+        try:
+            unload()
+        except Exception as cleanup_error:
+            logging.warning("Private runner cleanup after failure: %s", cleanup_error)
+        raise
+    unload()
+    return sample_result
 
 
 def cleanup(variant, artifact):

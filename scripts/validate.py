@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from export import key
+from export import aggregate, key
 
 
 def main():
@@ -36,15 +36,21 @@ def main():
         assert raw["warmup"] and all(s["prompt_tokens"] == r["test"]["prompt_tokens"] and
             s["gen_tokens"] == r["test"]["gen_tokens"] for s in raw["samples"])
         speeds = [s["gen_tps"] for s in raw["samples"]]
-        assert math.isclose(statistics.mean(speeds), r["results"]["gen_tps"])
+        stat = statistics.median if r.get("aggregation") == "median" else statistics.mean
+        assert math.isclose(stat(speeds), r["results"]["gen_tps"])
         assert math.isclose(statistics.stdev(speeds), r["results"]["gen_tps_stdev"])
         combos.add((r["device"]["id"], r["model"]["id"], r["quant"]["name"], r["backend"]["name"]))
         same = key(r) + (r.get("protocol", 1), r["backend"]["version"], r["model"]["sha256"], r["device"]["os"])
-        repeated[same].append(r["results"]["gen_tps"])
+        repeated[same].append(statistics.median(speeds))
     exported = json.loads((ROOT / "data/benchmarks.json").read_text())
-    for row in exported:
+    attempts = json.loads((ROOT / "data/attempts.json").read_text())
+    assert {r["id"] for r in attempts} == seen and len(seen) == len(attempts)
+    for row in attempts + exported:
         validator.validate(row)
-    assert all(r["id"] in seen and r["status"] in ("ok", "oom") for r in exported)
+        if row["status"] == "ok":
+            samples = json.loads((ROOT / "results/raw" / (row["id"] + ".json")).read_text())["samples"]
+            assert all(math.isclose(row["results"][field], actual) for field, actual in aggregate(samples).items())
+    assert all(r["id"] in seen for r in exported)
     assert len(exported) == len({key(r) for r in exported})
     deltas = []
     for k, speeds in repeated.items():

@@ -8,7 +8,6 @@ import logging
 import os
 import re
 import shutil
-import statistics
 import subprocess
 import time
 import uuid
@@ -18,7 +17,7 @@ from pathlib import Path
 import yaml
 
 from backends.common import Busy, CACHE, ROOT, checkpoint, hardware, oom_error, thermal
-from export import atomic, export, journal_lock, key
+from export import aggregate, atomic, export, journal_lock, key
 
 RESULTS = ROOT / "results"
 METRICS = ("prompt_tps", "gen_tps", "ttft_ms", "load_time_s", "peak_memory_gb", "avg_power_w")
@@ -27,16 +26,17 @@ cutoff = None
 
 
 def idle(stop_if_late=True):
+    pauses = set()
     while True:
         if stop_if_late and cutoff and datetime.now().astimezone() >= cutoff:
             raise SystemExit(75)
         try:
-            checkpoint()
-            return
+            return {"services": checkpoint(), "prior_busy": sorted(pauses)}
         except Busy as exc:
             if cutoff and datetime.now().astimezone() >= cutoff:
                 raise SystemExit(75)
             logging.info("Paused: %s", exc)
+            pauses.add(str(exc))
             time.sleep(15)
 
 
@@ -65,7 +65,10 @@ def measure(backend, record, artifact, power):
     thermal_state = [thermal()]
     try:
         for index in range(record["test"]["repeats"] + 1):
-            idle(stop_if_late=False)
+            preflight = idle(stop_if_late=False)
+            if index == 0:
+                record["preflight"] = preflight
+                logging.info("Preflight: %s", preflight)
             logging.info("%s %s %s / %d tokens: %s", record["model"]["id"], record["quant"]["name"],
                          record["backend"]["name"], record["test"]["prompt_tokens"],
                          "warm-up" if index == 0 else f"sample {index}")
@@ -85,11 +88,7 @@ def measure(backend, record, artifact, power):
                 if sample[field] != record["test"][field]:
                     raise ValueError(f"Observed {sample[field]} {field}, requested {record['test'][field]}")
             time.sleep(10)
-        for field in METRICS:
-            values = [s[field] for s in samples if s.get(field) is not None]
-            if len(values) == len(samples):
-                record["results"][field] = max(values) if field == "peak_memory_gb" else statistics.mean(values)
-                record["results"][field + "_stdev"] = statistics.stdev(values)
+        record["results"].update(aggregate(samples))
         record["status"] = "ok"
     except Exception as exc:
         record["status"] = "oom" if oom_error(str(exc)) else "error"
@@ -118,6 +117,9 @@ def main():
     parser.add_argument("--prompts", default="512,4096,16384", help="Comma-separated prompt token counts")
     parser.add_argument("--max-weight-gb", type=float, help="Select variants at or below this download size")
     parser.add_argument("--limit", type=int, help="Maximum number of model variants selected")
+    parser.add_argument("--campaign", help="Resume only trials recorded in this named campaign")
+    parser.add_argument("--catalog-order", action="store_true", help="Use the supplied variant order")
+    parser.add_argument("--wait-lock", action="store_true", help="Wait for the current benchmark to finish")
     parser.add_argument("--stop-at-hour", type=int, choices=range(24),
                         help="Finish the current workload at this next local hour, then exit 75")
     parser.add_argument("--resume", action="store_true")
@@ -128,7 +130,7 @@ def main():
     CACHE.mkdir(exist_ok=True)
     lock = (RESULTS / ".lock").open("a")
     try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        fcntl.flock(lock, fcntl.LOCK_EX if args.wait_lock else fcntl.LOCK_EX | fcntl.LOCK_NB)
     except BlockingIOError:
         parser.exit(2, "Another benchmark process owns the GPU lock.\n")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s",
@@ -147,7 +149,8 @@ def main():
                 and (not args.quant or v["quant"] in args.quant.split(","))]
     def byte_size(v):
         return v.get("download_bytes") or v.get("expected_bytes") or 0
-    selected.sort(key=byte_size)
+    if not args.catalog_order:
+        selected.sort(key=byte_size)
     if args.max_weight_gb:
         selected = [v for v in selected if 0 < byte_size(v) <= args.max_weight_gb * 1e9]
     if args.limit:
@@ -192,9 +195,11 @@ def main():
             record = dict(id=str(uuid.uuid4()), timestamp=datetime.now(timezone.utc).isoformat(), device=device,
                           backend={"name": name, "version": version}, model=model,
                           quant={"name": v["quant"]}, test=test, results=dict.fromkeys((*METRICS, "gen_tps_stdev")),
-                          status="error", notes="", protocol=2 if name == "ollama" else PROTOCOL, artifact_revision=v.get("revision") or v.get("sha256"))
+                          status="error", notes="", aggregation="median", campaign=args.campaign,
+                          protocol=2 if name == "ollama" else PROTOCOL, artifact_revision=v.get("revision") or v.get("sha256"))
             if args.resume and any(r.get("protocol", 1) == record["protocol"] and key(r) == key(record) and r["backend"]["version"] == version
                 and r["device"] == device and r["status"] in ("ok", "oom")
+                and (not args.campaign or args.campaign == r.get("campaign"))
                 and r.get("artifact_revision") == record["artifact_revision"] for r in rows):
                 continue
             if artifact is None:

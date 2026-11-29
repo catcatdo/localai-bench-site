@@ -4,6 +4,7 @@ import fcntl
 from contextlib import contextmanager
 from copy import deepcopy
 import os
+import statistics
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -28,9 +29,26 @@ def journal_lock():
         yield
 
 
+def aggregate(samples):
+    metrics = {}
+    for field in ("prompt_tps", "gen_tps", "ttft_ms", "load_time_s", "peak_memory_gb", "avg_power_w"):
+        values = [sample.get(field) for sample in samples]
+        if len(values) >= 2 and all(value is not None for value in values):
+            metrics[field] = statistics.median(values)
+            metrics[field + "_mean"] = statistics.mean(values)
+            metrics[field + "_stdev"] = statistics.stdev(values)
+            if field == "peak_memory_gb":
+                metrics[field + "_max"] = max(values)
+    return metrics
+
+
 def normalized(record, catalog):
     """Attach the current sourced metadata while preserving the immutable timing evidence."""
     row = deepcopy(record)
+    row["aggregation"] = "median"
+    if row["status"] == "ok" and record.get("aggregation") != "median":
+        raw = json.loads((ROOT / "results/raw" / (row["id"] + ".json")).read_text())
+        row["results"].update(aggregate(raw["samples"]))
     model = catalog.get(row["model"]["id"])
     if model:
         for field in ("name", "family", "params_b", "active_params_b", "architecture", "hf_repo"):
@@ -49,18 +67,20 @@ def export():
 
 def export_locked():
     latest = {}
+    attempts = []
     model_file = ROOT / "data/models.json"
     catalog = {m["slug"]: m for m in json.loads(model_file.read_text())} if model_file.exists() else {}
     file = ROOT / "results/results.jsonl"
     for line in file.read_text().splitlines() if file.exists() else []:
-        row = json.loads(line)
-        if row["status"] not in ("ok", "oom"):
-            continue
+        row = normalized(json.loads(line), catalog)
+        attempts.append(row)
         k = key(row)
         if k not in latest or row["timestamp"] > latest[k]["timestamp"]:
-            latest[k] = normalized(row, catalog)
+            latest[k] = row
     rows = sorted(latest.values(), key=lambda r: r["timestamp"], reverse=True)
     atomic(ROOT / "data/benchmarks.json", json.dumps(rows, indent=2, allow_nan=False) + "\n")
+    attempts.sort(key=lambda r: r["timestamp"], reverse=True)
+    atomic(ROOT / "data/attempts.json", json.dumps(attempts, separators=(",", ":"), allow_nan=False) + "\n")
     return len(rows)
 
 
