@@ -47,6 +47,21 @@ def remaining_download(variant, expected):
     return max(0, expected - cached)
 
 
+def disk_ready(variant, expected):
+    # APFS can reclaim deleted model weights after their directory disappears.
+    deadline = time.monotonic() + 120
+    while True:
+        needed = remaining_download(variant, expected) + 10e9
+        free = shutil.disk_usage(ROOT).free
+        if free >= needed:
+            return True
+        if time.monotonic() >= deadline or (cutoff and datetime.now().astimezone() >= cutoff):
+            return False
+        logging.info("Waiting for disk space: %.1f GB free, %.1f GB needed including reserve.",
+                     free / 1e9, needed / 1e9)
+        time.sleep(15)
+
+
 def idle(stop_if_late=True):
     pauses = set()
     while True:
@@ -240,7 +255,7 @@ def main():
                 if needed and needed > installed_bytes and v["backend"] != "ollama":
                     logging.warning("Deferred %s: weights exceed physical memory; no observed OOM.", v)
                     break
-                if remaining_download(v, needed) + 10e9 > shutil.disk_usage(ROOT).free:
+                if not disk_ready(v, needed):
                     failures += 1
                     logging.warning("Deferred %s: insufficient free disk with 10 GB reserve.", v)
                     break
