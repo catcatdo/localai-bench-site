@@ -895,6 +895,14 @@
     {
       "slug": "llama-3-3-70b",
       "backend": "mlx",
+      "quant": "3bit",
+      "repo": "mlx-community/Llama-3.3-70B-Instruct-3bit",
+      "revision": "abc291acd216b0dab5ba759a438f4714588806f4",
+      "download_bytes": 30886943614
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "mlx",
       "quant": "4bit",
       "repo": "mlx-community/Llama-3.3-70B-Instruct-4bit",
       "revision": "de2dfaf56839b7d0e834157d2401dee02726874d",
