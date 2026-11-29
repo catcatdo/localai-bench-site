@@ -1,0 +1,7 @@
+---
+import {successfulRigRuns,modelFor,rig,linkPair} from '../lib/catalog';
+import {num,date} from '../lib/engine';
+const r=successfulRigRuns[0];
+const m=r&&modelFor(r);
+---
+{r&&m&&<section class="largest-run block"><div><div class="kicker">Largest model run on our 64 GB Mac</div><h2><a href={linkPair(m,rig)}>{m.name}</a></h2><p>{num(m.params_b,1)}B total parameters · {r.quant.name} · {r.backend.name} {r.backend.version}</p></div><div class="largest-stat"><span class="badge measured">Measured</span><strong>{num(r.results.gen_tps)} <small>tok/s</small></strong><p>Median decode · {num(r.test.prompt_tokens,0)} input tokens</p><a href={'/data/#'+r.id}>{date(r.timestamp)} UTC · view record</a></div></section>}

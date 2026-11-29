@@ -36,7 +36,7 @@ export default function Calculator({catalog:c}:{catalog:Catalog}){
  const chips=[...new Map(c.devices.map(v=>[deviceClass(v),v])).values()];
  const bs=backends.filter(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length);
  const scenarios=scenariosFor(s.backend,c.runs,m,d,s.quant);
- const measured=run?.status==='ok'||run?.status==='oom';
+ const measured=!!run;
  const speedMeasured=run?.status==='ok' && run.results.gen_tps!=null;
  const memoryMeasured=run?.status==='ok'&&run.results.peak_memory_gb!=null;
  const parts=memory?[memory.weight,memory.cache,memory.overhead]:[];
@@ -60,6 +60,7 @@ export default function Calculator({catalog:c}:{catalog:Catalog}){
    <div class="readout-top"><span class="kicker">Configuration result</span><span class={'badge '+(measured?'measured':'estimated')}>{measured?'Measured':'Estimated'}</span></div>
    <div class="fit">{fit}</div><p class="fit-context">{m.name} · {s.quant||'Unspecified quantization'} · {s.backend}</p>
    {memory&&<div class="meter"><div class="meter-label"><span>Estimated allocation</span><strong>{num(memory.total)} GB</strong></div><div class="segments" aria-hidden="true">{bars}</div><div class="ticks"><span>0 GB</span><span>{num(d.memory_gb,0)} GB installed</span></div></div>}
+   {m.attention_note&&<p class="readout-note">{m.attention_note}</p>}
    <div class="display-metrics">
     <div><small>Decode speed</small><strong>{speedMeasured?num(run!.results.gen_tps):speed?num(speed.low,0)+'–'+num(speed.high,0):'—'}{(speedMeasured||speed)&&<em> tok/s</em>}</strong><span>{speedMeasured?'Measured':speed?'Estimated · '+speed.count+' calibration points':'Awaiting calibration'}</span></div>
     <div><small>{memoryMeasured?'Peak memory':'GPU memory budget'}</small><strong>{memoryMeasured?num(run!.results.peak_memory_gb):budgetLow===budgetHigh?num(budgetHigh,0):num(budgetLow,1)+'–'+num(budgetHigh,1)}<em> GB</em></strong><span>{memoryMeasured?'Measured':d.platform==='apple'?'Estimated · 65–75% of RAM':'Rated VRAM'}</span></div>

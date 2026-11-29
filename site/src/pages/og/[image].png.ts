@@ -3,6 +3,8 @@ import sharp from 'sharp';
 import {combinations,devices,models} from '../../lib/catalog';
 export function getStaticPaths(){
  const items=[['home','Local AI Bench','Local LLM benchmarks and hardware calculator'],
+  ['runtime-comparison','MLX vs llama.cpp vs Ollama','M4 Max 64 GB · measured runtime comparison'],
+  ['largest-mac','Largest measured 64 GB Mac model','M4 Max · completed inference trials'],
   ...models.map(m=>['model-'+m.slug,m.name,m.family+' · '+m.params_b+'B parameters']),
   ...devices.map(d=>['device-'+d.id,d.name,d.chip+' · '+d.memory_gb+' GB memory']),
   ...combinations.map(({m,d})=>['pair-'+m.slug+'-on-'+d.id,m.name,d.name+' · model fit and decode speed'])];

@@ -1,8 +1,9 @@
 ---
 import Layout from '../components/Layout.astro';
+import LargestRun from '../components/LargestRun.astro';
 import Calculator from '../components/Calculator';
 import RunTable from '../components/RunTable.astro';
-import {catalog,models,rig,latest} from '../lib/catalog';
+import {catalog,models,rig,latest,bySize} from '../lib/catalog';
 const names=['qwen3-32b','qwen3-30b-a3b','llama-3-3-70b','gemma-3-27b','gpt-oss-20b','qwen3-6-27b'];
 const faq:[string,string][]=[
  ['How do I see a measured speed?','Choose a hardware configuration and model with a completed run, then match its runtime, quantization, prompt length and context window. The data table lists these conditions together.'],
@@ -12,8 +13,8 @@ const faq:[string,string][]=[
 ---
 <Layout title="Local LLM Hardware Benchmarks & Fit Calculator" desc="Check whether your local LLM fits. Explore first-party on-device benchmarks, model memory estimates and decode speed by hardware, quantization and context." faq={faq}>
 <div class="hero"><div><div class="kicker"><span class="hero-mark"></span>Local LLM calculator</div><h1>Will it run locally?</h1></div><p>Check memory fit and generation speed for your model, runtime and hardware. Start with the test rig or choose your own configuration.</p></div>
-<Calculator catalog={catalog} client:load/>
-<section class="block"><div class="section-head"><div><h2>Latest measurements</h2><p>First-party runs from the benchmark log.</p></div><a href="/data/">View all data</a></div><RunTable rows={latest.slice(0,5)}/></section>
+<Calculator catalog={catalog} client:load/><LargestRun/>
+<section class="block"><div class="section-head"><div><h2>Recent measurements</h2><p>The latest 20 workloads, ordered by total model size.</p></div><a href="/data/">View all data</a></div><RunTable rows={latest.slice(0,20).sort(bySize).slice(0,8)}/></section>
 <section class="block"><div class="section-head"><h2>Models to explore</h2><a href="/models/">Browse models</a></div><div class="index-grid">{names.map(s=>models.find(m=>m.slug===s)).filter(m=>!!m).map(m=><a class="index-card" href={'/models/'+m.slug+'/'}><span>{m.family}</span><strong>{m.name}</strong><small>{m.params_b}B parameters · {m.architecture.toUpperCase()}</small></a>)}</div></section>
 {rig&&<section class="block"><div class="section-head"><h2>On the test bench</h2></div><a class="row-link rowset" href={'/devices/'+rig.id+'/'}><strong>{rig.name}</strong><span>{rig.memory_gb} GB unified memory</span></a></section>}
 </Layout>

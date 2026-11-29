@@ -2,7 +2,7 @@ export type Backend = 'llama.cpp' | 'mlx' | 'ollama';
 export interface Model {
   slug: string; name: string; family: string; params_b: number; active_params_b: number | null;
   architecture: string; layers: number; hidden_size: number; kv_heads: number; head_dim: number;
-  kv_layers?: number; sliding_layers?: number; sliding_window?: number; max_context: number;
+  attention_note?: string; kv_layers?: number; sliding_layers?: number; sliding_window?: number; max_context: number;
   license: string | null; hf_repo: string; source: string; release_date: string | null;
   quantizations?: Partial<Record<Backend,string[]>>;
 }
@@ -11,8 +11,8 @@ export interface Device {
   gpu_cores:number | null; platform:string; release_date:string | null; price_usd:number | null; source:string;
 }
 export interface Run {
-  id:string; timestamp:string; status:'ok'|'oom'|'error';
-  model:{id?:string;slug?:string;name:string}; device:{id?:string;chip:string;memory_gb:number};
+  aggregation?:string; protocol?:number; notes?:string; measurement?:{memory:string}; id:string; timestamp:string; status:'ok'|'oom'|'error';
+  model:{id?:string;slug?:string;name:string;sha256?:string;params_b?:number}; device:{id?:string;chip:string;memory_gb:number};
   backend:{name:string;version:string}; quant:{name:string;bits_per_weight:number | null};
   test:{prompt_tokens:number;gen_tokens:number;context_size:number;batch:number;repeats:number};
   results:{gen_tps:number|null;prompt_tps:number|null;gen_tps_stdev:number|null;peak_memory_gb:number|null;ttft_ms?:number|null;load_time_s?:number|null;avg_power_w?:number|null};
@@ -82,13 +82,13 @@ export function assess(c:Catalog,s:Selection) {
   const budgetLow=device.memory_gb*(apple?0.65:1);
   const budgetHigh=device.memory_gb*(apple?0.75:1);
   const eligible=!positive(model.max_context)||s.prompt+128<=model.max_context && s.context<=model.max_context;
-  const fit=run?.status==='ok'?'Ran successfully':run?.status==='oom'?'Out of memory':!eligible?'Beyond model context':!memory?'Memory unknown':memory.total>budgetHigh?'Exceeds GPU budget':memory.total>budgetLow?'Near the limit':'Fits GPU budget';
+  const fit=run?.status==='ok'?'Ran successfully':run?.status==='oom'?'Did not fit':run?.status==='error'?'Run error':!eligible?'Beyond model context':!memory?'Memory unknown':memory.total>budgetHigh?'Exceeds GPU budget':memory.total>budgetLow?'Near the limit':'Fits GPU budget';
   const speed=eligible && (!run || run.status==='error') && memory && memory.total<=budgetHigh ? speedRange(c,model,device,s,bpw):null;
   return {model,device,run,memory,budgetLow,budgetHigh,eligible,fit,speed};
 }
 export function initial(c:Catalog,model?:Model,device?:Device):Selection {
   const d=device||c.devices.find(v=>v.id==='m4-max-64gb')||c.devices[0];
-  const rows=c.runs.filter(r=>r.status!=='error'&&matchesDevice(r,d)&&(!model||matchesModel(r,model))&&r.test.gen_tokens===128&&r.test.batch===1).sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
+  const rows=c.runs.filter(r=>matchesDevice(r,d)&&(!model||matchesModel(r,model))&&r.test.gen_tokens===128&&r.test.batch===1).sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
   const run=rows.find(r=>c.models.some(m=>matchesModel(r,m)));
   const m=model||(run&&c.models.find(v=>matchesModel(run,v)))||c.models.find(v=>v.slug==='qwen3-32b')||c.models[0];
   const b=run?.backend.name as Backend ||backends.find(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length)||'llama.cpp';

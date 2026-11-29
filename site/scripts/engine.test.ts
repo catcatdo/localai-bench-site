@@ -13,7 +13,7 @@ test('a measured record requires all workload axes to match',()=>{
 });
 test('separate memory and evidence, retain observed OOM',()=>{
  assert.equal(footprints(m,'4bit',8192)!.cache,2*32*8*128*8192*2/1e9);
- assert.equal(assess(c,s).fit,'Ran successfully');assert.equal(assess({...c,runs:[{...r,status:'oom'}]},s).fit,'Out of memory');
+ assert.equal(assess(c,s).fit,'Ran successfully');assert.equal(assess({...c,runs:[{...r,status:'oom'}]},s).fit,'Did not fit');
  assert.equal(assess({...c,runs:[]},s).fit,'Fits GPU budget');assert.equal(footprints(m,'unlisted',8192),null);
 });
 test('calibration requires independent measurements in the requested stratum',()=>{

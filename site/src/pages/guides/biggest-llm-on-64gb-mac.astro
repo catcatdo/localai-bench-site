@@ -1,0 +1,18 @@
+---
+import Layout from '../../components/Layout.astro';import LargestRun from '../../components/LargestRun.astro';import RunTable from '../../components/RunTable.astro';
+import {successfulRigRuns,observed,rig,modelFor,linkPair} from '../../lib/catalog';
+import {matchesDevice,num} from '../../lib/engine';
+const largest=successfulRigRuns[0];const model=largest&&modelFor(largest);
+const unique=[...new Map(successfulRigRuns.map(r=>[r.model.id,r.model])).values()];
+const largestPerModel=unique.map(m=>successfulRigRuns.find(r=>r.model.id===m.id)!);
+const failures=observed.filter(r=>matchesDevice(r,rig)&&r.status!=='ok');
+const oom=failures.filter(r=>r.status==='oom');
+const faq:[string,string][]=[
+ ['What is the largest model measured so far?',model?model.name+' with '+num(model.params_b,2)+' billion total parameters completed the recorded '+largest.quant.name+' workload in '+largest.backend.name+' '+largest.backend.version+'.':'No successful run has been published for this device.'],
+ ['What counts as a successful fit?','A published successful attempt completes the test with actual token counts, three timed runs and an identified artifact. Short generation, skipped downloads and estimates do not establish fit.'],
+ ['Which memory failures have been observed?',oom.length?oom.length+' memory-related failed attempts have been recorded on the rig. See their model, quantization and prompt below.':'No observed out-of-memory attempt has been published on this rig. A memory budget can still rule out a proposed workload in the calculator as an estimate.'],
+];
+---
+<Layout title="Biggest LLM We Have Run on a 64 GB Mac" desc="Find the largest language model that completed a measured run on our M4 Max 64 GB Mac Studio, with quantization, throughput and observed failures." trail={[['64 GB Mac model limit','/guides/biggest-llm-on-64gb-mac/']]} faq={faq} og="largest-mac"><header class="article-head"><h1>What is the biggest LLM we have run on a 64 GB Mac?</h1><p class="lede">Completed runs on one M4 Max Mac Studio, ranked by total model parameters. This is the largest observed fit in the current dataset.</p></header>
+<LargestRun/><section class="article"><h2>What completed a run</h2><p>{unique.length} distinct models completed at least one workload on this rig. The table gives the most recent successful observation for each model, ordered from largest to smallest. It includes the runtime, encoding, prompt, effective context and median decode speed.</p><p>Quantization and prompt depth matter at the memory limit. A result establishes fit for the recorded settings. {model&&<a href={linkPair(model,rig)}>Inspect all measured contexts for {model.name}</a>}</p></section><RunTable rows={largestPerModel}/>
+<section class="block"><div class="section-head"><div><h2>Observed failures</h2><p>{oom.length} out-of-memory attempts · {failures.length-oom.length} other runtime errors. A runtime error alone does not establish a memory limit.</p></div></div>{failures.length?<RunTable rows={failures}/>:<p class="empty-card">There are no published failed attempts for this rig.</p>}</section></Layout>

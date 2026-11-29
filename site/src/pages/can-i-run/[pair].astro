@@ -1,10 +1,20 @@
 ---
+import RuntimeMatrix from '../../components/RuntimeMatrix.astro';
 import Layout from '../../components/Layout.astro';import RunTable from '../../components/RunTable.astro';import Affiliate from '../../components/Affiliate.astro';
-import {combinations,catalog,linkPair,latest} from '../../lib/catalog';
+import {combinations,catalog,linkPair,latest,observed} from '../../lib/catalog';
 import {initial,assess,num,hrefFor,matchesDevice,matchesModel,footprints} from '../../lib/engine';
 export function getStaticPaths(){return combinations.map(({m,d})=>({params:{pair:m.slug+'-on-'+d.id},props:{m,d}}))}
 const {m,d}=Astro.props;const s=initial(catalog,m,d);const a=assess(catalog,s);const rows=latest.filter(r=>matchesDevice(r,d)&&matchesModel(r,m));
-const measured=a.run?.status==='ok'||a.run?.status==='oom';
+const pairAttempts=observed.filter(r=>matchesDevice(r,d)&&matchesModel(r,m));
+const measured=!!a.run;
+const schema={
+ '@context':'https://schema.org','@type':'Dataset',name:m.name+' inference observations on '+d.name,
+ description:pairAttempts.length+' observed attempts with recorded runtime, prompt length, effective context and outcome.',
+ url:new URL(linkPair(m,d),Astro.site).href, creator:{'@type':'Organization',name:'Local AI Bench',url:Astro.site?.href},
+ measurementTechnique:'Single-stream, on-device inference with runtime-specific timing.',
+ variableMeasured:['Prompt throughput','Decode throughput','Peak memory','Runtime outcome'],
+ distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:new URL('/data/pairs/'+m.slug+'-on-'+d.id+'.json',Astro.site).href},
+};
 const display=a.run?.status==='ok'&&a.run.results.gen_tps!=null?num(a.run.results.gen_tps)+' tok/s measured in '+a.run.backend.name+' '+a.run.backend.version+' on '+a.run.timestamp.slice(0,10):a.speed?'The calibrated estimate is '+num(a.speed.low)+'–'+num(a.speed.high)+' tok/s.':'Decode speed is pending a matching test or calibration series.';
 const contexts=[4096,8192,16384,32768].filter(ctx=>!m.max_context||ctx<=m.max_context).map(ctx=>({ctx,mem:footprints(m,s.quant,ctx)}));
 const title='Can You Run '+m.name+' on '+d.name+'?';
@@ -14,12 +24,14 @@ const faq:[string,string][]=[
  ['How much difference does context make?',a.memory?'At '+num(s.context,0)+' tokens, the estimated FP16 attention cache is '+num(a.memory.cache,2)+' GB. The weight allocation stays around '+num(a.memory.weight,2)+' GB when only context changes.':'Cache dimensions for the chosen artifact are unavailable.'],
 ];
 ---
-<Layout title={title+' '+(measured?'Measured Performance':'Estimated Memory Fit')} desc={'Model fit, context memory and available decode-speed observations for '+m.name+' on '+d.name+'. Check the runtime and quantization behind the verdict.'} trail={[['Models','/models/'],[m.name,'/models/'+m.slug+'/'],[d.name,linkPair(m,d)]]} faq={faq} og={'pair-'+m.slug+'-on-'+d.id}>
+<Layout noindex={!pairAttempts.length} schema={schema} title={title+' '+(measured?'Measured Performance':'Estimated Memory Fit')} desc={'Model fit, context memory and available decode-speed observations for '+m.name+' on '+d.name+'. Check the runtime and quantization behind the verdict.'} trail={[['Models','/models/'],[m.name,'/models/'+m.slug+'/'],[d.name,linkPair(m,d)]]} faq={faq} og={'pair-'+m.slug+'-on-'+d.id}>
 <header class="article-head"><h1>{title}</h1><p class="lede">{s.quant} · {s.backend} · {num(s.prompt,0)}-token input · {num(s.context,0)}-token context window</p></header>
 <div class="two-col"><section class="article"><h2>{a.fit}</h2><p><span class:list={['badge',measured?'measured':'estimated']}>{measured?'Measured':'Estimated'}</span> {a.run?'Run recorded '+a.run.timestamp.slice(0,10)+' UTC with '+a.run.backend.name+' '+a.run.backend.version+'.':''} {a.memory?'The estimated working allocation is '+num(a.memory.total)+' GB for '+m.name+' in '+s.quant+'.':''}</p><p>{display} {d.platform==='apple'?'The GPU shares its '+d.memory_gb+' GB pool with macOS.':'The GPU has '+d.memory_gb+' GB of dedicated memory.'}</p><a href={hrefFor(s)} class="button">Adjust configuration</a></section>
 <dl class="facts"><div class="fact"><dt>Estimated weights</dt><dd>{num(a.memory?.weight)} GB</dd></div><div class="fact"><dt>Estimated FP16 cache</dt><dd>{num(a.memory?.cache)} GB</dd></div><div class="fact"><dt>Estimated overhead</dt><dd>{num(a.memory?.overhead)} GB</dd></div><div class="fact"><dt>{d.platform==='apple'?'Estimated GPU budget':'Rated VRAM'}</dt><dd>{a.budgetLow===a.budgetHigh?num(a.budgetHigh,0):num(a.budgetLow)+'–'+num(a.budgetHigh)} GB</dd></div></dl></div>
+{m.attention_note&&<p class="small">{m.attention_note}</p>}
 <section class="block"><div class="section-head"><h2>Context sensitivity</h2><span class="badge estimated">Estimated</span></div><div class="table-wrap"><table><thead><tr><th>Context capacity</th><th>Cache</th><th>Total allocation</th></tr></thead><tbody>{contexts.map(({ctx,mem})=><tr><td>{num(ctx,0)} tokens</td><td>{num(mem?.cache,2)} GB</td><td>{num(mem?.total,2)} GB</td></tr>)}</tbody></table></div></section>
-<section class="block"><div class="section-head"><h2>Recorded tests</h2></div><RunTable rows={rows}/></section>
-{(a.fit==='Exceeds GPU budget'||a.fit==='Near the limit'||a.fit==='Out of memory')&&<Affiliate kind="cloud"/>}
+<section class="block"><div class="section-head"><div><h2>Backend and context measurements</h2><p>Each cell shows the recorded median for its named encoding and effective window. Runtime-specific encodings and memory counters can differ.</p></div></div><RuntimeMatrix rows={rows}/></section>
+<section class="block"><div class="section-head"><h2>Recorded attempts</h2><a href={'/data/pairs/'+m.slug+'-on-'+d.id+'.json'} download>Download pair JSON</a></div><RunTable rows={pairAttempts}/></section>
+{(a.fit==='Exceeds GPU budget'||a.fit==='Near the limit'||a.fit==='Did not fit')&&<Affiliate kind="cloud"/>}
 <section class="block"><div class="section-head"><h2>Related profiles</h2></div><div class="rowset"><a class="row-link" href={'/models/'+m.slug+'/'}><strong>{m.name}</strong><span>Model details</span></a><a class="row-link" href={'/devices/'+d.id+'/'}><strong>{d.name}</strong><span>Hardware profile</span></a></div></section>
 </Layout>

@@ -1,0 +1,20 @@
+---
+import Layout from '../../components/Layout.astro';
+import RuntimeMatrix from '../../components/RuntimeMatrix.astro';
+import {models,rig,latest,linkPair} from '../../lib/catalog';
+import {matchesDevice,matchesModel} from '../../lib/engine';
+const rows=latest.filter(r=>matchesDevice(r,rig));
+const runtimes=['mlx','llama.cpp','ollama'];
+const coverage=runtimes.map(backend=>({backend,rows:rows.filter(r=>r.backend.name===backend)}));
+const multi=models.map(m=>({m,rows:rows.filter(r=>matchesModel(r,m))})).filter(group=>new Set(group.rows.map(r=>r.backend.name)).size>1).sort((a,b)=>b.m.params_b-a.m.params_b);
+const faq:[string,string][]=[
+ ['Which runtime is fastest on M4 Max?','The ranking depends on the model, its artifact, prompt and context. This report displays observed rates with their encodings and runtime versions. It does not select a cross-format winner.'],
+ ['Why are some cells empty?','A workload needs an observed attempt. Missing runtime and context combinations are labeled Not measured.'],
+ ['Can I compare peak memory across these runtimes?','MLX reports allocations from the MLX memory counter. Sampled process resident memory covers a different set of allocations. Compare peaks within the same reporting method.'],
+];
+---
+<Layout title="MLX vs llama.cpp vs Ollama on M4 Max 64 GB" desc="Compare first-party M4 Max measurements for MLX, llama.cpp and Ollama at recorded prompt lengths, artifact encodings and context windows." trail={[['Runtime comparison','/compare/mlx-vs-llama-cpp-vs-ollama-m4-max/']]} faq={faq} og="runtime-comparison"><header class="article-head"><h1>MLX vs llama.cpp vs Ollama on M4 Max</h1><p class="lede">Observed decode, prefill and memory results from our M4 Max 64 GB test machine. Each row retains its model encoding and effective context.</p></header>
+<section class="article"><h2>Coverage on the test rig</h2><p>The latest export contains {rows.length} workloads on this Mac. {multi.length} models have observations from at least two backends. The matrices below include only those models.</p><p>For a controlled speed comparison, match the model artifact and precision, output length, prompt, context, batch and protocol. MLX and GGUF can store different tensors, and llama-bench uses a different window from the other runtimes. Values from different conditions describe separate configurations.</p></section>
+<div class="table-wrap"><table><thead><tr><th>Backend</th><th>Latest workloads</th><th>Successful</th><th>Out of memory</th><th>Runtime errors</th></tr></thead><tbody>{coverage.map(c=><tr><th scope="row">{c.backend}</th><td>{c.rows.length}</td><td>{c.rows.filter(r=>r.status==='ok').length}</td><td>{c.rows.filter(r=>r.status==='oom').length}</td><td>{c.rows.filter(r=>r.status==='error').length}</td></tr>)}</tbody></table></div>
+{multi.map(({m,rows})=><section class="block"><div class="section-head"><h2>{m.name}</h2><a href={linkPair(m,rig)}>Model and device details</a></div><RuntimeMatrix rows={rows}/></section>)}{!multi.length&&<p class="empty-card">No model has measured workloads on multiple backends yet.</p>}
+</Layout>

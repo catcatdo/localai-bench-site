@@ -795,7 +795,13 @@
       ]
     },
     "config_source": "https://huggingface.co/openai/gpt-oss-20b/blob/6cee5e81ee83917806bbde320786a8fb61efebee/config.json",
-    "release_source": "https://openai.com/index/introducing-gpt-oss/"
+    "release_source": "https://openai.com/index/introducing-gpt-oss/",
+    "quantization_note": "MXFP4 stores expert weights in a four-bit floating-point format. The MLX MXFP4-Q4 and MXFP4-Q8 conversions preserve the expert format and use four- or eight-bit affine quantization, respectively, for designated non-expert weights.",
+    "quantization_sources": [
+      "https://huggingface.co/openai/gpt-oss-20b",
+      "https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q4/blob/main/config.json",
+      "https://huggingface.co/mlx-community/gpt-oss-20b-MXFP4-Q8/blob/main/config.json"
+    ]
   },
   {
     "slug": "gpt-oss-120b",
@@ -829,7 +835,13 @@
       ]
     },
     "config_source": "https://huggingface.co/openai/gpt-oss-120b/blob/b5c939de8f754692c1647ca79fbf85e8c1e70f8a/config.json",
-    "release_source": "https://openai.com/index/introducing-gpt-oss/"
+    "release_source": "https://openai.com/index/introducing-gpt-oss/",
+    "quantization_note": "MXFP4 stores expert weights in a four-bit floating-point format. The MLX MXFP4-Q4 and MXFP4-Q8 conversions preserve the expert format and use four- or eight-bit affine quantization, respectively, for designated non-expert weights.",
+    "quantization_sources": [
+      "https://huggingface.co/openai/gpt-oss-120b",
+      "https://huggingface.co/mlx-community/gpt-oss-120b-MXFP4-Q4/blob/main/config.json",
+      "https://huggingface.co/mlx-community/gpt-oss-120b-MXFP4-Q8/blob/main/config.json"
+    ]
   },
   {
     "slug": "gemma-3-1b",
