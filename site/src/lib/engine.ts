@@ -12,7 +12,9 @@ export interface Device {
   gpu_cores:number | null; platform:string; release_date:string | null; price_usd:number | null; source:string;
 }
 export interface Run {
-  aggregation?:string; protocol?:number; artifact_revision?:string; notes?:string; measurement?:{memory:string;gpu_memory_profile?:GpuMemoryProfile;wired_limit_mb?:number|null}; preflight?:{metal_recommended_working_set_bytes?:number|null}; id:string; timestamp:string; status:'ok'|'oom'|'error';
+  aggregation?:string; protocol?:number; artifact_revision?:string; notes?:string;
+  measurement?:{memory:string;gpu_memory_profile?:GpuMemoryProfile;wired_limit_mb?:number|null;ollama_reported_residency_bytes?:{size:number|null;size_vram:number|null}[]};
+  preflight?:{metal_recommended_working_set_bytes?:number|null}; id:string; timestamp:string; status:'ok'|'oom'|'error';
   model:{id?:string;slug?:string;name:string;sha256?:string;params_b?:number}; device:{id?:string;chip:string;memory_gb:number;os?:string};
   backend:{name:string;version:string}; quant:{name:string;bits_per_weight:number | null};
   test:{prompt_tokens:number;gen_tokens:number;context_size:number;batch:number;repeats:number;prompt_recipe?:string;prompt_sha256?:string};

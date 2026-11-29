@@ -50,6 +50,9 @@ const lines = backends.flatMap(backend => {
         {cells.map(r=><td>{r?<div>
           <OutcomeBadge status={r.status}/>
           {r.status==='ok'&&<><strong class="td-sub">{num(r.results.gen_tps)} tok/s median decode</strong><DecodeVariation run={r}/></>}
+          {r.measurement?.ollama_reported_residency_bytes?.some(({size, size_vram}) =>
+            size != null && size_vram != null && size_vram > 0 && size_vram < size
+          ) && <small class="td-sub">Partial GPU residency reported by Ollama</small>}
           <small class="td-sub">Recorded sysctl value {num(r.measurement?.wired_limit_mb,0)}</small>
           {r.preflight?.metal_recommended_working_set_bytes!=null&&<small class="td-sub">Metal recommendation {num(r.preflight.metal_recommended_working_set_bytes/2**30,2)} GiB</small>}
           <a class="td-sub" href={'/data/#'+r.id}>{date(r.timestamp)} UTC · view run</a>
