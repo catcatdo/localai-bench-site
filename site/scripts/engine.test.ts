@@ -29,5 +29,13 @@ test('llama.cpp defaults and custom observed working contexts are selectable',as
  assert.equal(result.context,768);
  assert.deepEqual(scenariosFor('llama.cpp',[other],m,d,'4bit'),[
   {prompt:512,context:640},{prompt:512,context:768},{prompt:4096,context:4224},{prompt:16384,context:16512}]);
- assert.deepEqual(scenariosFor('mlx',[],m,d,'4bit')[0],{prompt:512,context:8192});
+ for(const backend of ['mlx','ollama'] as const){
+  const options=scenariosFor(backend,[],m,d,'4bit');
+  for(const [prompt,legacy] of [[512,8192],[4096,8192],[16384,32768]]){
+   assert.ok(options.some(v=>v.prompt===prompt && v.context===prompt+128));
+   assert.ok(options.some(v=>v.prompt===prompt && v.context===legacy));
+  }
+ }
+ assert.equal(initial({...c,runs:[r]},m,d).context,8192);
+ assert.equal(selectRun([r],m,d,{...s,context:640}),undefined);
 });

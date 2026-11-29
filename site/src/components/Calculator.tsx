@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'preact/hooks';
-import {assess,availableQuants,backends,date,initial,num,scenariosFor,type Backend,type Catalog,type Selection} from '../lib/engine';
+import {assess,availableQuants,backends,date,initial,num,scenariosFor,windowCohort,type Backend,type Catalog,type Selection} from '../lib/engine';
 import Field from './Field';
 const choices=(items:string[])=>items.map(value=>({label:value,value}));
 function valid(c:Catalog,input:Selection):Selection {
@@ -54,7 +54,7 @@ export default function Calculator({catalog:c}:{catalog:Catalog}){
    <Field id="memory" label={d.platform==='apple'?'Unified memory':'Video memory'} value={d.id} options={c.devices.filter(v=>deviceClass(v)===deviceClass(d)).map(v=>({value:v.id,label:v.memory_gb+' GB · '+v.name}))} change={v=>change({device:v})}/>
    <Field id="runtime" label="Backend" value={s.backend} options={bs.length?choices(bs):[{value:'llama.cpp',label:'No cataloged runtime'}]} change={v=>change({backend:v as Backend})}/>
    <Field id="quant" label="Quantization" value={s.quant} options={s.quant?choices(availableQuants(m,s.backend,c.runs)):[{value:'',label:'No artifact listed'}]} change={v=>change({quant:v})}/>
-   <Field id="context" label="Prompt / context window" value={s.prompt+'/'+s.context} options={scenarios.map(v=>({value:v.prompt+'/'+v.context,label:num(v.prompt,0)+' / '+num(v.context,0)+' tokens'}))} change={v=>change(scenarios.find(p=>p.prompt+'/'+p.context===v)!)}/>
+   <Field id="context" label="Prompt / context window" value={s.prompt+'/'+s.context} options={scenarios.map(v=>({value:v.prompt+'/'+v.context,label:num(v.prompt,0)+' / '+num(v.context,0)+' · '+windowCohort(v.prompt,v.context,s.backend)}))} change={v=>change(scenarios.find(p=>p.prompt+'/'+p.context===v)!)}/>
   </div></div>
   <div class="display-pane" aria-live="polite" aria-atomic="true">
    <div class="readout-top"><span class="kicker">Configuration result</span><span class={'badge '+(measured?'measured':'estimated')}>{measured?'Measured':'Estimated'}</span></div>

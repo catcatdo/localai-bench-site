@@ -20,11 +20,17 @@ export interface Run {
 export interface Selection { model:string; device:string; backend:Backend; quant:string; prompt:number; context:number }
 export interface Catalog {models:Model[];devices:Device[];runs:Run[]}
 export const backends:Backend[]=['ollama','llama.cpp','mlx'];
-const standardScenarios = [
+const legacyScenarios = [
   {prompt:512,context:8192}, {prompt:4096,context:8192}, {prompt:16384,context:32768},
 ];
+export function windowCohort(prompt:number,context:number,backend:string){
+  if(context===prompt+128) return 'shared window';
+  if(backend!=='llama.cpp' && legacyScenarios.some(v=>v.prompt===prompt&&v.context===context)) return 'legacy window';
+  return 'custom window';
+}
 export function scenariosFor(backend:Backend, rows:Run[], model:Model, device:Device, quant:string) {
-  const defaults=standardScenarios.map(({prompt,context})=>({prompt,context:backend==='llama.cpp'?prompt+128:context}));
+  const common=legacyScenarios.map(({prompt})=>({prompt,context:prompt+128}));
+  const defaults=backend==='llama.cpp'?common:[...common,...legacyScenarios];
   const found=rows.filter(r=>r.backend.name===backend&&matchesModel(r,model)&&matchesDevice(r,device)&&r.quant.name===quant&&
     r.test.gen_tokens===128&&r.test.batch===1).map(r=>({prompt:r.test.prompt_tokens,context:r.test.context_size}));
   return [...new Map([...defaults,...found].map(p=>[p.prompt+'/'+p.context,p])).values()].sort((a,b)=>a.prompt-b.prompt||a.context-b.context);
@@ -92,7 +98,7 @@ export function initial(c:Catalog,model?:Model,device?:Device):Selection {
   const run=rows.find(r=>c.models.some(m=>matchesModel(r,m)));
   const m=model||(run&&c.models.find(v=>matchesModel(run,v)))||c.models.find(v=>v.slug==='qwen3-32b')||c.models[0];
   const b=run?.backend.name as Backend ||backends.find(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length)||'llama.cpp';
-  return {device:d.id,model:m.slug,backend:b,quant:run?.quant.name||availableQuants(m,b,c.runs)[0]||'Q4_K_M',prompt:run?.test.prompt_tokens||512,context:run?.test.context_size||(b==='llama.cpp'?640:8192)};
+  return {device:d.id,model:m.slug,backend:b,quant:run?.quant.name||availableQuants(m,b,c.runs)[0]||'Q4_K_M',prompt:run?.test.prompt_tokens||512,context:run?.test.context_size||640};
 }
 export const num=(n:number|null|undefined,digits=1)=>Number.isFinite(n)?Number(n).toLocaleString('en-US',{maximumFractionDigits:digits,minimumFractionDigits:digits}):'—';
 export const date=(s:string)=>s.slice(0,10);

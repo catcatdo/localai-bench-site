@@ -1,5 +1,6 @@
 ---
-import {date,num,type Run} from '../lib/engine';
+import OutcomeBadge from './OutcomeBadge';
+import {date,num,windowCohort,type Run} from '../lib/engine';
 interface Props {rows:Run[]}
 const {rows}=Astro.props;
 const runtimes=['mlx','llama.cpp','ollama'];
@@ -13,4 +14,4 @@ const groups=runtimes.flatMap(backend=>{
 });
 ---
 <div class="table-wrap" tabindex="0" role="region" aria-label="Observed runtime and prompt benchmarks"><table><thead><tr><th scope="col">Backend / quantization</th>{prompts.map(prompt=><th scope="col">{num(prompt,0)} input tokens</th>)}</tr></thead>
-<tbody>{groups.map(group=><tr><th scope="row">{group.backend}<span class="td-sub">{group.quant||'No observed encoding'}</span></th>{group.cells.map(cell=><td>{cell.length?cell.map(r=><div class="matrix-observation"><strong>{r.status==='ok'?num(r.results.gen_tps)+' tok/s':r.status==='oom'?'Did not fit (OOM)':'Run error'}</strong><small class="td-sub">{r.status==='ok'?'Median decode · ':''}{num(r.test.context_size,0)} context</small>{r.status==='ok'&&<small class="td-sub">Prefill {num(r.results.prompt_tps)} tok/s · peak {num(r.results.peak_memory_gb)} GB</small>}<a class="td-sub" href={'/data/#'+r.id}>{date(r.timestamp)} UTC · {r.backend.version}</a></div>):<span class="small">Not measured</span>}</td>)}</tr>)}</tbody></table></div>
+<tbody>{groups.map(group=><tr><th scope="row">{group.backend}<span class="td-sub">{group.quant||'No observed encoding'}</span></th>{group.cells.map(cell=><td>{cell.length?cell.map(r=><div class="matrix-observation"><strong>{r.status==='ok'?num(r.results.gen_tps)+' tok/s':<OutcomeBadge status={r.status}/>}</strong><small class="td-sub">{r.status==='ok'?'Median decode · ':''}{num(r.test.context_size,0)} · {windowCohort(r.test.prompt_tokens,r.test.context_size,r.backend.name)}</small>{r.status==='ok'&&<small class="td-sub">Prefill {num(r.results.prompt_tps)} tok/s · peak {num(r.results.peak_memory_gb)} GB</small>}<a class="td-sub" href={'/data/#'+r.id}>{date(r.timestamp)} UTC · {r.backend.version}</a></div>):<span class="small">Not measured</span>}</td>)}</tr>)}</tbody></table></div>
