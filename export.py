@@ -1,5 +1,6 @@
 """Export the latest completed measurement for each comparable workload."""
 import json
+from copy import deepcopy
 import os
 from pathlib import Path
 
@@ -18,8 +19,24 @@ def atomic(path, content):
     temp.replace(path)
 
 
+def normalized(record, catalog):
+    """Attach the current sourced metadata while preserving the immutable timing evidence."""
+    row = deepcopy(record)
+    model = catalog.get(row["model"]["id"])
+    if model:
+        for field in ("name", "family", "params_b", "active_params_b", "architecture", "hf_repo"):
+            if field in model:
+                row["model"][field] = model[field]
+        count = model.get("params_b")
+        if count:
+            row["quant"]["bits_per_weight"] = row["quant"]["file_size_gb"] * 8 / count
+    return row
+
+
 def export():
     latest = {}
+    model_file = ROOT / "data/models.json"
+    catalog = {m["slug"]: m for m in json.loads(model_file.read_text())} if model_file.exists() else {}
     file = ROOT / "results/results.jsonl"
     for line in file.read_text().splitlines() if file.exists() else []:
         row = json.loads(line)
@@ -27,7 +44,7 @@ def export():
             continue
         k = key(row)
         if k not in latest or row["timestamp"] > latest[k]["timestamp"]:
-            latest[k] = row
+            latest[k] = normalized(row, catalog)
     rows = sorted(latest.values(), key=lambda r: r["timestamp"], reverse=True)
     atomic(ROOT / "data/benchmarks.json", json.dumps(rows, indent=2, allow_nan=False) + "\n")
     return len(rows)

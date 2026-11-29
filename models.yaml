@@ -497,6 +497,1166 @@
       "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-7B-8bit",
       "revision": "e16f33910798366569bd763abb4edf246fba4922",
       "download_bytes": 8103481374
+    },
+    {
+      "slug": "qwen3-32b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "Qwen/Qwen3-32B-GGUF",
+      "revision": "938a7432affaec9157f883a87164e2646ae17555",
+      "file": "Qwen3-32B-Q4_K_M.gguf",
+      "expected_bytes": 19762149024,
+      "sha256": "efd971561896866f0e910cce52761ca77b1b138090c7f15fe284676d57d1f689"
+    },
+    {
+      "slug": "qwen3-32b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "Qwen/Qwen3-32B-GGUF",
+      "revision": "938a7432affaec9157f883a87164e2646ae17555",
+      "file": "Qwen3-32B-Q5_K_M.gguf",
+      "expected_bytes": 23214831232,
+      "sha256": "82ec20068a0cc9388ffc93eb968015b0941931d0ff65a216baba5b4824d2a966"
+    },
+    {
+      "slug": "qwen3-32b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "Qwen/Qwen3-32B-GGUF",
+      "revision": "938a7432affaec9157f883a87164e2646ae17555",
+      "file": "Qwen3-32B-Q8_0.gguf",
+      "expected_bytes": 34817718912,
+      "sha256": "2c50eb8aad05047dbf24fa014eb621adf552e14176cabe0c5db4ef38c91e2169"
+    },
+    {
+      "slug": "qwen3-32b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3:32b-q4_K_M",
+      "expected_bytes": 20201240160,
+      "sha256": "3291abe70f16ee9682de7bfae08db5373ea9d6497e614aaad63340ad421d6312"
+    },
+    {
+      "slug": "qwen3-32b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3:32b-q8_0",
+      "expected_bytes": 35132291680,
+      "sha256": "de447d788da3df6b4ea340408b13fc2c3a2043a2dfc19178b12d501a4bd96484"
+    },
+    {
+      "slug": "qwen3-32b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3-32B-4bit",
+      "revision": "bcaaf7f538adf166c1080a2befdb4f6019f66639",
+      "download_bytes": 18445872022
+    },
+    {
+      "slug": "qwen3-32b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3-32B-8bit",
+      "revision": "916c25b033bc96694567ad50c60ab4759a21bad2",
+      "download_bytes": 34826595614
+    },
+    {
+      "slug": "qwen3-30b-a3b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "Qwen/Qwen3-30B-A3B-GGUF",
+      "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
+      "file": "Qwen3-30B-A3B-Q4_K_M.gguf",
+      "expected_bytes": 18556685824,
+      "sha256": "0d003f6662faee786ed5da3e31b29c978de5ae5d275c8794c606a7f3c01aa8f5"
+    },
+    {
+      "slug": "qwen3-30b-a3b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "Qwen/Qwen3-30B-A3B-GGUF",
+      "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
+      "file": "Qwen3-30B-A3B-Q5_K_M.gguf",
+      "expected_bytes": 21725580800,
+      "sha256": "e6db7da56bdb19ba30541c73628f15e8f1f45be1b1f96df4383e03fec375e43a"
+    },
+    {
+      "slug": "qwen3-30b-a3b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "Qwen/Qwen3-30B-A3B-GGUF",
+      "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
+      "file": "Qwen3-30B-A3B-Q8_0.gguf",
+      "expected_bytes": 32483931648,
+      "sha256": "4ad960d180b16f56024f5b704697e5dd5b0837167c2e515ef0569abfc599743c"
+    },
+    {
+      "slug": "qwen3-30b-a3b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3:30b-a3b-q4_K_M",
+      "expected_bytes": 18622549504,
+      "sha256": "e9183b5c18a0cf736578c1e3d1cbd4b7e98e3ad3be6176b68c20f156d54a07ac"
+    },
+    {
+      "slug": "qwen3-30b-a3b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3:30b-a3b-q8_0",
+      "expected_bytes": 32531117568,
+      "sha256": "ae354763fe478c790125fb993e59bb1266655b3fa721eebe4a931660c3ed2ce9"
+    },
+    {
+      "slug": "qwen3-30b-a3b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3-30B-A3B-4bit",
+      "revision": "d388dead1515f5e085ef7a0431dd8fadf0886c57",
+      "download_bytes": 17190783781
+    },
+    {
+      "slug": "qwen3-30b-a3b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3-30B-A3B-8bit",
+      "revision": "7d5b2e500d961076e3c16d6bf957b9c36783b0f5",
+      "download_bytes": 32456739712
+    },
+    {
+      "slug": "qwen3-6-27b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "unsloth/Qwen3.6-27B-GGUF",
+      "revision": "82d411acf4a06cfb8d9b073a5211bf410bfc29bf",
+      "file": "Qwen3.6-27B-Q4_K_M.gguf",
+      "expected_bytes": 16817244384,
+      "sha256": "5ed60d0af4650a854b1755bd392f9aef4872643dc25a254bc68043fa638392a0"
+    },
+    {
+      "slug": "qwen3-6-27b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "unsloth/Qwen3.6-27B-GGUF",
+      "revision": "82d411acf4a06cfb8d9b073a5211bf410bfc29bf",
+      "file": "Qwen3.6-27B-Q5_K_M.gguf",
+      "expected_bytes": 19509790944,
+      "sha256": "cfecab168156269f25d5ffe9e13cf2a401ca2f43a9693fa00bcd1625316ccbde"
+    },
+    {
+      "slug": "qwen3-6-27b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "unsloth/Qwen3.6-27B-GGUF",
+      "revision": "82d411acf4a06cfb8d9b073a5211bf410bfc29bf",
+      "file": "Qwen3.6-27B-Q8_0.gguf",
+      "expected_bytes": 28595763424,
+      "sha256": "f93f517f38e696d35a1a7df2c0e3155a64f4c4dcd662107a146ae263f7fb14ce"
+    },
+    {
+      "slug": "qwen3-6-27b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3.6:27b-q4_K_M",
+      "expected_bytes": 17420420832,
+      "sha256": "83c54730a5fea8a0958598c01617c1419c431e93b33bacf980b49a420c798926"
+    },
+    {
+      "slug": "qwen3-6-27b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3.6:27b-q8_0",
+      "expected_bytes": 29047083200,
+      "sha256": "da30289e88f0d0209437ba072f76bfbdbe549235c3203f3b88775c5b8e11038f"
+    },
+    {
+      "slug": "qwen3-6-27b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3.6-27B-4bit",
+      "revision": "c000ac2c2057d94be3fa931000c31723aac53282",
+      "download_bytes": 16081487798
+    },
+    {
+      "slug": "qwen3-6-27b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3.6-27B-8bit",
+      "revision": "c5a593c1475a746e43a543b0a02bd2b357e5745f",
+      "download_bytes": 29528164460
+    },
+    {
+      "slug": "qwen3-6-35b-a3b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Qwen_Qwen3.6-35B-A3B-GGUF",
+      "revision": "5c2410d71524f4f72b023ce8daf7a80528226d5f",
+      "file": "Qwen_Qwen3.6-35B-A3B-Q4_K_M.gguf",
+      "expected_bytes": 22285080192,
+      "sha256": "b46fedd33e0bfb0cae308aa3c158d0a4b2c4a1d2185a1ed6f093cdaf39064772"
+    },
+    {
+      "slug": "qwen3-6-35b-a3b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Qwen_Qwen3.6-35B-A3B-GGUF",
+      "revision": "5c2410d71524f4f72b023ce8daf7a80528226d5f",
+      "file": "Qwen_Qwen3.6-35B-A3B-Q5_K_M.gguf",
+      "expected_bytes": 25913185920,
+      "sha256": "ec438d1326eb11d8bb94785c54739cd4b60b01ae32bd8532e232a046b19d296d"
+    },
+    {
+      "slug": "qwen3-6-35b-a3b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "unsloth/Qwen3.6-35B-A3B-GGUF",
+      "revision": "a483e9e6cbd595906af30beda3187c2663a1118c",
+      "file": "Qwen3.6-35B-A3B-Q8_0.gguf",
+      "expected_bytes": 36903140320,
+      "sha256": "d1a395809f65a43a13ad119eb4e7acdef1ac6d68120f39902c8ab96e72794a59"
+    },
+    {
+      "slug": "qwen3-6-35b-a3b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3.6:35b-a3b",
+      "expected_bytes": 21718480960,
+      "sha256": "d372de8e934898a59e6ccfabc3368474711384d8f1fd4d22d87a3f0a45400cdc"
+    },
+    {
+      "slug": "qwen3-6-35b-a3b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3.6:35b-a3b-q8_0",
+      "expected_bytes": 37802149152,
+      "sha256": "dbc0f60fd67100ade99979268e58d1fa8a2452cb6e632dc23e01d03436526f15"
+    },
+    {
+      "slug": "qwen3-6-35b-a3b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3.6-35B-A3B-4bit",
+      "revision": "38740b847e4cb78f352aba30aa41c76e08e6eb46",
+      "download_bytes": 20429166969
+    },
+    {
+      "slug": "qwen3-6-35b-a3b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3.6-35B-A3B-8bit",
+      "revision": "e06a74e6236a60c8367e1a3214e83d8b61b637b0",
+      "download_bytes": 37748365700
+    },
+    {
+      "slug": "qwen3-8-27b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "unsloth/Qwen3.8-27B-GGUF",
+      "revision": "4af51b3542f775b0a8e4b310bfb3f17e01c306c9",
+      "file": "Qwen3.8-27B-Q8_0.gguf",
+      "expected_bytes": 29047086048,
+      "sha256": "a680f44a06920e5d689774823782006aa3acc8db95750323373b24139b67e348"
+    },
+    {
+      "slug": "qwen3-8-27b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3.8:27b-q4_K_M",
+      "expected_bytes": 16810714464,
+      "sha256": "f5f1dd8920d417aac2718b0bda3403da274301efdd6760b4f0f4b864ff2ad57d"
+    },
+    {
+      "slug": "qwen3-8-27b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3.8:27b-q8_0",
+      "expected_bytes": 29047084384,
+      "sha256": "2bb22714289826d7b9e0ba376c3ce47d08bce39abe598745857c44d88c09bdbf"
+    },
+    {
+      "slug": "qwen3-8-27b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3.8-27B-4bit",
+      "revision": "b935172e4bb5dcd0543774a34748fb92422e3027",
+      "download_bytes": 16074308726
+    },
+    {
+      "slug": "qwen3-8-27b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3.8-27B-8bit",
+      "revision": "1159008f24a3f97d7afd366fcfee9a79f3bd2b94",
+      "download_bytes": 29524339115
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "llamacpp",
+      "quant": "Q2_K",
+      "repo": "bartowski/Llama-3.3-70B-Instruct-GGUF",
+      "revision": "b6c5c9f176f3279204034e1d16d393105e95cb88",
+      "file": "Llama-3.3-70B-Instruct-Q2_K.gguf",
+      "expected_bytes": 26375113696,
+      "sha256": "9b2b9e9b0b0c8c2a6fc331b4df3cd837859be5634778f665e8d64765f123df25"
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "llamacpp",
+      "quant": "Q3_K_M",
+      "repo": "bartowski/Llama-3.3-70B-Instruct-GGUF",
+      "revision": "b6c5c9f176f3279204034e1d16d393105e95cb88",
+      "file": "Llama-3.3-70B-Instruct-Q3_K_M.gguf",
+      "expected_bytes": 34267499488,
+      "sha256": "50221eecf9fd26481a55804e74581123f3a175cc589d044bee3306bc53f137c1"
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Llama-3.3-70B-Instruct-GGUF",
+      "revision": "b6c5c9f176f3279204034e1d16d393105e95cb88",
+      "file": "Llama-3.3-70B-Instruct-Q4_K_M.gguf",
+      "expected_bytes": 42520398816,
+      "sha256": "32df3baccb556f9840059b2528b2dee4d3d516b24afdfb9d0c56ff5f63e3a664"
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Llama-3.3-70B-Instruct-GGUF",
+      "revision": "b6c5c9f176f3279204034e1d16d393105e95cb88",
+      "file": "Llama-3.3-70B-Instruct-Q5_K_M/Llama-3.3-70B-Instruct-Q5_K_M-00001-of-00002.gguf",
+      "expected_bytes": 49949822112,
+      "files": [
+        {
+          "file": "Llama-3.3-70B-Instruct-Q5_K_M/Llama-3.3-70B-Instruct-Q5_K_M-00001-of-00002.gguf",
+          "sha256": "1e0a25b0c10a7590947fce663985c0d5e7401c41ad4cf994dd36d9337c532d3d",
+          "expected_bytes": 39987554880
+        },
+        {
+          "file": "Llama-3.3-70B-Instruct-Q5_K_M/Llama-3.3-70B-Instruct-Q5_K_M-00002-of-00002.gguf",
+          "sha256": "7d1098ce9c1cea0cee718467d0914ad1cdcef501651b0917300284181838cd39",
+          "expected_bytes": 9962267232
+        }
+      ]
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Llama-3.3-70B-Instruct-GGUF",
+      "revision": "b6c5c9f176f3279204034e1d16d393105e95cb88",
+      "file": "Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00001-of-00002.gguf",
+      "expected_bytes": 74975055008,
+      "files": [
+        {
+          "file": "Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00001-of-00002.gguf",
+          "sha256": "0c4ec5083aec2efa104269e8b63e2d9f3322e2fa50511184314093a7b4697878",
+          "expected_bytes": 39927004064
+        },
+        {
+          "file": "Llama-3.3-70B-Instruct-Q8_0/Llama-3.3-70B-Instruct-Q8_0-00002-of-00002.gguf",
+          "sha256": "e5c8858f5feafdc56200bbcbb3c4fadb07cb323c8ed13548dfb798dd1fb24255",
+          "expected_bytes": 35048050944
+        }
+      ]
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "ollama",
+      "quant": "Q2_K",
+      "tag": "llama3.3:70b-instruct-q2_K",
+      "expected_bytes": 26375113408,
+      "sha256": "35a6401f84b6c06d3d87140f6a437240cd02f65cc27216043911cda2bdde9137"
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "ollama",
+      "quant": "Q3_K_M",
+      "tag": "llama3.3:70b-instruct-q3_K_M",
+      "expected_bytes": 34267499200,
+      "sha256": "dae4a55f7017b5454065aa9294d8f4acb05dc9a9f87696479c461ce28b08dcc3"
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "llama3.3:70b-instruct-q4_K_M",
+      "expected_bytes": 42520398528,
+      "sha256": "4824460d29f2058aaf6e1118a63a7a197a09bed509f0e7d4e2efb1ee273b447d"
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "llama3.3:70b-instruct-q8_0",
+      "expected_bytes": 74975054528,
+      "sha256": "4a8a92e57c0f847acc18d361504c13020c7578c34e3444c4c04f70fb601fb058"
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Llama-3.3-70B-Instruct-4bit",
+      "revision": "de2dfaf56839b7d0e834157d2401dee02726874d",
+      "download_bytes": 39705992854
+    },
+    {
+      "slug": "llama-3-3-70b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Llama-3.3-70B-Instruct-8bit",
+      "revision": "c5bfd839cd4cda0e5a39a97e00218d9c56e468af",
+      "download_bytes": 74982186614
+    },
+    {
+      "slug": "gemma-3-12b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "unsloth/gemma-3-12b-it-GGUF",
+      "revision": "d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d",
+      "file": "gemma-3-12b-it-Q4_K_M.gguf",
+      "expected_bytes": 7300778336,
+      "sha256": "15b8fd9d8672cd4240c178c217ca781409291f34e353d2e913b29c7602ceb3ff"
+    },
+    {
+      "slug": "gemma-3-12b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "unsloth/gemma-3-12b-it-GGUF",
+      "revision": "d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d",
+      "file": "gemma-3-12b-it-Q5_K_M.gguf",
+      "expected_bytes": 8445036896,
+      "sha256": "ea6d227c4983534b4661a0ada08328c21afa07c1e3c316fb55c172776cc808b3"
+    },
+    {
+      "slug": "gemma-3-12b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "unsloth/gemma-3-12b-it-GGUF",
+      "revision": "d15e4c7dc21dc55d56bf8549db57a71ad8a2a35d",
+      "file": "gemma-3-12b-it-Q8_0.gguf",
+      "expected_bytes": 12510212576,
+      "sha256": "a774cd9c6f289a6159f4a3f92a7ebca887e15073f92016d53c3593cb440a5982"
+    },
+    {
+      "slug": "gemma-3-12b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "gemma3:12b-it-q4_K_M",
+      "expected_bytes": 7309830496,
+      "sha256": "13576eb6dd8d9d04b4da04d015ff343968628d3c2984195569d9d3585651d4f1"
+    },
+    {
+      "slug": "gemma-3-12b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "gemma3:12b-it-q8_0",
+      "expected_bytes": 12519206144,
+      "sha256": "993f8f8e856095b7c834aad65a4a23600ad31da3b77c2276a9b3cb70d4bd78b4"
+    },
+    {
+      "slug": "gemma-3-12b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/gemma-3-12b-it-4bit",
+      "revision": "86cc6a8dedbc456dd0e4af01a9d09f396f77e558",
+      "download_bytes": 8068018787
+    },
+    {
+      "slug": "gemma-3-12b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/gemma-3-12b-it-8bit",
+      "revision": "e7a87a6f5e32d1ed99112299c1ad5eb819ed2fdd",
+      "download_bytes": 14454092357
+    },
+    {
+      "slug": "gemma-3-27b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "unsloth/gemma-3-27b-it-GGUF",
+      "revision": "7cd0121f2530b00e42c4df952d4cad4418c0b3c1",
+      "file": "gemma-3-27b-it-Q4_K_M.gguf",
+      "expected_bytes": 16546688736,
+      "sha256": "f1b699659942c777bd3ec0bcb527d6ebf34ae14ca76e3af103d58d0c9cbdadee"
+    },
+    {
+      "slug": "gemma-3-27b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "unsloth/gemma-3-27b-it-GGUF",
+      "revision": "7cd0121f2530b00e42c4df952d4cad4418c0b3c1",
+      "file": "gemma-3-27b-it-Q5_K_M.gguf",
+      "expected_bytes": 19271675616,
+      "sha256": "f63ac2bd81ce436aa780e400c22cb8510820991606613aa8d97afb2bb3c862e4"
+    },
+    {
+      "slug": "gemma-3-27b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "unsloth/gemma-3-27b-it-GGUF",
+      "revision": "7cd0121f2530b00e42c4df952d4cad4418c0b3c1",
+      "file": "gemma-3-27b-it-Q8_0.gguf",
+      "expected_bytes": 28707972192,
+      "sha256": "4f8cb99283aa9ed7926280a372e0b04224d2be0b790a03b5ad85d25a18906499"
+    },
+    {
+      "slug": "gemma-3-27b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "gemma3:27b-it-q4_K_M",
+      "expected_bytes": 16555661472,
+      "sha256": "3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45"
+    },
+    {
+      "slug": "gemma-3-27b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "gemma3:27b-it-q8_0",
+      "expected_bytes": 28716862912,
+      "sha256": "58eb61335fd4fda9504acc7780005981cab37683f8a1531071b56aea2634c494"
+    },
+    {
+      "slug": "gemma-3-27b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/gemma-3-27b-it-4bit",
+      "revision": "83acee3d10064661a7a39ead3732dddb16fe15bb",
+      "download_bytes": 16873382186
+    },
+    {
+      "slug": "gemma-3-27b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/gemma-3-27b-it-8bit",
+      "revision": "524cdc4f56a58ef94949ba65dc63a29c48362b1a",
+      "download_bytes": 31082193874
+    },
+    {
+      "slug": "mistral-small-24b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Mistral-Small-24B-Instruct-2501-GGUF",
+      "revision": "62a613c92d5a5f73bba6d348b51433b232c4640c",
+      "file": "Mistral-Small-24B-Instruct-2501-Q4_K_M.gguf",
+      "expected_bytes": 14333908672,
+      "sha256": "d1a6d049f09730c3f8ba26cf6b0b60c89790b5fdafa9a59c819acdfe93fffd1b"
+    },
+    {
+      "slug": "mistral-small-24b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Mistral-Small-24B-Instruct-2501-GGUF",
+      "revision": "62a613c92d5a5f73bba6d348b51433b232c4640c",
+      "file": "Mistral-Small-24B-Instruct-2501-Q5_K_M.gguf",
+      "expected_bytes": 16763983552,
+      "sha256": "a9470aae6112f3dee88d7d2a4469c315696f09ce6d95b6de503cdc546b9713b4"
+    },
+    {
+      "slug": "mistral-small-24b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Mistral-Small-24B-Instruct-2501-GGUF",
+      "revision": "62a613c92d5a5f73bba6d348b51433b232c4640c",
+      "file": "Mistral-Small-24B-Instruct-2501-Q8_0.gguf",
+      "expected_bytes": 25054779072,
+      "sha256": "b4a40c793acbea52ac00236e445a4a17c9443b6ca0910b6bc43ffb1fde6fa758"
+    },
+    {
+      "slug": "mistral-small-24b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "mistral-small:24b-instruct-2501-q4_K_M",
+      "expected_bytes": 14333908384,
+      "sha256": "102a747c137683e81d431dab05d8f2158df4ab6f162f8f9019425a43d51e0e9f"
+    },
+    {
+      "slug": "mistral-small-24b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "mistral-small:24b-instruct-2501-q8_0",
+      "expected_bytes": 25054778784,
+      "sha256": "a58ad27c3b12c567ca6a60806696a7689f9cf929f2a56aa7189c5908e60e7222"
+    },
+    {
+      "slug": "mistral-small-24b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Mistral-Small-24B-Instruct-2501-4bit",
+      "revision": "51ed0c6d2f98a25d8a60f19994f0e86c944995e0",
+      "download_bytes": 13277556170
+    },
+    {
+      "slug": "mistral-small-24b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Mistral-Small-24B-Instruct-2501-8bit",
+      "revision": "7327b19db13ea56d3c86615645544b1d74949194",
+      "download_bytes": 25063550750
+    },
+    {
+      "slug": "deepseek-r1-distill-32b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+      "revision": "1938d05cc893a60f37be1dc16e7465038f4fca63",
+      "file": "DeepSeek-R1-Distill-Qwen-32B-Q4_K_M.gguf",
+      "expected_bytes": 19851335584,
+      "sha256": "ca171ca03554ee20cf67ad6b540610ae7eabb95af00c0abd36bb73542e140fb5"
+    },
+    {
+      "slug": "deepseek-r1-distill-32b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+      "revision": "1938d05cc893a60f37be1dc16e7465038f4fca63",
+      "file": "DeepSeek-R1-Distill-Qwen-32B-Q5_K_M.gguf",
+      "expected_bytes": 23262156704,
+      "sha256": "7bccf89aff91ed6ab4f870d9523b477d1a51c033fc7ec1c9e5a99fb8b95b39f5"
+    },
+    {
+      "slug": "deepseek-r1-distill-32b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "unsloth/DeepSeek-R1-Distill-Qwen-32B-GGUF",
+      "revision": "1938d05cc893a60f37be1dc16e7465038f4fca63",
+      "file": "DeepSeek-R1-Distill-Qwen-32B-Q8_0.gguf",
+      "expected_bytes": 34820884384,
+      "sha256": "e74588a163eb2f861e5b298c0975101cf02ec7b10784832b8feab2abbf3090a7"
+    },
+    {
+      "slug": "deepseek-r1-distill-32b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "deepseek-r1:32b-qwen-distill-q4_K_M",
+      "expected_bytes": 19851335552,
+      "sha256": "6150cb382311b69f09cc0f9a1b69fc029cbd742b66bb8ec531aa5ecf5c613e93"
+    },
+    {
+      "slug": "deepseek-r1-distill-32b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "deepseek-r1:32b-qwen-distill-q8_0",
+      "expected_bytes": 34820884352,
+      "sha256": "1bcc8fe7577751eb97f552e7ee2229f1c6a0076d31949d9cd052867b4b5e5bed"
+    },
+    {
+      "slug": "deepseek-r1-distill-32b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-32B-4bit",
+      "revision": "4e0d3848a0ad8f9fb54638891e4928f04fcca978",
+      "download_bytes": 18443052369
+    },
+    {
+      "slug": "gpt-oss-20b",
+      "backend": "llamacpp",
+      "quant": "MXFP4",
+      "repo": "ggml-org/gpt-oss-20b-GGUF",
+      "revision": "41e8a94d15d62070b36cf4553a0250717ecf46b8",
+      "file": "gpt-oss-20b-MXFP4.gguf",
+      "expected_bytes": 12109566624,
+      "sha256": "27cd6c432c7672cb812a92f611cf3ba7bbc35928262bb1e1253ff4ee6ae35901"
+    },
+    {
+      "slug": "gpt-oss-20b",
+      "backend": "ollama",
+      "quant": "MXFP4",
+      "tag": "gpt-oss:20b",
+      "expected_bytes": 13793422816,
+      "sha256": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716"
+    },
+    {
+      "slug": "gpt-oss-20b",
+      "backend": "mlx",
+      "quant": "MXFP4-Q4",
+      "repo": "mlx-community/gpt-oss-20b-MXFP4-Q4",
+      "revision": "f356f2747216d7e98fee755df25987459fc19089",
+      "download_bytes": 11206560688
+    },
+    {
+      "slug": "gpt-oss-20b",
+      "backend": "mlx",
+      "quant": "MXFP4-Q8",
+      "repo": "mlx-community/gpt-oss-20b-MXFP4-Q8",
+      "revision": "773a7da77e569019bb0fd17a554b263738d669a3",
+      "download_bytes": 12104215835
+    },
+    {
+      "slug": "gpt-oss-120b",
+      "backend": "llamacpp",
+      "quant": "MXFP4",
+      "repo": "ggml-org/gpt-oss-120b-GGUF",
+      "revision": "f59990363fbbb67f01bce03e5e7bf0929e3e320b",
+      "file": "gpt-oss-120b-MXFP4.gguf",
+      "expected_bytes": 63387346208,
+      "sha256": "582bd40f6886200101f4c4ed9f25f3fe80cc14c86e9e2b37746cd8904a0c622d"
+    },
+    {
+      "slug": "gpt-oss-120b",
+      "backend": "ollama",
+      "quant": "MXFP4",
+      "tag": "gpt-oss:120b",
+      "expected_bytes": 65369800832,
+      "sha256": "a5b03e4c678e1671191c0115861445b61529f518e751ce38a2bb6030cca9b1d0"
+    },
+    {
+      "slug": "gpt-oss-120b",
+      "backend": "mlx",
+      "quant": "MXFP4-Q4",
+      "repo": "mlx-community/gpt-oss-120b-MXFP4-Q4",
+      "revision": "bce781bef0f2fc85ed4e575af74054f5aad73ddd",
+      "download_bytes": 62358097894
+    },
+    {
+      "slug": "gpt-oss-120b",
+      "backend": "mlx",
+      "quant": "MXFP4-Q8",
+      "repo": "mlx-community/gpt-oss-120b-MXFP4-Q8",
+      "revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b",
+      "download_bytes": 63414988811
+    },
+    {
+      "slug": "gemma-3-1b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "unsloth/gemma-3-1b-it-GGUF",
+      "revision": "f0b45be0aac41bd6a100a4b5734cad5f67255bfb",
+      "file": "gemma-3-1b-it-Q4_K_M.gguf",
+      "expected_bytes": 806058272,
+      "sha256": "8270790f3ab69fdfe860b7b64008d9a19986d8df7e407bb018184caa08798ebd"
+    },
+    {
+      "slug": "gemma-3-1b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "unsloth/gemma-3-1b-it-GGUF",
+      "revision": "f0b45be0aac41bd6a100a4b5734cad5f67255bfb",
+      "file": "gemma-3-1b-it-Q5_K_M.gguf",
+      "expected_bytes": 851345696,
+      "sha256": "0da75a587ce0be8ea0281d5c6453822c3c347ce524b6cc14b129fb137caa8a6a"
+    },
+    {
+      "slug": "gemma-3-1b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "unsloth/gemma-3-1b-it-GGUF",
+      "revision": "f0b45be0aac41bd6a100a4b5734cad5f67255bfb",
+      "file": "gemma-3-1b-it-Q8_0.gguf",
+      "expected_bytes": 1069306400,
+      "sha256": "616dfb049ad14288d971d96f5ca4953fdebbf1e3cd407ad159f3bfd47090201d"
+    },
+    {
+      "slug": "gemma-3-1b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "gemma3:1b-it-q4_K_M",
+      "expected_bytes": 806058400,
+      "sha256": "2f8c3d137f2496dcb4019e17a50f2974b89c1be1a742db3c80cc86f91cafeeef"
+    },
+    {
+      "slug": "gemma-3-1b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "gemma3:1b-it-q8_0",
+      "expected_bytes": 1069306528,
+      "sha256": "282b0320007706befbd87308da220610783556043e6e2e7e7f3168ab12cec9d7"
+    },
+    {
+      "slug": "gemma-3-1b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/gemma-3-1b-it-4bit",
+      "revision": "2d44e83dc9e80843d22fb941d3d699a0b1351aa6",
+      "download_bytes": 771860852
+    },
+    {
+      "slug": "gemma-3-1b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/gemma-3-1b-it-8bit",
+      "revision": "7b963136f21d05ca8b367c93a9c47a7944ad281a",
+      "download_bytes": 1422732378
+    },
+    {
+      "slug": "smollm2-135m",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+      "file": "SmolLM2-135M-Instruct-Q4_K_M.gguf",
+      "expected_bytes": 105454432,
+      "sha256": "2e8040ceae7815abe0dcb3540b9995eaa1fa0d2ca9e797d0a635ae4433c68c2d"
+    },
+    {
+      "slug": "smollm2-135m",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+      "file": "SmolLM2-135M-Instruct-Q5_K_M.gguf",
+      "expected_bytes": 112103776,
+      "sha256": "731d0c9cf598dada9712242ceddcca88aa0502fc8f9b8f773917df9f9113463a"
+    },
+    {
+      "slug": "smollm2-135m",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/SmolLM2-135M-Instruct-GGUF",
+      "revision": "09816acd5d99df7be770d85ea30822623dab342c",
+      "file": "SmolLM2-135M-Instruct-Q8_0.gguf",
+      "expected_bytes": 144811360,
+      "sha256": "5a1395716f7913741cc51d98581b9b1228d80987a9f7d3664106742eb06bba83"
+    },
+    {
+      "slug": "smollm2-135m",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "smollm2:135m-instruct-q4_K_M",
+      "expected_bytes": 105454144,
+      "sha256": "8030f04528538d47bda434f6f0bdf3952c40a58123e4d5e755332f23731a8684"
+    },
+    {
+      "slug": "smollm2-135m",
+      "backend": "ollama",
+      "quant": "Q5_K_M",
+      "tag": "smollm2:135m-instruct-q5_K_M",
+      "expected_bytes": 112103488,
+      "sha256": "46a08322f57f565a021213dec5609b43a00f4f46c62761482003a070afb02ad5"
+    },
+    {
+      "slug": "smollm2-135m",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "smollm2:135m-instruct-q8_0",
+      "expected_bytes": 144811072,
+      "sha256": "40f7094960b6ede829145d102ca79451b364b27d9d8694d4406e002024cff357"
+    },
+    {
+      "slug": "smollm2-135m",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/SmolLM2-135M-Instruct-8bit",
+      "revision": "0f0d9b8218915bc34d401e1a340b8c049d300d5e",
+      "download_bytes": 147874605
+    },
+    {
+      "slug": "smollm2-360m",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+      "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+      "file": "SmolLM2-360M-Instruct-Q4_K_M.gguf",
+      "expected_bytes": 270590880,
+      "sha256": "2fa3f013dcdd7b99f9b237717fa0b12d75bbb89984cc1274be1471a465bac9c2"
+    },
+    {
+      "slug": "smollm2-360m",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+      "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+      "file": "SmolLM2-360M-Instruct-Q5_K_M.gguf",
+      "expected_bytes": 289944480,
+      "sha256": "5fa72b081370dbfc015f0be3fe71aa2ae78b620fd5c1d1f484fb976bab7dae73"
+    },
+    {
+      "slug": "smollm2-360m",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/SmolLM2-360M-Instruct-GGUF",
+      "revision": "7be6f65f1db715fe5dc5a4634c0d459b4eed42ec",
+      "file": "SmolLM2-360M-Instruct-Q8_0.gguf",
+      "expected_bytes": 386405280,
+      "sha256": "c004ac34cce45e03e4452bca472535bc371fcb0d07ae560bba2c57ce4a284b7b"
+    },
+    {
+      "slug": "smollm2-360m",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "smollm2:360m-instruct-q4_K_M",
+      "expected_bytes": 270590592,
+      "sha256": "9ab1ce2cb2faca2f83ec775648ae5bb5493184469d1efd3efdd8191ff78b4d8e"
+    },
+    {
+      "slug": "smollm2-360m",
+      "backend": "ollama",
+      "quant": "Q5_K_M",
+      "tag": "smollm2:360m-instruct-q5_K_M",
+      "expected_bytes": 289944192,
+      "sha256": "0baa89954531d7fe7650fb0752260c082ce174ce3d9b4165337db8a11ea96a49"
+    },
+    {
+      "slug": "smollm2-360m",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "smollm2:360m-instruct-q8_0",
+      "expected_bytes": 386404992,
+      "sha256": "48ab3034d0dd401fbc721eb1df3217902fee7dab9078992d66431f09b7750201"
+    },
+    {
+      "slug": "qwen2-5-0-5b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "file": "qwen2.5-0.5b-instruct-q4_k_m.gguf",
+      "expected_bytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db"
+    },
+    {
+      "slug": "qwen2-5-0-5b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "file": "qwen2.5-0.5b-instruct-q5_k_m.gguf",
+      "expected_bytes": 522186592,
+      "sha256": "041474553fcabfc2a2d67903f9d2c2e50bd92528e670da4f33b5d0ce6e59fd55"
+    },
+    {
+      "slug": "qwen2-5-0-5b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "Qwen/Qwen2.5-0.5B-Instruct-GGUF",
+      "revision": "9217f5db79a29953eb74d5343926648285ec7e67",
+      "file": "qwen2.5-0.5b-instruct-q8_0.gguf",
+      "expected_bytes": 675710816,
+      "sha256": "ca59ca7f13d0e15a8cfa77bd17e65d24f6844b554a7b6c12e07a5f89ff76844e"
+    },
+    {
+      "slug": "qwen2-5-0-5b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen2.5:0.5b-instruct-q4_K_M",
+      "expected_bytes": 397807936,
+      "sha256": "c5396e06af294bd101b30dce59131a76d2b773e76950acc870eda801d3ab0515"
+    },
+    {
+      "slug": "qwen2-5-0-5b",
+      "backend": "ollama",
+      "quant": "Q5_K_M",
+      "tag": "qwen2.5:0.5b-instruct-q5_K_M",
+      "expected_bytes": 420086080,
+      "sha256": "625aa86d743cd762a54f12938afcdd099d84c6471540a87b5b972f86f42127a7"
+    },
+    {
+      "slug": "qwen2-5-0-5b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen2.5:0.5b-instruct-q8_0",
+      "expected_bytes": 531068224,
+      "sha256": "4829649671bf775152642cfbbe771ef8b87a68a94e31a8e8995e1c6e5167edb2"
+    },
+    {
+      "slug": "qwen2-5-0-5b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen2.5-0.5B-Instruct-4bit",
+      "revision": "a5339a4131f135d0fdc6a5c8b5bbed2753bbe0f3",
+      "download_bytes": 289598797
+    },
+    {
+      "slug": "qwen2-5-0-5b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen2.5-0.5B-Instruct-8bit",
+      "revision": "6474d4c1a05bd7bd634a9c993560e4e7272eda3d",
+      "download_bytes": 536579779
+    },
+    {
+      "slug": "qwen3-8-27b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "lmstudio-community/Qwen3.8-27B-GGUF",
+      "revision": "5a7da681f60570ab5b439a587e912d2e5eddb582",
+      "file": "Qwen3.8-27B-Q4_K_M.gguf",
+      "expected_bytes": 16810714336,
+      "sha256": "e00082f779fa385cee8c68a3ec8833a75778cc87272240b942f74e0b8243e520"
+    },
+    {
+      "slug": "deepseek-r1-distill-32b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-32B-MLX-8Bit",
+      "revision": "cbb640fd22cd78c4d1ef3113f53f5a9bafe1a355",
+      "download_bytes": 34824431435
+    },
+    {
+      "slug": "qwen3-14b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Qwen_Qwen3-14B-GGUF",
+      "revision": "bd080f768a6401c2d5a7fa53a2e50cd8218a9ce2",
+      "file": "Qwen_Qwen3-14B-Q4_K_M.gguf",
+      "expected_bytes": 9001753632,
+      "sha256": "915913e22399475dbe6c968ac014d9f1fbe08975e489279aede9d5c7b2c98eb6"
+    },
+    {
+      "slug": "qwen3-14b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Qwen_Qwen3-14B-GGUF",
+      "revision": "bd080f768a6401c2d5a7fa53a2e50cd8218a9ce2",
+      "file": "Qwen_Qwen3-14B-Q5_K_M.gguf",
+      "expected_bytes": 10514570272,
+      "sha256": "bf19bf5c77c530762012f71215b62aa8f0bae08111ee0d537b8496479e17cfa3"
+    },
+    {
+      "slug": "qwen3-14b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Qwen_Qwen3-14B-GGUF",
+      "revision": "bd080f768a6401c2d5a7fa53a2e50cd8218a9ce2",
+      "file": "Qwen_Qwen3-14B-Q8_0.gguf",
+      "expected_bytes": 15698534432,
+      "sha256": "62e390154916e1dc6b00f63d997bda39e8f9679c209dcabb69bdff5043fac2e0"
+    },
+    {
+      "slug": "qwen3-14b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3-14B-4bit",
+      "revision": "a4d9b2df59d2c150bef02fcbe0d91046b7ca33a4",
+      "download_bytes": 8323868085
+    },
+    {
+      "slug": "qwen3-14b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3-14B-8bit",
+      "revision": "da33cf28f06636847fd9e93e0a03d819b84cb55e",
+      "download_bytes": 15707809526
+    },
+    {
+      "slug": "deepseek-r1-distill-14b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+      "revision": "9f5d77d401799416e0702290a691038b44012e0c",
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+      "expected_bytes": 8988110240,
+      "sha256": "0b319bd0572f2730bfe11cc751defe82045fad5085b4e60591ac2cd2d9633181"
+    },
+    {
+      "slug": "deepseek-r1-distill-14b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+      "revision": "9f5d77d401799416e0702290a691038b44012e0c",
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q5_K_M.gguf",
+      "expected_bytes": 10508873120,
+      "sha256": "3eea644370914aebfff274dd8f5a790aaee42ba69a1ce09051eeaad0f05afd32"
+    },
+    {
+      "slug": "deepseek-r1-distill-14b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+      "revision": "9f5d77d401799416e0702290a691038b44012e0c",
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q8_0.gguf",
+      "expected_bytes": 15701597600,
+      "sha256": "234bf54d16c772dc566325ffeadcb78b5a1d29b60e340da95d303da37ce33c13"
+    },
+    {
+      "slug": "deepseek-r1-distill-14b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-14B-4bit",
+      "revision": "b39611728ed604538a2a18212ce33b02f99d8de2",
+      "download_bytes": 8321032464
+    },
+    {
+      "slug": "mistral-nemo-12b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+      "revision": "a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908",
+      "file": "Mistral-Nemo-Instruct-2407-Q4_K_M.gguf",
+      "expected_bytes": 7477208192,
+      "sha256": "7c1a10d202d8788dbe5628dc962254d10654c853cae6aaeca0618f05490d4a46"
+    },
+    {
+      "slug": "mistral-nemo-12b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+      "revision": "a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908",
+      "file": "Mistral-Nemo-Instruct-2407-Q5_K_M.gguf",
+      "expected_bytes": 8727635072,
+      "sha256": "f2118506b57d31403cba021b476ceb95600cc278fbc2feeaaf884b6e64fa6ee5"
+    },
+    {
+      "slug": "mistral-nemo-12b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Mistral-Nemo-Instruct-2407-GGUF",
+      "revision": "a2dd64a0a76ea1bdb2bb6ab6fa5496b003c7c908",
+      "file": "Mistral-Nemo-Instruct-2407-Q8_0.gguf",
+      "expected_bytes": 13022372992,
+      "sha256": "7985eab9b84d7d514253a53f372095d51f941f84a62cadaa0ccf6e1b3fbef494"
+    },
+    {
+      "slug": "mistral-nemo-12b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Mistral-Nemo-Instruct-2407-4bit",
+      "revision": "647ca0751669b21a364c86ccc5df54c4d7e4e91c",
+      "download_bytes": 6905200925
+    },
+    {
+      "slug": "mistral-nemo-12b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Mistral-Nemo-Instruct-2407-8bit",
+      "revision": "cee137b138200237c0b18130cea7d9e279fcd225",
+      "download_bytes": 13028884946
+    },
+    {
+      "slug": "phi-4",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/phi-4-GGUF",
+      "revision": "19cd65f97c2f1712a81c506611d3f9c94b16a1e1",
+      "file": "phi-4-Q4_K_M.gguf",
+      "expected_bytes": 9053114816,
+      "sha256": "009aba717c09d4a35890c7d35eb59d54e1dba884c7c526e7197d9c13ab5911d9"
+    },
+    {
+      "slug": "phi-4",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/phi-4-GGUF",
+      "revision": "19cd65f97c2f1712a81c506611d3f9c94b16a1e1",
+      "file": "phi-4-Q5_K_M.gguf",
+      "expected_bytes": 10604188096,
+      "sha256": "b4b1ecedddfdd25a9c44c10a77bb118bcbb6a9004234286c7d4a4510c907f073"
+    },
+    {
+      "slug": "phi-4",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/phi-4-GGUF",
+      "revision": "19cd65f97c2f1712a81c506611d3f9c94b16a1e1",
+      "file": "phi-4-Q8_0.gguf",
+      "expected_bytes": 15580500416,
+      "sha256": "68efc525888cc34fc2cb539c2f4409653d57994e35b3a5735d2a59b871871bf3"
+    },
+    {
+      "slug": "phi-4",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/phi-4-4bit",
+      "revision": "fc0f8f23d369dc29b55cad1d65cb5bf0dcbee910",
+      "download_bytes": 8256384748
+    },
+    {
+      "slug": "phi-4",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/phi-4-8bit",
+      "revision": "7a40ce2189ec31997a0f9bb949d60206f90527c8",
+      "download_bytes": 15585931243
     }
   ]
 }

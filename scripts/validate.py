@@ -4,6 +4,7 @@ import json
 import math
 import statistics
 import sys
+from jsonschema import Draft202012Validator, FormatChecker
 from collections import defaultdict
 from pathlib import Path
 
@@ -17,10 +18,13 @@ def main():
     parser.add_argument("--gate", action="store_true", help="Enforce 30 combinations and a repeatability check")
     args = parser.parse_args()
     rows = [json.loads(v) for v in (ROOT / "results/results.jsonl").read_text().splitlines()]
+    schema = json.loads((ROOT / "data/benchmark.schema.json").read_text())
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
     seen = set()
     combos = set()
     repeated = defaultdict(list)
     for r in rows:
+        validator.validate(r)
         assert r["id"] not in seen
         seen.add(r["id"])
         raw = json.loads((ROOT / "results/raw" / (r["id"] + ".json")).read_text())
@@ -38,6 +42,8 @@ def main():
         same = key(r) + (r.get("protocol", 1), r["backend"]["version"], r["model"]["sha256"], r["device"]["os"])
         repeated[same].append(r["results"]["gen_tps"])
     exported = json.loads((ROOT / "data/benchmarks.json").read_text())
+    for row in exported:
+        validator.validate(row)
     assert all(r["id"] in seen and r["status"] in ("ok", "oom") for r in exported)
     assert len(exported) == len({key(r) for r in exported})
     deltas = []

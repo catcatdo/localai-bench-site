@@ -1,5 +1,4 @@
 """Download only declared artifacts into a benchmark-owned cache."""
-import os
 import shutil
 from pathlib import Path
 
@@ -23,6 +22,12 @@ def prepare(v):
         weights = [Path(hf_hub_download(repo, filename=f, revision=rev, local_dir=directory)) for f in names]
         path = weights[0]
     artifact = digest_weights(weights, directory)
+    for listed in v.get("files", []):
+        if not isinstance(listed, dict):
+            continue
+        entry = next(x for x in artifact["weights"] if x["file"] == (listed.get("file") or listed["name"]))
+        if listed.get("sha256") and entry["sha256"] != listed["sha256"]:
+            raise ValueError("Weight shard digest differs from the pinned catalog")
     artifact.update(path=str(path), file=v.get("file") or ", ".join(p.name for p in weights), cache_dir=directory)
     return artifact
 
