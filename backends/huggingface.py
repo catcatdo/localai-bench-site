@@ -8,7 +8,7 @@ from .common import CACHE, digest_weights
 
 def prepare(v):
     repo, rev = v["repo"], v["revision"]
-    directory = CACHE / "weights" / repo / rev / v["quant"]
+    directory = (CACHE / "weights" / repo / rev / v["quant"]).resolve()
     if v["backend"] == "mlx":
         snapshot_download(repo, revision=rev, local_dir=directory,
                           allow_patterns=["*.safetensors", "*.json", "*.model", "*.txt",
