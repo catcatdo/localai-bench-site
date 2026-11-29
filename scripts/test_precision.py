@@ -30,7 +30,8 @@ class PrecisionTest(unittest.TestCase):
         sleep = patch.object(bench.time, "sleep")
         self.sleep = sleep.start()
         self.addCleanup(sleep.stop)
-        self.preflight.return_value = {"wired_limit_mb": 0}
+        self.preflight.return_value = {"wired_limit_mb": 0, "services": {
+            "comfyui": "offline", "comfyui_launch_agent": "unloaded", "comfyui_listeners": 0, "comfyui_processes": 0}}
         self.thermal.return_value = ""
 
     def sample(self, speed):
@@ -48,6 +49,8 @@ class PrecisionTest(unittest.TestCase):
         self.assertEqual((results["gen_tps"], results["gen_tps_min"], results["gen_tps_max"],
                           results["gen_tps_variation_pct"]), (100, 92, 115, 15))
         self.assertEqual(self.preflight.call_count, 12)
+        self.assertEqual(self.record["measurement"]["comfyui_during"], "offline")
+        self.assertEqual(self.record["postflight"], self.preflight.return_value)
         self.assertEqual([c.args for c in self.sleep.call_args_list], [(30,)] * 6)
 
     def test_contamination_discards_trial(self):
@@ -71,6 +74,9 @@ class PrecisionTest(unittest.TestCase):
         self.run_workload()
         self.assertEqual(self.record["status"], "oom")
         self.assertIsNone(self.record["results"]["gen_tps"])
+        self.assertEqual(self.record["measurement"]["comfyui_during"], "offline")
+        self.assertEqual(self.record["last_sample_preflight"], self.preflight.return_value)
+        self.assertEqual(self.record["postflight"], self.preflight.return_value)
 
     def test_profiles_have_separate_export_keys(self):
         default = key(self.record)
@@ -83,6 +89,7 @@ class ConditionsTest(unittest.TestCase):
         methods = {
             "check_power": {"power_source": "AC", "low_power_mode": 0},
             "checkpoint": {"comfyui": "offline", "ollama": "online, no loaded models"},
+            "stopped_evidence": {"comfyui_launch_agent": "unloaded", "comfyui_listeners": 0, "comfyui_processes": 0},
             "request": {"models": []},
             "recommended_working_set": 10,
             "cpu_window": (12.0, set()),
@@ -110,6 +117,11 @@ class ConditionsTest(unittest.TestCase):
         with self.assertRaises(Busy):
             conditions.preflight("wired-57344")
         self.checkpoint.return_value["comfyui"] = "online, queue empty"
+        with self.assertRaises(Busy):
+            conditions.preflight("default")
+
+    def test_offline_endpoint_with_live_process_defers(self):
+        self.stopped_evidence.side_effect = Busy("The original ComfyUI process is still running")
         with self.assertRaises(Busy):
             conditions.preflight("default")
 

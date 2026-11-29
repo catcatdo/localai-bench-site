@@ -33,6 +33,8 @@ The large-model campaign can be resumed independently with `python scripts/phase
 
 ### Paired 120B trials
 
+For the Ollama MXFP4 retest, use `python scripts/run_120b.py --variant ollama/MXFP4 --authorize --publish`. The revised queue requests 57,344 MiB first, restores the saved value, and repeats the three prompts at the automatic limit. An already staged encoding can finish first when its files occupy the space needed for Ollama. Each new observation separates `comfyui_before` (before setup) from `comfyui_during`. The latter records offline status only after checks of the endpoint, listener, LaunchAgent, and server process around the samples.
+
 Run `python scripts/run_120b.py --authorize --publish` on the Mac to use the native administrator dialog when needed. The wrapper checks for 70 GB of physically available storage before downloading one pinned encoding. It runs the automatic profile (the saved sysctl value must be 0) and the 57,344 MiB profile against those weights, verifies restoration and removes the private weights. A process watching the wrapper's lifetime restores the original value after interruption. The elevated wired allowance can reduce memory available to macOS and other apps and cause memory pressure or stalls. Metal's recommended working-set size is recorded separately from an observed memory failure. The log in `results/120b-conditions.log` records free bytes, setting changes, restoration and cleanup.
 
 ## Measurement protocol

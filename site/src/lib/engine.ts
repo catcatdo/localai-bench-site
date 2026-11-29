@@ -13,12 +13,12 @@ export interface Device {
 }
 export interface Run {
   aggregation?:string; protocol?:number; artifact_revision?:string; notes?:string;
-  measurement?:{memory:string;gpu_memory_profile?:GpuMemoryProfile;wired_limit_mb?:number|null;ollama_reported_residency_bytes?:{size:number|null;size_vram:number|null}[]};
-  preflight?:{metal_recommended_working_set_bytes?:number|null}; id:string; timestamp:string; status:'ok'|'oom'|'error';
+  measurement?:{memory:string;gpu_memory_profile?:GpuMemoryProfile;wired_limit_mb?:number|null;ollama_reported_residency_bytes?:{size:number|null;size_vram:number|null}[];comfyui_before?:string;comfyui_during?:string};
+  preflight?:{metal_recommended_working_set_bytes?:number|null;services?:{comfyui?:string}}; id:string; timestamp:string; status:'ok'|'oom'|'error';
   model:{id?:string;slug?:string;name:string;sha256?:string;params_b?:number}; device:{id?:string;chip:string;memory_gb:number;os?:string};
   backend:{name:string;version:string}; quant:{name:string;bits_per_weight:number | null};
   test:{prompt_tokens:number;gen_tokens:number;context_size:number;batch:number;repeats:number;prompt_recipe?:string;prompt_sha256?:string};
-  results:{gen_tps:number|null;prompt_tps:number|null;gen_tps_stdev:number|null;gen_tps_min?:number|null;gen_tps_max?:number|null;gen_tps_variation_pct?:number|null;peak_memory_gb:number|null;ttft_ms?:number|null;load_time_s?:number|null;avg_power_w?:number|null};
+  results:{gen_tps:number|null;prompt_tps:number|null;gen_tps_stdev:number|null;gen_tps_min?:number|null;gen_tps_max?:number|null;gen_tps_variation_pct?:number|null;peak_memory_gb:number|null;peak_memory_gb_max?:number|null;ttft_ms?:number|null;load_time_s?:number|null;avg_power_w?:number|null};
 }
 export interface Selection { model:string; device:string; backend:Backend; quant:string; prompt:number; context:number }
 export interface Catalog {models:Model[];devices:Device[];runs:Run[]}

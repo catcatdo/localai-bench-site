@@ -6,6 +6,7 @@ const read=(name:string)=>JSON.parse(readFileSync(path.join(directory,name+'.jso
 export const catalog:Catalog={models:read('models'),devices:read('devices'),runs:read('benchmarks')};
 export const {models,devices,runs}=catalog;
 export const attempts:Run[]=read('attempts');
+export const datasetLicensePath='/data/#dataset-license-v1';
 // Only an actual attempted runtime workload establishes indexable evidence.
 export const observed=attempts.filter(r=>r.status==='ok'||r.status==='oom'||(r.status==='error'&&Boolean(r.model.sha256)));
 export const bySize=(a:Run,b:Run)=>(b.model.params_b??0)-(a.model.params_b??0)||b.timestamp.localeCompare(a.timestamp);

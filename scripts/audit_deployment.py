@@ -16,6 +16,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = set()
+        self.anchors = set()
         self.meta = {}
         self.canonical = self.og = None
         self.schemas = []
@@ -25,6 +26,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if a.get("id"):
+            self.anchors.add(a["id"])
         if tag == "script" and a.get("type") == "application/ld+json":
             self.ld = []
         if tag in {"a", "link", "img", "script", "astro-island"}:
@@ -53,13 +56,15 @@ class Page(HTMLParser):
             self.has_cells = False
 
 
-def types(node):
+def schema_nodes(node):
     if isinstance(node, list):
-        return set().union(*(types(x) for x in node))
-    if not isinstance(node, dict):
-        return set()
-    kind = node.get("@type", [])
-    return set(kind if isinstance(kind, list) else [kind]) | types(node.get("@graph"))
+        for item in node:
+            yield from schema_nodes(item)
+    elif isinstance(node, dict):
+        kind = node.get("@type", [])
+        for name in kind if isinstance(kind, list) else [kind]:
+            yield name, node
+        yield from schema_nodes(node.get("@graph"))
 
 
 def main():
@@ -91,6 +96,11 @@ def main():
         page.feed(fetch(url).decode("utf-8"))
         return url, page
     files = list(args.dist.rglob("index.html"))
+    attempts = json.loads(fetch(urljoin(origin, "data/attempts.json")))
+    model_names = {m["name"]: m["slug"] for m in json.loads((Path(__file__).resolve().parents[1] / "data/models.json").read_text())}
+    measured_models = {r["model"].get("id") or r["model"].get("slug") or model_names.get(r["model"]["name"])
+                       for r in attempts if r["status"] in ("ok", "oom") or r["status"] == "error" and r["model"].get("sha256")}
+    licensed_datasets = 0
     with ThreadPoolExecutor(max_workers=6) as pool:
         pages = dict(pool.map(parse, files))
         issues, targets, images = [], set(), {}
@@ -98,11 +108,30 @@ def main():
             canonical = (page.canonical or "").rstrip("/")
             if canonical != url.rstrip("/"):
                 issues.append(f"Canonical mismatch {url}: {page.canonical}")
-            if page.meta.get("robots", "").find("noindex") >= 0 and url in sitemap:
+            excluded = "noindex" in page.meta.get("robots", "").lower()
+            if excluded and url in sitemap:
                 issues.append(f"Noindex page in sitemap: {url}")
+            path = urlsplit(url).path.strip("/").split("/")
+            if len(path) == 2 and path[0] == "models":
+                measured = path[1] in measured_models
+                if (url in sitemap) != measured or excluded == measured:
+                    issues.append(f"Model indexability differs from measured coverage: {url}")
+            nodes = list(schema_nodes(page.schemas))
             if "/can-i-run/" in url:
-                if not {"FAQPage", "Dataset"} <= types(page.schemas):
+                if not {"FAQPage", "Dataset"} <= {kind for kind, _ in nodes}:
                     issues.append(f"Missing pair structured data: {url}")
+            for kind, node in nodes:
+                if kind != "Dataset":
+                    continue
+                license_url = node.get("license", "")
+                if not isinstance(license_url, str) or not license_url.startswith(origin):
+                    issues.append(f"Missing public dataset terms: {url}")
+                    continue
+                document, anchor = urldefrag(license_url)
+                if document not in pages or not anchor or anchor not in pages[document].anchors:
+                    issues.append(f"Missing dataset license section: {license_url}")
+                else:
+                    licensed_datasets += 1
             if page.og:
                 images[url] = urljoin(url, page.og)
             else:
@@ -125,7 +154,6 @@ def main():
         pair_digests = [digest for url, digest in digests.items() if "/can-i-run/" in url]
         if len(set(digests.values())) != len(images):
             issues.append("Some pages use identical OG images")
-    attempts = json.loads(fetch(urljoin(origin, "data/attempts.json")))
     data_rows = pages[urljoin(origin, "data/")].rows
     if data_rows < len(attempts):
         issues.append(f"Only {data_rows} HTML data rows for {len(attempts)} published attempts")
@@ -135,6 +163,7 @@ def main():
                   deployment=args.deployment or origin, html_pages=len(pages), sitemap_urls=len(sitemap),
                   extra_internal_resources=len(targets), distinct_page_images=len(set(digests.values())),
                   pair_pages=len(pair_digests), distinct_pair_images=len(set(pair_digests)),
+                  licensed_datasets=licensed_datasets,
                   attempts=len(attempts), server_rendered_data_rows=data_rows, issues=issues)
     formatted = json.dumps(report, indent=2)
     print(formatted)

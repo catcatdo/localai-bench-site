@@ -15,7 +15,7 @@ import sys
 import tempfile
 import time
 
-from phase2 import CAMPAIGN, ROOT, SPECIAL, selected_work
+from phase2 import CAMPAIGN, ROOT, SPECIAL, requires_quiet_evidence, selected_work
 
 sys.path.insert(0, str(ROOT))
 from backends.common import CACHE, OLLAMA_STORE
@@ -27,6 +27,10 @@ APPROVAL_TIMEOUT = 12 * 60
 
 
 class Deferred(RuntimeError):
+    pass
+
+
+class InsufficientStagingSpace(Deferred):
     pass
 
 
@@ -202,9 +206,8 @@ class LimitGuard:
             self.wait_for(self.original, 12)
 
 
-def stage(variant, backend):
+def staging_allocation(variant):
     location = OLLAMA_STORE if variant["backend"] == "ollama" else CACHE / "weights"
-    location.mkdir(parents=True, exist_ok=True)
     size = variant.get("expected_bytes") or variant["download_bytes"]
     revision = variant.get("sha256") or variant["revision"]
     receipt = CACHE / f"120b-staging-{variant['backend']}-{revision}.json"
@@ -219,9 +222,15 @@ def stage(variant, backend):
             info = path.stat()
             cached += min(info.st_size, info.st_blocks * 512)
     cached = min(size, cached)
-    volume = location.stat().st_dev
+    volume = (location if location.is_dir() else CACHE).stat().st_dev
     previous = json.loads(receipt.read_text()) if receipt.is_file() else {}
     already_started = previous.get("volume") == volume and previous.get("free_bytes", 0) >= REQUIRED_FREE and cached > 0
+    return location, receipt, volume, cached, already_started
+
+
+def check_staging_space(variant, *, record=True):
+    location, receipt, volume, cached, already_started = staging_allocation(variant)
+    location.mkdir(parents=True, exist_ok=True)
     # APFS can expose the released blocks shortly after the preceding artifact was removed.
     cleanup = CACHE / "120b-recent-cleanup"
     can_reclaim = cleanup.exists() and time.time() - cleanup.stat().st_mtime < 120
@@ -231,12 +240,17 @@ def stage(variant, backend):
         if free >= REQUIRED_FREE or (already_started and free + cached >= REQUIRED_FREE):
             break
         if time.monotonic() >= timeout:
-            raise Deferred(f"Physical storage has {free / 1e9:.2f} GB available; 70 GB is required before a 120B download.")
+            raise InsufficientStagingSpace(f"Physical storage has {free / 1e9:.2f} GB available; 70 GB is required before a 120B download.")
         time.sleep(10)
-    event("checked physical disk before staging", engine=variant["backend"], quant=variant["quant"],
-          free_bytes=free, required_free_bytes=REQUIRED_FREE, existing_pinned_bytes=cached)
-    if free >= REQUIRED_FREE:
-        receipt.write_text(json.dumps({"volume": volume, "free_bytes": free}))
+    if record:
+        event("checked physical disk before staging", engine=variant["backend"], quant=variant["quant"],
+              free_bytes=free, required_free_bytes=REQUIRED_FREE, existing_pinned_bytes=cached)
+        if free >= REQUIRED_FREE:
+            receipt.write_text(json.dumps({"volume": volume, "free_bytes": free}))
+
+
+def stage(variant, backend):
+    check_staging_space(variant)
     if variant["backend"] == "ollama":
         backend.verify_private_daemon()
     artifact = backend.prepare(variant)
@@ -246,9 +260,10 @@ def stage(variant, backend):
     return artifact
 
 
-def pending():
+def pending(variants=None):
     rows = json.loads((ROOT / "data/attempts.json").read_text())
-    return [(v, profile, prompts) for v, profile, prompts in selected_work(rows) if v["slug"] == SPECIAL]
+    return [(v, profile, prompts) for v, profile, prompts in selected_work(rows)
+            if v["slug"] == SPECIAL and (not variants or f"{v['backend']}/{v['quant']}" in variants)]
 
 
 def timed_profile(command, profile, guard, lock, end):
@@ -287,23 +302,43 @@ def run(args, lock, directory):
             key = (variant["backend"], variant["quant"])
             _, profiles = grouped.setdefault(key, (variant, {}))
             profiles[profile] = prompts
-        for variant, profiles in grouped.values():
+        requested = args.variant
+        queue = [k for k in grouped if not requested or "/".join(k) in requested]
+        skipped_space = []
+        checked = set()
+        while queue:
+            key = queue.pop(0)
+            variant, profiles = grouped[key]
+            checked.add(key)
             if authorization_pending and "default" not in profiles:
                 continue
             if end and datetime.now().astimezone() >= end:
                 return 75
-            if "default" not in profiles and "wired-57344" in profiles:
-                try:
-                    guard.ensure_ready()
-                except Deferred as exc:
-                    if wired_limit() != guard.original:
-                        raise
-                    event("elevated-only artifact deferred before download", engine=variant["backend"],
-                          quant=variant["quant"], reason=str(exc))
-                    authorization_pending = True
-                    continue
-            backend = importlib.import_module("backends." + variant["backend"])
-            artifact = stage(variant, backend)
+            try:
+                if next(iter(profiles)) == "wired-57344" and not authorization_pending:
+                    # Avoid an administrator prompt when the transfer cannot start.
+                    # stage() rechecks physical space after the prompt.
+                    check_staging_space(variant, record=False)
+                    try:
+                        guard.ensure_ready()
+                    except Deferred as exc:
+                        if wired_limit() != guard.original:
+                            raise
+                        event("elevated measurement deferred before download", engine=key[0], quant=key[1], reason=str(exc))
+                        authorization_pending = True
+                        if "default" not in profiles:
+                            continue
+                backend = importlib.import_module("backends." + variant["backend"])
+                artifact = stage(variant, backend)
+            except InsufficientStagingSpace as exc:
+                event("artifact waiting for disk", engine=key[0], quant=key[1], reason=str(exc))
+                skipped_space.append(key)
+                # A verifier receipt and allocated blocks identify a download that can
+                # finish on this volume and release space for the higher priority group.
+                resumable = [other for other, (v, _) in grouped.items()
+                             if other not in checked and staging_allocation(v)[-1]]
+                queue = resumable + [other for other in queue if other not in resumable]
+                continue
             selection = Path(directory) / "variant.json"
             try:
                 selection.write_text(json.dumps({"models": [variant]}))
@@ -314,7 +349,9 @@ def run(args, lock, directory):
                         return 75
                     command = [sys.executable, "bench.py", "--models", str(selection), "--campaign", CAMPAIGN,
                                "--gpu-lock-fd", str(lock.fileno()), "--gpu-memory-profile", profile, "--resume",
-                               "--prompts", ",".join(map(str, prompts)), *schedule]
+                               "--prompts", ",".join(map(str, prompts)), "--context-policy", "shared", *schedule]
+                    if requires_quiet_evidence(SPECIAL, variant["backend"], profile):
+                        command.append("--require-comfyui-evidence")
                     try:
                         status = timed_profile(command, profile, guard, lock, end)
                     except Deferred as exc:
@@ -333,7 +370,10 @@ def run(args, lock, directory):
                 (CACHE / f"120b-staging-{variant['backend']}-{revision}.json").unlink(missing_ok=True)
                 (CACHE / "120b-recent-cleanup").touch()
                 event("private weights removed", engine=variant["backend"], quant=variant["quant"])
-        return 75 if pending() else 0
+            if skipped_space:
+                queue = skipped_space + queue
+                skipped_space = []
+        return 75 if pending(requested) else 0
     finally:
         guard.close()
 
@@ -342,6 +382,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--authorize", action="store_true", help="Show the native macOS administrator dialog if sudo needs it")
+    parser.add_argument("--variant", action="append", choices=("ollama/MXFP4", "llamacpp/MXFP4", "mlx/MXFP4-Q4", "mlx/MXFP4-Q8"),
+                        help="Run this backend/encoding group. Can be repeated; a space-blocked transfer can finish an already staged 120B artifact first.")
     parser.add_argument("--stop-at-hour", type=int, choices=range(24))
     args = parser.parse_args()
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(75))

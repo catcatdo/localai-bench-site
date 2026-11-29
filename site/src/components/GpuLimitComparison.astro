@@ -1,5 +1,5 @@
 ---
-import {backends, date, num, type GpuMemoryProfile, type Model, type Run} from '../lib/engine';
+import {backends, date, footprints, num, type GpuMemoryProfile, type Model, type Run} from '../lib/engine';
 import DecodeVariation from './DecodeVariation';
 import OutcomeBadge from './OutcomeBadge';
 
@@ -11,6 +11,12 @@ const evidence = rows.filter(r => r.test.repeats === 5 && r.test.gen_tokens === 
   && typeof r.measurement?.wired_limit_mb === 'number'
   && ((r.measurement.gpu_memory_profile === 'default' && r.measurement.wired_limit_mb === 0) ||
       (r.measurement.gpu_memory_profile === 'wired-57344' && r.measurement.wired_limit_mb === 57344)));
+const memoryRun=evidence.filter(r => r.status==='ok' && r.backend.name==='ollama' && r.quant.name==='MXFP4'
+  && r.measurement?.gpu_memory_profile==='default' && r.test.prompt_tokens===16384
+  && r.results.peak_memory_gb!=null && r.quant.bits_per_weight!=null
+).toSorted((a,b)=>b.timestamp.localeCompare(a.timestamp))[0];
+const estimate=memoryRun && footprints(model,memoryRun.quant.name,memoryRun.test.context_size,memoryRun.quant.bits_per_weight!);
+const placement=memoryRun?.measurement?.ollama_reported_residency_bytes?.at(-1);
 const lines = backends.flatMap(backend => {
   const quants = new Set([...(model.quantizations?.[backend] || []),
     ...evidence.filter(r => r.backend.name === backend).map(r => r.quant.name)]);
@@ -55,11 +61,25 @@ const lines = backends.flatMap(backend => {
           ) && <small class="td-sub">Partial GPU residency reported by Ollama</small>}
           <small class="td-sub">Recorded sysctl value {num(r.measurement?.wired_limit_mb,0)}</small>
           {r.preflight?.metal_recommended_working_set_bytes!=null&&<small class="td-sub">Metal recommendation {num(r.preflight.metal_recommended_working_set_bytes/2**30,2)} GiB</small>}
+          {r.measurement?.comfyui_before&&<small class="td-sub">ComfyUI before setup · {r.measurement.comfyui_before}</small>}
+          {r.measurement?.comfyui_during==='offline'
+            ? <small class="td-sub">ComfyUI during test · process and endpoint checked offline</small>
+            : r.preflight?.services?.comfyui==='offline' && <small class="td-sub">ComfyUI at preflight · endpoint offline</small>}
           <a class="td-sub" href={'/data/#'+r.id}>{date(r.timestamp)} UTC · view run</a>
         </div>:<span class="small">Not measured</span>}</td>)}
       </tr>)}</tbody>
     </table>
   </div>
+  {memoryRun && estimate && <div class="article">
+    <h3>Why does the memory estimate exceed the measured peak?</h3>
+    <p><span class="badge estimated">Estimated</span> At a {num(memoryRun.test.context_size,0)}-token window, the calculator budgets {num(estimate.total,1)} GB for full GPU residency. This includes {num(estimate.weight,2)} GB of MXFP4 weights, {num(estimate.cache,2)} GB of FP16 attention cache and {num(estimate.overhead,2)} GB of runtime overhead.</p>
+    <p><span class="badge measured">Measured</span> With the default limit, the Ollama runner’s median peak resident memory (RSS) was {num(memoryRun.results.peak_memory_gb,2)} GB over {memoryRun.test.repeats} timed runs.
+      {memoryRun.results.peak_memory_gb_max!=null && <> The largest sampled peak was {num(memoryRun.results.peak_memory_gb_max,2)} GB.</>}
+      {placement?.size!=null && placement.size_vram!=null && <> After the last run, Ollama reported {num(placement.size_vram/1e9,2)} GB on the GPU out of {num(placement.size/1e9,2)} GB loaded.</>}
+      RSS counts pages resident in the runner process. The GPU counter describes placement within the Mac’s shared memory.
+      <a href={'/data/#'+memoryRun.id}>Ollama {memoryRun.backend.version} · {date(memoryRun.timestamp)} UTC</a>
+    </p>
+  </div>}
   <div class="article"><h3>What changes at 56 GiB?</h3>
     <p>On 29 November 2026, this Mac reported <code>iogpu.wired_limit_mb=0</code> (automatic). Metal reported a recommended working set of 51.84 GiB (55,662,788,608 bytes). This recommendation describes a performance threshold. The workload outcomes above show whether the model actually ran. <a href="https://developer.apple.com/documentation/metal/mtldevice/recommendedmaxworkingsetsize">Apple’s Metal working-set reference</a></p>
     <p>Raising the wired limit to 56 GiB allows the GPU to hold more of the shared memory. With less headroom for macOS and other apps, the Mac can experience memory pressure or become unresponsive. <a href="https://github.com/ml-explore/mlx-lm#large-models">MLX LM guidance for large models</a></p>

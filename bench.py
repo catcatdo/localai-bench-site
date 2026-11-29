@@ -46,6 +46,33 @@ def remaining_download(variant, expected, *, count_partials=True):
         cached = blob.stat().st_size if blob.is_file() else 0
     else:
         folder = CACHE / "weights" / variant["repo"] / variant["revision"] / variant["quant"]
+        if not count_partials and variant["backend"] == "mlx":
+            # The pinned snapshot byte count includes tokenizer and configuration
+            # files. Verify the selected Hub tree, including every weight shard.
+            import hashlib
+            tree = folder / ".cache" / "huggingface" / "trees" / (variant["revision"] + ".json")
+            try:
+                files = json.loads(tree.read_text())["files"]
+                suffixes = (".safetensors", ".json", ".model", ".txt", ".jinja", ".tiktoken", ".vocab", ".merges")
+                pinned = {name: info for name, info in files.items() if name.endswith(suffixes)}
+                if (not any(name.endswith(".safetensors") for name in pinned)
+                        or sum(entry["size"] for entry in pinned.values()) != expected):
+                    return expected
+                for name, entry in pinned.items():
+                    path = folder / name
+                    if not path.resolve().is_relative_to(folder.resolve()) or path.stat().st_size != entry["size"]:
+                        return expected
+                    with path.open("rb") as handle:
+                        if "lfs_sha256" in entry:
+                            if hashlib.file_digest(handle, "sha256").hexdigest() != entry["lfs_sha256"]:
+                                return expected
+                        else:
+                            digest = hashlib.sha1(f"blob {entry['size']}\0".encode())
+                            if hashlib.file_digest(handle, lambda: digest).hexdigest() != entry["blob_id"]:
+                                return expected
+            except (OSError, ValueError, TypeError, KeyError):
+                return expected
+            return 0
         cached = 0
         for path in folder.rglob("*"):
             if path.suffix not in (".safetensors", ".gguf") and not (count_partials and path.suffix == ".incomplete"):
@@ -98,7 +125,17 @@ def download_space(variant, expected):
     if variant["slug"] == "gpt-oss-120b":
         # The paired-profile wrapper qualifies physical storage and stages these
         # weights before lending its lock. Never redownload them on a capacity estimate.
-        yield remaining_download(variant, expected, count_partials=False) == 0
+        ready = expected > 0 and remaining_download(variant, expected, count_partials=False) == 0
+        if ready and variant["backend"] != "ollama":
+            from huggingface_hub import constants
+            previous = constants.HF_HUB_OFFLINE
+            constants.HF_HUB_OFFLINE = True
+            try:
+                yield True
+            finally:
+                constants.HF_HUB_OFFLINE = previous
+        else:
+            yield ready
         return
     # APFS can reclaim deleted model weights after their directory disappears.
     deadline = time.monotonic() + 120
@@ -148,6 +185,7 @@ def measure(backend, record, artifact, power):
     record["timestamp"] = datetime.now(timezone.utc).isoformat()
     thermal_state = [thermal()]
     metadata = record["measurement"]
+    before = None
     def conditions():
         state = preflight(metadata["gpu_memory_profile"])
         if state["wired_limit_mb"] != metadata["wired_limit_mb"]:
@@ -171,6 +209,7 @@ def measure(backend, record, artifact, power):
                 sample = backend.sample(artifact, record["test"])
             sample["conditions_before"] = before
             sample["conditions_after"] = conditions()
+            record["postflight"] = sample["conditions_after"]
             for field in ("prompt_tokens", "gen_tokens"):
                 if sample[field] != record["test"][field]:
                     raise ValueError(f"Observed {sample[field]} {field}, requested {record['test'][field]}")
@@ -196,6 +235,9 @@ def measure(backend, record, artifact, power):
         raise
     except Exception as exc:
         # A power, service or memory-profile change invalidates even a failed sample.
+        if before is None:
+            raise Busy("Could not verify conditions before the first sample") from exc
+        record["last_sample_preflight"] = before
         record["postflight"] = conditions()
         record["status"] = "oom" if oom_error(str(exc)) else "error"
         record["notes"] = re.sub(r"https?://[^\s]+", "[download URL]", str(exc)).replace(
@@ -209,6 +251,8 @@ def measure(backend, record, artifact, power):
     if any("Failed to get" in x for x in thermal_state):
         record["notes"] += " Thermal telemetry unavailable."
     record["notes"] = record["notes"].strip()
+    # Reaching persistence means each attempted sample passed both service checks.
+    metadata["comfyui_during"] = record["postflight"]["services"]["comfyui"]
     persist(record, samples, warmup, artifact, thermal_state)
     logging.info("Recorded %s %s", record["status"], record["results"]["gen_tps"])
 
@@ -233,6 +277,8 @@ def main():
     parser.add_argument("--stop-at-hour", type=int, choices=range(24),
                         help="Finish the current workload at this next local hour, then exit 75")
     parser.add_argument("--resume", action="store_true")
+    parser.add_argument("--require-comfyui-evidence", action="store_true",
+                        help="Only resume from rows with verified ComfyUI process and port shutdown")
     parser.add_argument("--cleanup", action="store_true")
     parser.add_argument("--power", action="store_true", help="Use previously authorized sudo -n powermetrics")
     args = parser.parse_args()
@@ -337,6 +383,7 @@ def main():
                                            "wired_limit_mb":PROFILE_LIMITS[args.gpu_memory_profile]})
                 if args.resume and any(r.get("protocol", 1) == record["protocol"] and key(r) == key(record) and r["backend"]["version"] == version
                     and r["device"] == device and r["status"] in ("ok", "oom")
+                    and (not args.require_comfyui_evidence or r.get("measurement", {}).get("comfyui_during") == "offline")
                     and (not args.campaign or args.campaign == r.get("campaign"))
                     and r.get("artifact_revision") == record["artifact_revision"] for r in rows):
                     continue

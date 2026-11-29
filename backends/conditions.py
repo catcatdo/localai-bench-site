@@ -9,6 +9,7 @@ import urllib.error
 import psutil
 
 from .common import Busy, OLLAMA_URL, checkpoint, request
+from scripts.quiet_services import stopped_evidence
 
 PROFILE_LIMITS = {"default": 0, "wired-57344": 57344}
 
@@ -75,6 +76,7 @@ def preflight(profile):
         services = checkpoint()
         if services.get("comfyui") != "offline":
             raise Busy("ComfyUI must be stopped during strict timing")
+        services.update(stopped_evidence())
         try:
             private = request(OLLAMA_URL + "/api/ps", timeout=5)
         except urllib.error.URLError as exc:

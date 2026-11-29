@@ -3,7 +3,7 @@ import RuntimeMatrix from '../../components/RuntimeMatrix.astro';
 import GpuLimitComparison from '../../components/GpuLimitComparison.astro';
 import DecodeVariation from '../../components/DecodeVariation';
 import Layout from '../../components/Layout.astro';import RunTable from '../../components/RunTable.astro';import Affiliate from '../../components/Affiliate.astro';
-import {combinations,catalog,linkPair,latest,observed} from '../../lib/catalog';
+import {combinations,catalog,datasetLicensePath,linkPair,latest,observed} from '../../lib/catalog';
 import {initial,assess,num,hrefFor,matchesDevice,matchesModel,footprints} from '../../lib/engine';
 export function getStaticPaths(){return combinations.map(({m,d})=>({params:{pair:m.slug+'-on-'+d.id},props:{m,d}}))}
 const {m,d}=Astro.props;const s=initial(catalog,m,d);const a=assess(catalog,s);const rows=latest.filter(r=>matchesDevice(r,d)&&matchesModel(r,m));
@@ -13,6 +13,7 @@ const schema={
  '@context':'https://schema.org','@type':'Dataset',name:m.name+' inference observations on '+d.name,
  description:pairAttempts.length+' observed attempts with recorded runtime, prompt length, effective context and outcome.',
  url:new URL(linkPair(m,d),Astro.site).href, creator:{'@type':'Organization',name:'Local AI Bench',url:Astro.site?.href},
+ license:new URL(datasetLicensePath,Astro.site).href,
  measurementTechnique:'Single-stream, on-device inference with runtime-specific timing.',
  variableMeasured:['Prompt throughput','Decode throughput','Peak memory','Runtime outcome'],
  distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:new URL('/data/pairs/'+m.slug+'-on-'+d.id+'.json',Astro.site).href},

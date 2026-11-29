@@ -14,7 +14,7 @@ def remaining(slug, rows):
     return {profile: prompts for _, profile, prompts in plan([variant], [model], rows)}
 
 
-def observed(slug, campaign, profile="default", limit=0, status="ok"):
+def observed(slug, campaign, profile="default", limit=0, status="ok", during="offline"):
     quant = "MXFP4" if slug == "gpt-oss-120b" else "Q4_K_M"
     return {"device": {"id": "m4-max-64gb"}, "model": {"id": slug},
             "backend": {"name": "ollama"}, "quant": {"name": quant},
@@ -22,10 +22,38 @@ def observed(slug, campaign, profile="default", limit=0, status="ok"):
                      "batch": 1, "repeats": 5 if campaign == CAMPAIGN else 3},
             "artifact_revision": "pinned", "protocol": 5 if campaign == CAMPAIGN else 2,
             "campaign": campaign, "status": status,
-            "measurement": {"gpu_memory_profile": profile, "wired_limit_mb": limit}}
+            "measurement": {"gpu_memory_profile": profile, "wired_limit_mb": limit, "comfyui_during": during}}
 
 
 class ResumeTests(TestCase):
+    def test_ollama_120b_runs_raised_then_new_verified_stock(self):
+        slug = "gpt-oss-120b"
+        old = observed(slug, CAMPAIGN, during=None)
+        groups = remaining(slug, [old])
+        self.assertEqual(list(groups), ["wired-57344", "default"])
+        self.assertEqual(groups["default"], list(PROMPTS))
+        self.assertEqual(remaining(slug, [old, observed(slug, CAMPAIGN)])["default"], [4096, 16384])
+        self.assertEqual(remaining(slug, [observed(slug, CAMPAIGN, limit=57344)])["default"], list(PROMPTS))
+
+    def test_matched_30b_moe_ollama_requires_new_cohort_at_shared_context(self):
+        slug = "qwen3-30b-a3b"
+        old = observed(slug, CAMPAIGN)
+        old["test"]["context_size"] = 8192
+        rows = [old, observed(slug, "phase2"), observed(slug, CAMPAIGN, during=None)]
+        self.assertEqual(remaining(slug, rows)["default"], list(PROMPTS))
+        self.assertEqual(remaining(slug, rows+[observed(slug, CAMPAIGN)])["default"], [4096, 16384])
+
+    def test_missing_large_then_small_then_optional_encodings(self):
+        def v(model, backend, quant):
+            return dict(slug=model, backend=backend, quant=quant, sha256="pinned")
+        variants = [v("qwen3-1-7b", "mlx", "8bit"), v("qwen3-32b", "mlx", "8bit"),
+                    v("gpt-oss-120b", "mlx", "MXFP4-Q4"), v("gemma-3-27b", "llamacpp", "Q4_K_M"),
+                    v("qwen3-32b", "ollama", "Q4_K_M"), v("gpt-oss-120b", "ollama", "MXFP4")]
+        models = [dict(slug=item["slug"], params_b=1.7 if item["slug"]=="qwen3-1-7b" else 32,
+                       max_context=32768) for item in variants]
+        order = [item for item,profile,_ in plan(variants, models, []) if profile=="default"]
+        self.assertEqual(order, [variants[i] for i in (5,4,3,2,0,1)])
+
     def test_new_measurements_only_fill_missing_primary_inputs(self):
         slug = "qwen3-32b"
         self.assertEqual(remaining(slug, [observed(slug, "phase2")]), {"default": [4096, 16384]})

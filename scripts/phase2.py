@@ -2,6 +2,7 @@
 import argparse
 from datetime import datetime, timedelta
 import fcntl
+from itertools import groupby
 import json
 import os
 from pathlib import Path
@@ -19,6 +20,18 @@ PROMPTS = (512, 4096, 16384)
 SPECIAL = "gpt-oss-120b"
 LARGE = ("gpt-oss-20b", "qwen3-30b-a3b", "gemma-3-27b", "qwen3-32b",
          "llama-3-3-70b", "gpt-oss-120b")
+PRIMARY_ORDER = (
+    (SPECIAL, "ollama"),
+    ("qwen3-32b", "ollama"), ("qwen3-32b", "llamacpp"), ("qwen3-32b", "mlx"),
+    ("gemma-3-27b", "llamacpp"),
+    ("llama-3-3-70b", "ollama"), ("llama-3-3-70b", "llamacpp"),
+    (SPECIAL, "llamacpp"), (SPECIAL, "mlx"),
+    ("qwen3-30b-a3b", "ollama"),
+)
+
+
+def requires_quiet_evidence(model, engine, profile):
+    return engine == "ollama" and profile == "default" and model in (SPECIAL, "qwen3-30b-a3b")
 
 
 def priority(variant, small):
@@ -52,7 +65,7 @@ def priority(variant, small):
 
 
 def successful_workloads(rows):
-    legacy, precision, observed_engines = set(), set(), set()
+    legacy, precision = set(), set()
     newest_build = {}
     for row in sorted(rows, key=lambda r: r.get("timestamp", ""), reverse=True):
         test = row["test"]
@@ -61,29 +74,30 @@ def successful_workloads(rows):
             continue
         model, engine = row["model"]["id"], row["backend"]["name"]
         campaign = row.get("campaign")
-        if campaign in ("phase2", CAMPAIGN):
-            observed_engines.add((model, engine))
         prompt = test["prompt_tokens"]
         if test["context_size"] != prompt + 128:
             continue
         key = (model, engine, row["quant"]["name"], prompt, row.get("artifact_revision"))
-        if campaign == "phase2" and test["repeats"] == 3:
+        if campaign == "phase2" and test["repeats"] == 3 and not requires_quiet_evidence(model, engine, "default"):
             legacy.add(key)
         if campaign == CAMPAIGN and row.get("protocol") == 5 and test["repeats"] == 5:
             profile = row.get("measurement", {}).get("gpu_memory_profile")
             limit = row.get("measurement", {}).get("wired_limit_mb")
-            build = (row["backend"].get("version"), row["device"].get("os"))
-            if model == SPECIAL and newest_build.setdefault(engine, build) != build:
+            if (requires_quiet_evidence(model, engine, profile)
+                    and row["measurement"].get("comfyui_during") != "offline"):
                 continue
-            if (profile == "default" and isinstance(limit, int)) or (profile == "wired-57344" and limit == 57344):
+            build = (row["backend"].get("version"), row["device"].get("os"))
+            if model == SPECIAL and newest_build.setdefault((engine, row["quant"]["name"], row.get("artifact_revision")), build) != build:
+                continue
+            if (profile == "default" and limit == 0) or (profile == "wired-57344" and limit == 57344):
                 precision.add((*key, profile))
-    return legacy, precision, observed_engines
+    return legacy, precision
 
 
 def plan(variants, models, rows, *, pending=True):
     small = [m["slug"] for m in models if 0 < (m.get("params_b") or 0) < 15]
     limits = {m["slug"]: m.get("max_context") or 0 for m in models}
-    legacy, precision, observed = successful_workloads(rows)
+    legacy, precision = successful_workloads(rows)
     items = []
     installed_bytes = psutil.virtual_memory().total
     for v in variants:
@@ -98,7 +112,10 @@ def plan(variants, models, rows, *, pending=True):
             # Optional formats beyond this host's weight-import limit remain unmeasured.
             continue
         revision = v.get("revision") or v.get("sha256")
-        for profile in (PROFILES if slug == SPECIAL else ("default",)):
+        profiles = PROFILES if slug == SPECIAL else ("default",)
+        if slug == SPECIAL and engine == "ollama":
+            profiles = ("wired-57344", "default")
+        for profile in profiles:
             prompts = []
             for p in PROMPTS:
                 if p + 128 > limits[slug]:
@@ -108,7 +125,13 @@ def plan(variants, models, rows, *, pending=True):
                 if not pending or (not old_primary and (*key, profile) not in precision):
                     prompts.append(p)
             if prompts:
-                order = (slug != SPECIAL, tier, tier == 0 and (slug, engine) in observed, model_index, engine_index, quant)
+                pair = (slug, v["backend"])
+                if tier == 0 and pair in PRIMARY_ORDER:
+                    order = (0, PRIMARY_ORDER.index(pair), 0, 0, quant)
+                elif tier == 2:
+                    order = (1, model_index, engine_index, 0, quant)
+                else:
+                    order = (2, tier, model_index, engine_index, quant)
                 items.append((order, v, profile, prompts))
     return [(v, profile, prompts) for _, v, profile, prompts in sorted(items, key=lambda item: item[0])]
 
@@ -173,33 +196,40 @@ def main():
             deadline += timedelta(days=1)
         schedule = ["--stop-at-hour", str(args.stop_at_hour)]
     failed = False
-    if any(v["slug"] == SPECIAL for v, _, _ in ordered):
-        command = [sys.executable, "scripts/run_120b.py", *schedule]
-        if args.authorize_120b:
-            command.append("--authorize")
-        if args.publish:
-            command.append("--publish")
-        result = subprocess.run(command).returncode
-        if result:
-            print(f"120B profiles remain pending (exit {result}); continuing independent workloads.", flush=True)
-            failed = True
-    regular = [item for item in ordered if item[0]["slug"] != SPECIAL]
-    for index, (variant, profile, prompts) in enumerate(regular, 1):
+    for special, entries in groupby(ordered, key=lambda item: item[0]["slug"] == SPECIAL):
         if deadline and datetime.now().astimezone() >= deadline:
             return 75
-        print(f"[{index}/{len(regular)}] {variant['slug']} {variant['backend']} {variant['quant']} {prompts}", flush=True)
-        selection.write_text(json.dumps({"models": [variant]}))
-        command = [sys.executable, "bench.py", "--models", str(selection), "--campaign", CAMPAIGN,
-                   "--gpu-memory-profile", profile, "--prompts", ",".join(map(str, prompts)),
-                   "--resume", "--cleanup", "--wait-lock", *schedule]
-        result = run_regular(command, deadline)
-        if result:
-            failed = True
-        if args.publish and subprocess.run(["./scripts/publish-results.sh"]).returncode:
-            print("Data retained locally; publication will retry.", flush=True)
-            failed = True
-        if result == 75:
-            return 75
+        if special:
+            command = [sys.executable, "scripts/run_120b.py", *schedule]
+            for name in dict.fromkeys(f"{v['backend']}/{v['quant']}" for v, _, _ in entries):
+                command.extend(["--variant", name])
+            if args.authorize_120b:
+                command.append("--authorize")
+            if args.publish:
+                command.append("--publish")
+            result = subprocess.run(command).returncode
+            if result:
+                print(f"120B profiles remain pending (exit {result}); continuing independent workloads.", flush=True)
+                failed = True
+            continue
+        for variant, profile, prompts in entries:
+            if deadline and datetime.now().astimezone() >= deadline:
+                return 75
+            print(f"{variant['slug']} {variant['backend']} {variant['quant']} {prompts}", flush=True)
+            selection.write_text(json.dumps({"models": [variant]}))
+            command = [sys.executable, "bench.py", "--models", str(selection), "--campaign", CAMPAIGN,
+                       "--gpu-memory-profile", profile, "--prompts", ",".join(map(str, prompts)),
+                       "--context-policy", "shared", "--resume", "--cleanup", "--wait-lock", *schedule]
+            if requires_quiet_evidence(variant["slug"], variant["backend"], profile):
+                command.append("--require-comfyui-evidence")
+            result = run_regular(command, deadline)
+            if result:
+                failed = True
+            if args.publish and subprocess.run(["./scripts/publish-results.sh"]).returncode:
+                print("Data retained locally; publication will retry.", flush=True)
+                failed = True
+            if result == 75:
+                return 75
     remaining = selected_work(json.loads((ROOT / "data/attempts.json").read_text()))
     if remaining:
         print(f"{len(remaining)} model, encoding, engine and memory-profile groups remain.", flush=True)

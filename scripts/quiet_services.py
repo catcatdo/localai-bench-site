@@ -17,6 +17,8 @@ import time
 import urllib.error
 import uuid
 
+import psutil
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from backends.common import Busy, request
@@ -30,6 +32,7 @@ TARGET = f"{DOMAIN}/{LABEL}"
 PLIST = Path.home() / "Library/LaunchAgents" / (LABEL + ".plist")
 _active = None
 _owner = None
+_managed_tree = ()
 
 
 def api(url, payload=None):
@@ -95,6 +98,57 @@ def listener():
     return {int(p) for p in proc.stdout.split()}
 
 
+def is_comfyui_server(proc):
+    """Identify the server even while it is starting, or after its socket closes."""
+    name = proc.info["name"].casefold()
+    if name == "comfyui":
+        return True
+    if not name.startswith("python"):
+        return False
+    args = proc.cmdline()[1:]
+    for index, arg in enumerate(args):
+        if arg == "-c":
+            return False
+        if arg == "-m":
+            module = args[index + 1] if index + 1 < len(args) else ""
+            return module in {"comfyui", "comfyui.main"} or (
+                module == "main" and Path(proc.cwd()).name.casefold() == "comfyui")
+        if arg.endswith(".py"):
+            path = Path(arg)
+            if path.name != "main.py":
+                return False
+            if not path.is_absolute():
+                path = Path(proc.cwd()) / path
+            return path.resolve().parent.name.casefold() == "comfyui"
+    return False
+
+
+def server_pids():
+    """Check the user's ComfyUI instances and children of the managed server."""
+    try:
+        pids = {p.pid for p in _managed_tree if p.is_running()}
+        for proc in psutil.process_iter(["name", "uids"]):
+            try:
+                name, uids = proc.info["name"], proc.info["uids"]
+                if not name or not name.casefold().startswith(("python", "comfyui")):
+                    continue
+                if uids is None:
+                    raise Busy("Cannot verify the owner of a possible ComfyUI process")
+                if uids.real == os.getuid() and is_comfyui_server(proc):
+                    pids.add(proc.pid)
+            except psutil.NoSuchProcess:
+                continue
+        return pids
+    except psutil.Error as exc:
+        raise Busy("Cannot verify the ComfyUI process table") from exc
+
+
+def stopped_evidence():
+    if job() is not None or listener() or server_pids():
+        raise Busy("ComfyUI is still registered, listening, or running")
+    return {"comfyui_launch_agent": "unloaded", "comfyui_listeners": 0, "comfyui_processes": 0}
+
+
 def plist_digest():
     contents = PLIST.read_bytes()
     config = plistlib.loads(contents)
@@ -120,19 +174,19 @@ def restore(token=None):
         return
     # A manual restart, changed plist or explicit disable takes precedence.
     if job() is None:
-        listening = listener()
-        if listening == {state["original_pid"]}:
+        occupied = listener() | server_pids()
+        if state["original_pid"] in occupied:
             for _ in range(30):
                 time.sleep(1)
-                listening = listener()
-                if listening != {state["original_pid"]}:
+                occupied = listener() | server_pids()
+                if state["original_pid"] not in occupied:
                     break
             else:
                 raise Busy("The original ComfyUI process is still shutting down; retaining its recovery record")
         disabled = launch("print-disabled", DOMAIN)
         if disabled.returncode:
             raise Busy(f"Unable to verify the launchd override: {disabled.stderr.strip()}")
-        if (listening or not PLIST.exists() or sha256(PLIST.read_bytes()).hexdigest() != state["plist_sha256"]
+        if (occupied or not PLIST.exists() or sha256(PLIST.read_bytes()).hexdigest() != state["plist_sha256"]
                 or re.search(r'"' + re.escape(LABEL) + r'"\s*=>\s*(?:disabled|true)', disabled.stdout)):
             logging.warning("ComfyUI configuration or owner changed during the benchmark; preserving operator state.")
         else:
@@ -189,13 +243,14 @@ def start_watcher(token):
 
 @contextmanager
 def quiet_services():
-    global _active, _owner
+    global _active, _owner, _managed_tree
     identity = (os.getpid(), threading.get_ident())
     if _active is not None:
         if _owner != identity:
             raise Busy("Another thread or process owns the ComfyUI pause")
         if queue() is not None or ollama_models():
             raise Busy("A service became active inside a measurement window")
+        stopped_evidence()
         yield _active
         return
     with service_lock():
@@ -220,22 +275,28 @@ def quiet_services():
                 state = queue()
                 if state is None or state["queue_pending"] or state["queue_running"]:
                     raise Busy("ComfyUI queue changed during pause preparation")
+                try:
+                    server = psutil.Process(int(pid[1]))
+                    _managed_tree = (server, *server.children(recursive=True))
+                except psutil.Error as exc:
+                    raise Busy("Cannot identify the managed ComfyUI process tree") from exc
                 result = launch("bootout", TARGET)
                 if result.returncode:
                     raise Busy(f"ComfyUI pause failed: {result.stderr.strip()}")
                 for _ in range(30):
-                    if not listener():
+                    if not listener() and not server_pids():
                         break
                     time.sleep(1)
                 else:
-                    raise Busy("ComfyUI did not release port 8188")
+                    raise Busy("ComfyUI did not fully exit after its launch agent was stopped")
                 logging.info("Paused idle launch agent %s for this artifact", TARGET)
+            stopped_evidence()
             _active = {"comfyui_before": "running, queue empty" if registered is not None else "already stopped",
                        "ollama_unloaded": unload_other_models()}
             _owner = identity
             yield _active
         finally:
-            _active, _owner = None, None
+            _active, _owner, _managed_tree = None, None, ()
             try:
                 restore(token)
             finally:

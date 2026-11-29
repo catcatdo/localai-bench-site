@@ -6,7 +6,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import quiet_services as q
 
@@ -26,6 +26,8 @@ class QuietServiceTests(unittest.TestCase):
         self.tags = []
         self.mocks.enter_context(patch.object(q, "launch", self.launch))
         self.mocks.enter_context(patch.object(q, "listener", lambda: {42} if self.loaded else ({43} if self.manual else set())))
+        self.processes = self.mocks.enter_context(patch.object(q, "server_pids", return_value=set()))
+        self.mocks.enter_context(patch.object(q.psutil, "Process", return_value=Mock(children=Mock(return_value=[]))))
         self.mocks.enter_context(patch.object(q, "api", self.api))
         self.mocks.enter_context(patch.object(q, "start_watcher", lambda token: os.open(os.devnull, os.O_WRONLY)))
 
@@ -85,6 +87,18 @@ class QuietServiceTests(unittest.TestCase):
             self.fail("Manual process must not be stopped")
         self.assertEqual(self.actions, [])
 
+    def test_process_without_socket_defers_without_touching_unmanaged_service(self):
+        self.loaded = False
+        self.processes.return_value = {123}
+        with self.assertRaises(q.Busy), q.quiet_services():
+            self.fail("The server is alive despite its closed socket")
+        self.assertEqual(self.actions, [])
+
+    def test_new_unmanaged_process_without_listener_is_preserved_on_restore(self):
+        with q.quiet_services():
+            self.processes.return_value = {123}
+        self.assertEqual(self.actions, ["bootout"])
+
     def test_orphan_recovery_and_old_watcher_token(self):
         q.save_marker("owner", q.plist_digest(), 42)
         self.loaded = False
@@ -114,6 +128,28 @@ class QuietServiceTests(unittest.TestCase):
         self.assertTrue(q.MARKER.exists())
         q.recover_quiet_services()
         self.assertFalse(q.MARKER.exists())
+
+
+class ComfyProcessTest(unittest.TestCase):
+    def test_identifies_python_entrypoint_with_relative_or_absolute_paths(self):
+        proc = Mock(info={"name": "Python"}, cwd=Mock(return_value="/tmp/ComfyUI"))
+        for args, expected in [
+            (["python", "-s", "main.py", "--port", "8188"], True),
+            (["python", "/Users/example/ComfyUI/main.py", "--port", "8189"], True),
+            (["python", "-m", "comfyui.main"], True),
+            (["python", "-c", "/Users/example/ComfyUI/main.py"], False),
+            (["python", "bench.py", "/Users/example/ComfyUI/main.py"], False),
+            (["python", "/tmp/else/main.py"], False),
+        ]:
+            with self.subTest(args=args):
+                proc.cmdline.return_value = args
+                self.assertEqual(q.is_comfyui_server(proc), expected)
+
+    def test_keeps_tracking_known_children_after_parent_exit(self):
+        child = Mock(pid=123, is_running=Mock(return_value=True))
+        parent = Mock(pid=124, is_running=Mock(return_value=False))
+        with patch.object(q, "_managed_tree", (parent, child)), patch.object(q.psutil, "process_iter", return_value=[]):
+            self.assertEqual(q.server_pids(), {123})
 
 
 if __name__ == "__main__":

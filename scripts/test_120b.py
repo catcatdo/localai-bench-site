@@ -24,15 +24,38 @@ class PairedProfiles(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temp, patch.object(runner, "CACHE", Path(temp)), \
              patch.object(runner, "LimitGuard", return_value=guard), patch.object(runner, "event"), \
              patch.object(runner, "wired_limit", return_value=0), patch.object(runner, "pending", return_value=work), \
+             patch.object(runner, "check_staging_space"), \
              patch.object(runner.importlib, "import_module", return_value=Mock()), \
              patch.object(runner, "stage") as stage, patch.object(runner, "timed_profile", return_value=0) as timed:
-            args = Mock(authorize=False, stop_at_hour=None, publish=False)
+            args = Mock(authorize=False, stop_at_hour=None, publish=False, variant=None)
             self.assertEqual(runner.run(args, Mock(), temp), 75)
             self.assertEqual(stage.call_count, 1)
             self.assertEqual(stage.call_args.args[0], mlx)
             self.assertEqual(timed.call_count, 1)
             self.assertEqual(timed.call_args.args[1], "default")
             guard.ensure_ready.assert_called_once_with()
+
+    def test_prequalified_mlx_transfer_frees_space_then_ollama_gets_both_profiles_in_order(self):
+        ollama = {"backend":"ollama", "quant":"MXFP4", "sha256":"ollama-pin"}
+        mlx = {"backend":"mlx", "quant":"MXFP4-Q4", "revision":"mlx-pin"}
+        work = [(ollama,"wired-57344",[512]), (ollama,"default",[512]), (mlx,"default",[512])]
+        first_check = [True]
+        def storage(variant, *, record=True):
+            if variant == ollama and first_check:
+                first_check.pop()
+                raise runner.InsufficientStagingSpace("Current free disk is below 70 GB")
+        with tempfile.TemporaryDirectory() as temp, patch.object(runner, "CACHE", Path(temp)), \
+                patch.object(runner,"LimitGuard"), patch.object(runner,"event"), \
+                patch.object(runner,"pending",side_effect=[work, []]), \
+                patch.object(runner,"staging_allocation", return_value=(0,0,0,42,True)), \
+                patch.object(runner,"check_staging_space",side_effect=storage), \
+                patch.object(runner.importlib,"import_module",return_value=Mock()), \
+                patch.object(runner,"stage") as stage, patch.object(runner,"timed_profile",return_value=0) as timed:
+            args = Mock(authorize=True, stop_at_hour=None, publish=False, variant=["ollama/MXFP4"])
+            self.assertEqual(runner.run(args, Mock(), temp), 0)
+            self.assertEqual([c.args[0]["backend"] for c in stage.call_args_list], ["mlx","ollama"])
+            self.assertEqual([c.args[1] for c in timed.call_args_list], ["default","wired-57344","default"])
+            self.assertIn("--require-comfyui-evidence", timed.call_args_list[-1].args[0])
 
     def test_denial_is_remembered_by_guard(self):
         with tempfile.TemporaryDirectory() as temp, patch.object(runner, "wired_limit", return_value=0), \

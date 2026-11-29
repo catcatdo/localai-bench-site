@@ -31,6 +31,18 @@ def main():
         seen.add(r["id"])
         raw = json.loads((ROOT / "results/raw" / (r["id"] + ".json")).read_text())
         assert raw["record"] == r
+        if "comfyui_during" in r.get("measurement", {}):
+            assert r["measurement"]["comfyui_during"] == "offline"
+            snapshots = [r["preflight"], r["postflight"]]
+            if r["status"] != "ok":
+                snapshots.append(r["last_sample_preflight"])
+            for sample in [raw["warmup"], *raw["samples"]]:
+                if sample is not None:
+                    snapshots.extend((sample["conditions_before"], sample["conditions_after"]))
+            for state in snapshots:
+                services = state["services"]
+                assert services["comfyui"] == "offline" and services["comfyui_launch_agent"] == "unloaded"
+                assert services["comfyui_listeners"] == 0 and services["comfyui_processes"] == 0
         if r["status"] != "ok":
             continue
         assert r["model"]["sha256"] and r["backend"]["version"]
