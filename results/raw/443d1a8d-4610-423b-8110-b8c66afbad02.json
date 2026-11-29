@@ -1,0 +1,203 @@
+{
+  "record": {
+    "id": "443d1a8d-4610-423b-8110-b8c66afbad02",
+    "timestamp": "2026-11-29T09:14:33.119331+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-120b",
+      "params_b": 116.829156672,
+      "active_params_b": 5.1,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-120b",
+      "id": "gpt-oss-120b",
+      "file": "model-00001-of-00013.safetensors, model-00002-of-00013.safetensors, model-00003-of-00013.safetensors, model-00004-of-00013.safetensors, model-00005-of-00013.safetensors, model-00006-of-00013.safetensors, model-00007-of-00013.safetensors, model-00008-of-00013.safetensors, model-00009-of-00013.safetensors, model-00010-of-00013.safetensors, model-00011-of-00013.safetensors, model-00012-of-00013.safetensors, model-00013-of-00013.safetensors",
+      "sha256": "577127ddef51",
+      "artifact_repo": "mlx-community/gpt-oss-120b-MXFP4-Q4",
+      "revision": "bce781bef0f2fc85ed4e575af74054f5aad73ddd"
+    },
+    "quant": {
+      "name": "MXFP4-Q4",
+      "file_size_gb": 62.330057589,
+      "bits_per_weight": 4.268116580794486
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "164f39f0bce22c563df31d7d048bed276b587b803de9357a106a05399a8ace86",
+      "prompt_word_count": 463
+    },
+    "results": {
+      "prompt_tps": null,
+      "gen_tps": null,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": null,
+      "avg_power_w": null,
+      "gen_tps_stdev": null,
+      "gen_tps_min": null,
+      "gen_tps_max": null,
+      "gen_tps_variation_pct": null,
+      "prompt_tps_min": null,
+      "prompt_tps_max": null,
+      "prompt_tps_variation_pct": null
+    },
+    "status": "oom",
+    "notes": "Backend exited 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"$PROJECT/backends/mlx.py\", line 58, in <module>\n    worker()\n    ~~~~~~^^\n  File \"$PROJECT/backends/mlx.py\", line 47, in worker\n    for response in stream_generate(model, tok, prompt, max_tokens=test[\"gen_tokens\"],\n                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    max_kv_size=test[\"context_size\"], sampler=make_sampler(temp=0.0)):\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 734, in stream_generate\n    for n, (token, logprobs, from_draft) in enumerate(token_generator):\n                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 722, in <genexpr>\n    (token, logprobs, False) for token, logprobs in token_generator\n                                                    ^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 450, in generate_step\n    mx.eval([c.state for c in prompt_cache])\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "bce781bef0f2fc85ed4e575af74054f5aad73ddd",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 8.1,
+      "sustained_competing_processes": 0
+    },
+    "last_sample_preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 8.1,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 15.3,
+      "sustained_competing_processes": 0
+    }
+  },
+  "samples": [],
+  "warmup": null,
+  "weights": [
+    {
+      "file": "model-00001-of-00013.safetensors",
+      "sha256": "f253063b8f2856e1e4bc0b3c3dcae743308574786c3de8e2b34e6108439a92a1",
+      "bytes": 4930648083
+    },
+    {
+      "file": "model-00002-of-00013.safetensors",
+      "sha256": "75e5e879cf3eb84d8d520dd084f60aa9fa804a8ed9fe5bbfa3646c0abc196fcd",
+      "bytes": 5133844451
+    },
+    {
+      "file": "model-00003-of-00013.safetensors",
+      "sha256": "8d45b4bd9a13913f1422d8056ab5e5455d961ee342810a483c65bc50e13e9825",
+      "bytes": 5133844463
+    },
+    {
+      "file": "model-00004-of-00013.safetensors",
+      "sha256": "58a266ddeb125b5bb2f62329c1db6af5907917bce7e3228b6cd4c836d2b6ff1d",
+      "bytes": 5133844452
+    },
+    {
+      "file": "model-00005-of-00013.safetensors",
+      "sha256": "9660b5a6a42ec1ecf59dd2d437ebb8f1e145d27d3d1a3b6551e4ad5f1231251c",
+      "bytes": 5133844583
+    },
+    {
+      "file": "model-00006-of-00013.safetensors",
+      "sha256": "6a25c6255571f094de71bfbbbe0788edf40a1f42732caa67d5e34cafabe2b483",
+      "bytes": 5133844503
+    },
+    {
+      "file": "model-00007-of-00013.safetensors",
+      "sha256": "baf2929ba19f5237b2eee1d70c62d366b7fe7efd2a36c301b276eb05117f92f4",
+      "bytes": 5133844579
+    },
+    {
+      "file": "model-00008-of-00013.safetensors",
+      "sha256": "851ffd789b3fb575c93441b99a41326a1901ca931bebd1547fce68df91f6f9ae",
+      "bytes": 5133844553
+    },
+    {
+      "file": "model-00009-of-00013.safetensors",
+      "sha256": "491729509a6b125c68f6756bb14fc27be8dc264fae3090ed6422468a07c16080",
+      "bytes": 5133844551
+    },
+    {
+      "file": "model-00010-of-00013.safetensors",
+      "sha256": "3a985b1bb4073449483edcd1058390d46d6c2be2db74f77681ecd86114190367",
+      "bytes": 5133844567
+    },
+    {
+      "file": "model-00011-of-00013.safetensors",
+      "sha256": "455f0edf416082de29bbcd906869bfcb2b8fddab58c3d6e57e348c72ccda0056",
+      "bytes": 5133844583
+    },
+    {
+      "file": "model-00012-of-00013.safetensors",
+      "sha256": "40c8cf3a1797dce2b90a7e1db5858e337c173fc0e9055efe9362c56b8e0f06f1",
+      "bytes": 5133844567
+    },
+    {
+      "file": "model-00013-of-00013.safetensors",
+      "sha256": "93e1477c64c3bd08f4f4202aee1e7305187e86dc82666659435620317f89bd83",
+      "bytes": 927119654
+    }
+  ],
+  "thermal": [
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  ]
+}
