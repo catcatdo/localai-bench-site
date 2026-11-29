@@ -1,0 +1,115 @@
+{
+  "record": {
+    "id": "6954af0b-2967-4363-8523-5aed555e66be",
+    "timestamp": "2026-11-29T01:04:48.378318+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-0.6B",
+      "params_b": 0.59604992,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "Qwen/Qwen3-0.6B",
+      "id": "qwen3-0-6b",
+      "file": "model.safetensors",
+      "sha256": "392e8d466d56",
+      "artifact_repo": "mlx-community/Qwen3-0.6B-4bit",
+      "revision": "73e3e38d981303bc594367cd910ea6eb48349da8"
+    },
+    "quant": {
+      "name": "4bit",
+      "file_size_gb": 0.335450584,
+      "bits_per_weight": 4.5023152960074215
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 8192,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 6559.8253540376245,
+      "gen_tps": 450.5098869030495,
+      "ttft_ms": 85.30170870168756,
+      "load_time_s": 0.38516191703577835,
+      "peak_memory_gb": 0.839747792,
+      "avg_power_w": null,
+      "gen_tps_stdev": 10.336428158692874,
+      "prompt_tps_stdev": 1208.3926892618908,
+      "ttft_ms_stdev": 16.854930576114896,
+      "load_time_s_stdev": 0.05674596045945633,
+      "peak_memory_gb_stdev": 0.013318703989047222
+    },
+    "status": "ok",
+    "notes": "",
+    "protocol": 1,
+    "artifact_revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+    "measurement": {
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    }
+  },
+  "samples": [
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 7411.566968521475,
+      "gen_tps": 460.5349852210818,
+      "ttft_ms": 73.56404210440814,
+      "load_time_s": 0.3426330420188606,
+      "peak_memory_gb": 0.839747792
+    },
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 7091.0935430125055,
+      "gen_tps": 439.8879884176713,
+      "ttft_ms": 77.72587495855987,
+      "load_time_s": 0.3632572090718895,
+      "peak_memory_gb": 0.839747792
+    },
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 5176.815550578892,
+      "gen_tps": 451.1066870703954,
+      "ttft_ms": 104.61520904209465,
+      "load_time_s": 0.449595500016585,
+      "peak_memory_gb": 0.81667912
+    }
+  ],
+  "warmup": {
+    "prompt_tokens": 512,
+    "gen_tokens": 128,
+    "prompt_tps": 7878.872673267924,
+    "gen_tps": 457.95641185230375,
+    "ttft_ms": 69.44833300076425,
+    "load_time_s": 0.3635322089539841,
+    "peak_memory_gb": 0.839747792
+  },
+  "weights": [
+    {
+      "file": "model.safetensors",
+      "sha256": "392e8d466d56100ada00eb82031fb854297fc9e389b7d303eba3af114e87bce2",
+      "bytes": 335450584
+    }
+  ],
+  "thermal": [
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  ]
+}

@@ -1,5 +1,577 @@
 [
   {
+    "id": "0998e540-8f65-492b-9116-09463d110165",
+    "timestamp": "2026-11-29T01:09:29.038940+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "sha256-8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+      "sha256": "8ecb5d4ad617",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "MXFP4",
+      "file_size_gb": 13.793422816,
+      "bits_per_weight": 5.2760537240383005
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 32768,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1455.0696619929304,
+      "gen_tps": 91.11785952758237,
+      "ttft_ms": null,
+      "load_time_s": 1.292998708,
+      "peak_memory_gb": 14.966390784,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.12164883990597863,
+      "prompt_tps_mean": 1455.1874301104451,
+      "prompt_tps_stdev": 0.512858134540979,
+      "gen_tps_mean": 91.06658219233975,
+      "load_time_s_mean": 1.2085678056666667,
+      "load_time_s_stdev": 0.14742676817725323,
+      "peak_memory_gb_mean": 14.967078912,
+      "peak_memory_gb_stdev": 0.001666664362937858,
+      "peak_memory_gb_max": 14.968979456
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 2,
+    "artifact_revision": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+    "measurement": {
+      "memory": "sampled private runner RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "5db04e2a-837a-4cf6-9c6c-05d150141148",
+    "timestamp": "2026-11-29T01:08:22.488218+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "sha256-8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+      "sha256": "8ecb5d4ad617",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "MXFP4",
+      "file_size_gb": 13.793422816,
+      "bits_per_weight": 5.2760537240383005
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 8192,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1782.4986139506627,
+      "gen_tps": 99.79067347010373,
+      "ttft_ms": null,
+      "load_time_s": 1.039405458,
+      "peak_memory_gb": 14.310916096,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.19048060912264547,
+      "prompt_tps_mean": 1782.2741705583871,
+      "prompt_tps_stdev": 0.7757361242201503,
+      "gen_tps_mean": 99.74399991548816,
+      "load_time_s_mean": 1.0392322776666667,
+      "load_time_s_stdev": 0.0008400590082228663,
+      "peak_memory_gb_mean": 14.311391232,
+      "peak_memory_gb_stdev": 0.0008658754117121002,
+      "peak_memory_gb_max": 14.312390656
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 2,
+    "artifact_revision": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+    "measurement": {
+      "memory": "sampled private runner RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "17a62418-eb22-4acf-8f62-2519e5336354",
+    "timestamp": "2026-11-29T01:07:17.439638+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-20b",
+      "params_b": 20.914757184,
+      "active_params_b": 3.6,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-20b",
+      "id": "gpt-oss-20b",
+      "file": "sha256-8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+      "sha256": "8ecb5d4ad617",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "MXFP4",
+      "file_size_gb": 13.793422816,
+      "bits_per_weight": 5.2760537240383005
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 8192,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1657.7304633874685,
+      "gen_tps": 102.75157478829563,
+      "ttft_ms": null,
+      "load_time_s": 1.292457541,
+      "peak_memory_gb": 14.25154048,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.9428543022222743,
+      "prompt_tps_mean": 1652.9008095694371,
+      "prompt_tps_stdev": 9.97454901432249,
+      "gen_tps_mean": 102.88988040301481,
+      "load_time_s_mean": 1.29314168,
+      "load_time_s_stdev": 0.0022259648150212514,
+      "peak_memory_gb_mean": 14.251491328,
+      "peak_memory_gb_stdev": 0.0011886024587422187,
+      "peak_memory_gb_max": 14.252654592
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 2,
+    "artifact_revision": "8ecb5d4ad6172c63f9cbf1a07a04e525985a8a11a6e516da02b674c4010de716",
+    "measurement": {
+      "memory": "sampled private runner RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "b50f0af6-7b14-4400-869a-c7123b2f161b",
+    "timestamp": "2026-11-29T01:06:32.696887+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-0.6B",
+      "params_b": 0.59604992,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "Qwen/Qwen3-0.6B",
+      "id": "qwen3-0-6b",
+      "file": "Qwen3-0.6B-Q8_0.gguf",
+      "sha256": "9465e63a22ad",
+      "artifact_repo": "Qwen/Qwen3-0.6B-GGUF",
+      "revision": "23749fefcc72300e3a2ad315e1317431b06b590a"
+    },
+    "quant": {
+      "name": "Q8_0",
+      "file_size_gb": 0.639446688,
+      "bits_per_weight": 8.582458167262232
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 9177.05,
+      "gen_tps": 305.708,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": 0.942637056,
+      "avg_power_w": null,
+      "gen_tps_stdev": 8.741357407939178,
+      "prompt_tps_stdev": 174.54145677555607,
+      "peak_memory_gb_stdev": 0.0006180482617789958,
+      "prompt_tps_mean": 9125.563333333334,
+      "gen_tps_mean": 306.0613333333333,
+      "peak_memory_gb_mean": 0.94281728,
+      "peak_memory_gb_max": 0.943505408
+    },
+    "status": "ok",
+    "notes": "",
+    "protocol": 1,
+    "artifact_revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+    "measurement": {
+      "memory": "sampled llama-bench RSS",
+      "power": null
+    },
+    "aggregation": "median"
+  },
+  {
+    "id": "14cd83b4-3cfc-4b69-b2df-c11d68d64e50",
+    "timestamp": "2026-11-29T01:05:34.647910+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-0.6B",
+      "params_b": 0.59604992,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "Qwen/Qwen3-0.6B",
+      "id": "qwen3-0-6b",
+      "file": "sha256-7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+      "sha256": "7f4030143c1c",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 0.522640096,
+      "bits_per_weight": 7.014715760720176
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 8192,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 9078.336111209617,
+      "gen_tps": 323.748194724422,
+      "ttft_ms": null,
+      "load_time_s": 0.523239666,
+      "peak_memory_gb": 1.62045952,
+      "avg_power_w": null,
+      "gen_tps_stdev": 4.244491439345078,
+      "prompt_tps_stdev": 94.75324233802552,
+      "load_time_s_stdev": 0.0011239440243163174,
+      "peak_memory_gb_stdev": 0.0012084611533373078,
+      "prompt_tps_mean": 9053.904449083882,
+      "gen_tps_mean": 325.25372750078617,
+      "load_time_s_mean": 0.5228660133333334,
+      "peak_memory_gb_mean": 1.6198970026666666,
+      "peak_memory_gb_max": 1.620721664
+    },
+    "status": "ok",
+    "notes": "",
+    "protocol": 2,
+    "artifact_revision": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+    "measurement": {
+      "memory": "sampled private runner RSS",
+      "power": null
+    },
+    "aggregation": "median"
+  },
+  {
+    "id": "6954af0b-2967-4363-8523-5aed555e66be",
+    "timestamp": "2026-11-29T01:04:48.378318+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-0.6B",
+      "params_b": 0.59604992,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "Qwen/Qwen3-0.6B",
+      "id": "qwen3-0-6b",
+      "file": "model.safetensors",
+      "sha256": "392e8d466d56",
+      "artifact_repo": "mlx-community/Qwen3-0.6B-4bit",
+      "revision": "73e3e38d981303bc594367cd910ea6eb48349da8"
+    },
+    "quant": {
+      "name": "4bit",
+      "file_size_gb": 0.335450584,
+      "bits_per_weight": 4.5023152960074215
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 8192,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 7091.0935430125055,
+      "gen_tps": 451.1066870703954,
+      "ttft_ms": 77.72587495855987,
+      "load_time_s": 0.3632572090718895,
+      "peak_memory_gb": 0.839747792,
+      "avg_power_w": null,
+      "gen_tps_stdev": 10.336428158692874,
+      "prompt_tps_stdev": 1208.3926892618908,
+      "ttft_ms_stdev": 16.854930576114896,
+      "load_time_s_stdev": 0.05674596045945633,
+      "peak_memory_gb_stdev": 0.013318703989047222,
+      "prompt_tps_mean": 6559.8253540376245,
+      "gen_tps_mean": 450.5098869030495,
+      "ttft_ms_mean": 85.30170870168756,
+      "load_time_s_mean": 0.38516191703577835,
+      "peak_memory_gb_mean": 0.8320582346666667,
+      "peak_memory_gb_max": 0.839747792
+    },
+    "status": "ok",
+    "notes": "",
+    "protocol": 1,
+    "artifact_revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+    "measurement": {
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    },
+    "aggregation": "median"
+  },
+  {
+    "id": "0f6b47c8-28fc-4064-8600-7ff6fb1f9e43",
+    "timestamp": "2026-11-29T01:02:20.712625+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Llama 3.1",
+      "name": "Llama-3.1-8B-Instruct",
+      "params_b": 8.030261248,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "id": "llama-3-1-8b",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "sha256": "7b064f5842bf",
+      "artifact_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067"
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 4.920739232,
+      "bits_per_weight": 4.902195911223235
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 835.99,
+      "gen_tps": 80.0744,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": 5.27507456,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.1384319688511319,
+      "prompt_tps_stdev": 2.93240282589777,
+      "peak_memory_gb_stdev": 0.0008048197036157304,
+      "prompt_tps_mean": 834.7806666666667,
+      "gen_tps_mean": 80.0799,
+      "peak_memory_gb_mean": 5.275222016,
+      "peak_memory_gb_max": 5.276090368
+    },
+    "status": "ok",
+    "notes": "",
+    "protocol": 1,
+    "artifact_revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+    "measurement": {
+      "memory": "sampled llama-bench RSS",
+      "power": null
+    },
+    "aggregation": "median"
+  },
+  {
+    "id": "3f48c956-8ee0-4237-9dbb-af12b38fde1b",
+    "timestamp": "2026-11-29T00:59:59.268662+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "DeepSeek-R1-Distill",
+      "name": "DeepSeek-R1-Distill-Qwen-7B",
+      "params_b": 7.615616512,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+      "id": "deepseek-r1-distill-7b",
+      "file": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+      "sha256": "731ece8d06dc",
+      "artifact_repo": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+      "revision": "361004151d4f4f6b446dc5e6d46fbf4422a80d5f"
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 4.683073504,
+      "bits_per_weight": 4.919442565544982
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 890.032,
+      "gen_tps": 84.3894,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": 4.922966016,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.10849010707587071,
+      "prompt_tps_stdev": 3.2581547436137863,
+      "peak_memory_gb_stdev": 0.000662961778654866,
+      "prompt_tps_mean": 891.0606666666666,
+      "gen_tps_mean": 84.44926666666666,
+      "peak_memory_gb_mean": 4.923315541333333,
+      "peak_memory_gb_max": 4.924080128
+    },
+    "status": "ok",
+    "notes": "",
+    "protocol": 1,
+    "artifact_revision": "361004151d4f4f6b446dc5e6d46fbf4422a80d5f",
+    "measurement": {
+      "memory": "sampled llama-bench RSS",
+      "power": null
+    },
+    "aggregation": "median"
+  },
+  {
     "id": "41cc7f7b-16d6-4a40-9493-4f1dd1a07b9c",
     "timestamp": "2026-11-29T00:57:39.629410+00:00",
     "device": {
@@ -42,17 +614,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 846.3004965767777,
-      "gen_tps": 88.12293328045854,
-      "ttft_ms": 655.4192086914554,
-      "load_time_s": 0.5219384306498492,
+      "prompt_tps": 846.5732695009082,
+      "gen_tps": 88.10094117518963,
+      "ttft_ms": 656.0778330313042,
+      "load_time_s": 0.5235161250457168,
       "peak_memory_gb": 5.300482148,
       "avg_power_w": null,
       "gen_tps_stdev": 0.08035497556952637,
       "prompt_tps_stdev": 0.6270415064950948,
       "ttft_ms_stdev": 2.681674313227175,
       "load_time_s_stdev": 0.0077266393602386085,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 846.3004965767777,
+      "gen_tps_mean": 88.12293328045854,
+      "ttft_ms_mean": 655.4192086914554,
+      "load_time_s_mean": 0.5219384306498492,
+      "peak_memory_gb_mean": 5.300482148,
+      "peak_memory_gb_max": 5.300482148
     },
     "status": "ok",
     "notes": "",
@@ -61,7 +639,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "3667fee3-c23c-49ea-af6d-4e2464e6a7dd",
@@ -106,17 +685,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 836.5128097550721,
-      "gen_tps": 90.67980610858966,
-      "ttft_ms": 665.9702783217654,
-      "load_time_s": 0.4602824026563515,
-      "peak_memory_gb": 5.114810232,
+      "prompt_tps": 836.1309261723029,
+      "gen_tps": 90.91616952032791,
+      "ttft_ms": 662.1289169415832,
+      "load_time_s": 0.45837208291050047,
+      "peak_memory_gb": 5.114808992,
       "avg_power_w": null,
       "gen_tps_stdev": 1.3933137905557293,
       "prompt_tps_stdev": 3.2943112579496576,
       "ttft_ms_stdev": 10.106112366370901,
       "load_time_s_stdev": 0.011236807581316984,
-      "peak_memory_gb_stdev": 7.159143335465078e-07
+      "peak_memory_gb_stdev": 7.159143335465078e-07,
+      "prompt_tps_mean": 836.5128097550721,
+      "gen_tps_mean": 90.67980610858966,
+      "ttft_ms_mean": 665.9702783217654,
+      "load_time_s_mean": 0.4602824026563515,
+      "peak_memory_gb_mean": 5.114809405333333,
+      "peak_memory_gb_max": 5.114810232
     },
     "status": "ok",
     "notes": "",
@@ -125,7 +710,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "ea5c888e-7fd0-48bb-93d2-7028a0657210",
@@ -170,17 +756,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 903.0526473906717,
-      "gen_tps": 95.65324259680135,
-      "ttft_ms": 612.4048333149403,
-      "load_time_s": 0.54088258331952,
+      "prompt_tps": 902.3615828868922,
+      "gen_tps": 95.8015411687022,
+      "ttft_ms": 610.0655830232427,
+      "load_time_s": 0.5329727500211447,
       "peak_memory_gb": 4.857410636,
       "avg_power_w": null,
       "gen_tps_stdev": 0.43489700126744535,
       "prompt_tps_stdev": 4.023867912519156,
       "ttft_ms_stdev": 6.654608479953062,
       "load_time_s_stdev": 0.014981053623239192,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 903.0526473906717,
+      "gen_tps_mean": 95.65324259680135,
+      "ttft_ms_mean": 612.4048333149403,
+      "load_time_s_mean": 0.54088258331952,
+      "peak_memory_gb_mean": 4.857410636,
+      "peak_memory_gb_max": 4.857410636
     },
     "status": "ok",
     "notes": "",
@@ -189,7 +781,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "68f2e155-55e4-4248-927e-b09f98b6bda4",
@@ -234,17 +827,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1493.3703927435424,
-      "gen_tps": 88.40813218823145,
-      "ttft_ms": 389.71979163276654,
-      "load_time_s": 0.5168551943885783,
+      "prompt_tps": 1493.4179879303472,
+      "gen_tps": 88.36850169356845,
+      "ttft_ms": 388.6313330149278,
+      "load_time_s": 0.5136364160571247,
       "peak_memory_gb": 4.836983908,
       "avg_power_w": null,
       "gen_tps_stdev": 0.11027391241624403,
       "prompt_tps_stdev": 0.42016754096391834,
       "ttft_ms_stdev": 2.148063934251637,
       "load_time_s_stdev": 0.0055925973368720055,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 1493.3703927435424,
+      "gen_tps_mean": 88.40813218823145,
+      "ttft_ms_mean": 389.71979163276654,
+      "load_time_s_mean": 0.5168551943885783,
+      "peak_memory_gb_mean": 4.836983908,
+      "peak_memory_gb_max": 4.836983908
     },
     "status": "ok",
     "notes": "",
@@ -253,7 +852,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "91287f9e-e224-4477-bade-d3fd0a4cd0a8",
@@ -298,15 +898,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1568.4966666666667,
-      "gen_tps": 84.7829,
+      "prompt_tps": 1568.52,
+      "gen_tps": 85.0396,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 4.634165248,
+      "peak_memory_gb": 4.633788416,
       "avg_power_w": null,
       "gen_tps_stdev": 0.4858892569300142,
       "prompt_tps_stdev": 5.615036360820243,
-      "peak_memory_gb_stdev": 0.00036057209984909506
+      "peak_memory_gb_stdev": 0.00036057209984909506,
+      "prompt_tps_mean": 1568.4966666666667,
+      "gen_tps_mean": 84.7829,
+      "peak_memory_gb_mean": 4.633799338666667,
+      "peak_memory_gb_max": 4.634165248
     },
     "status": "ok",
     "notes": "",
@@ -315,7 +919,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "60221725-9d58-4ec9-bf50-3ee0fb084af8",
@@ -350,7 +955,7 @@
     "quant": {
       "name": "Q8_0",
       "file_size_gb": 4.130226592,
-      "bits_per_weight": 7.684000482119462
+      "bits_per_weight": 7.684000482119461
     },
     "test": {
       "prompt_tokens": 512,
@@ -360,15 +965,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1755.9666666666667,
-      "gen_tps": 85.46073333333334,
+      "prompt_tps": 1785.41,
+      "gen_tps": 87.1609,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 4.466311168,
+      "peak_memory_gb": 4.4658688,
       "avg_power_w": null,
       "gen_tps_stdev": 3.17110045935687,
       "prompt_tps_stdev": 69.5200549002469,
-      "peak_memory_gb_stdev": 0.0012540986152228407
+      "peak_memory_gb_stdev": 0.0012540986152228407,
+      "prompt_tps_mean": 1755.9666666666667,
+      "gen_tps_mean": 85.46073333333334,
+      "peak_memory_gb_mean": 4.46537728,
+      "peak_memory_gb_max": 4.466311168
     },
     "status": "ok",
     "notes": "",
@@ -377,7 +986,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "5ca98bf1-7b19-40e8-946a-5f7c017d26a2",
@@ -412,7 +1022,7 @@
     "quant": {
       "name": "4bit",
       "file_size_gb": 3.400569562,
-      "bits_per_weight": 6.326524119645387
+      "bits_per_weight": 6.326524119645386
     },
     "test": {
       "prompt_tokens": 512,
@@ -422,17 +1032,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1643.7237658124723,
-      "gen_tps": 148.27591274016967,
-      "ttft_ms": 311.90933333709836,
-      "load_time_s": 1.001927513978444,
+      "prompt_tps": 1643.0091851744776,
+      "gen_tps": 148.368196199434,
+      "ttft_ms": 312.0360419852659,
+      "load_time_s": 1.0079000419937074,
       "peak_memory_gb": 3.379024088,
       "avg_power_w": null,
       "gen_tps_stdev": 0.2286894286776144,
       "prompt_tps_stdev": 6.737372600610404,
       "ttft_ms_stdev": 1.2799006769167958,
       "load_time_s_stdev": 0.017361423854624712,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 1643.7237658124723,
+      "gen_tps_mean": 148.27591274016967,
+      "ttft_ms_mean": 311.90933333709836,
+      "load_time_s_mean": 1.001927513978444,
+      "peak_memory_gb_mean": 3.379024088,
+      "peak_memory_gb_max": 3.379024088
     },
     "status": "ok",
     "notes": "",
@@ -441,7 +1057,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "dc650a6a-c42c-4027-a301-5ea5f0f71313",
@@ -476,7 +1093,7 @@
     "quant": {
       "name": "Q5_K_M",
       "file_size_gb": 2.88951392,
-      "bits_per_weight": 5.746748217341237
+      "bits_per_weight": 5.746748217341238
     },
     "test": {
       "prompt_tokens": 512,
@@ -486,15 +1103,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1511.5966666666668,
-      "gen_tps": 103.12333333333333,
+      "prompt_tps": 1512.38,
+      "gen_tps": 103.216,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 3.243802624,
+      "peak_memory_gb": 3.242344448,
       "avg_power_w": null,
       "gen_tps_stdev": 0.25021857111999196,
       "prompt_tps_stdev": 1.4090540562141043,
-      "peak_memory_gb_stdev": 0.0009567938040381189
+      "peak_memory_gb_stdev": 0.0009567938040381189,
+      "prompt_tps_mean": 1511.5966666666668,
+      "gen_tps_mean": 103.12333333333333,
+      "peak_memory_gb_mean": 3.2427158186666665,
+      "peak_memory_gb_max": 3.243802624
     },
     "status": "ok",
     "notes": "",
@@ -503,7 +1124,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "ddcc6370-1952-4f65-a9da-c8bb8abe9f95",
@@ -538,7 +1160,7 @@
     "quant": {
       "name": "Q5_K_M",
       "file_size_gb": 2.829562272,
-      "bits_per_weight": 5.264204609100304
+      "bits_per_weight": 5.264204609100303
     },
     "test": {
       "prompt_tokens": 512,
@@ -548,15 +1170,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1718.6366666666665,
-      "gen_tps": 104.17233333333334,
+      "prompt_tps": 1719.37,
+      "gen_tps": 104.263,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 3.16473344,
+      "peak_memory_gb": 3.164291072,
       "avg_power_w": null,
       "gen_tps_stdev": 0.5605268355157791,
       "prompt_tps_stdev": 4.613917352243393,
-      "peak_memory_gb_stdev": 0.0002554012838807954
+      "peak_memory_gb_stdev": 0.0002554012838807954,
+      "prompt_tps_mean": 1718.6366666666665,
+      "gen_tps_mean": 104.17233333333334,
+      "peak_memory_gb_mean": 3.1644385280000003,
+      "peak_memory_gb_max": 3.16473344
     },
     "status": "ok",
     "notes": "",
@@ -565,7 +1191,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "a39d2837-18b8-42bb-93b1-171eb5c16992",
@@ -600,7 +1227,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 2.49728096,
-      "bits_per_weight": 4.966664048837742
+      "bits_per_weight": 4.966664048837741
     },
     "test": {
       "prompt_tokens": 512,
@@ -610,15 +1237,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1615.9233333333332,
-      "gen_tps": 133.37966666666668,
+      "prompt_tps": 1615.32,
+      "gen_tps": 134.316,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 2.850799616,
+      "peak_memory_gb": 2.85073408,
       "avg_power_w": null,
       "gen_tps_stdev": 1.9029194237626965,
       "prompt_tps_stdev": 4.674294955748208,
-      "peak_memory_gb_stdev": 0.00016411283948956508
+      "peak_memory_gb_stdev": 0.00016411283948956508,
+      "prompt_tps_mean": 1615.9233333333332,
+      "gen_tps_mean": 133.37966666666668,
+      "peak_memory_gb_mean": 2.8506740053333335,
+      "peak_memory_gb_max": 2.850799616
     },
     "status": "ok",
     "notes": "",
@@ -627,7 +1258,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "0fe62b7b-5e40-4bdf-8044-d8acd7912c29",
@@ -672,15 +1304,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1838.06,
-      "gen_tps": 131.91133333333335,
+      "prompt_tps": 1837.08,
+      "gen_tps": 131.94,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 2.828320768,
+      "peak_memory_gb": 2.826256384,
       "avg_power_w": null,
       "gen_tps_stdev": 0.5465641163974636,
       "prompt_tps_stdev": 6.65434444554837,
-      "peak_memory_gb_stdev": 0.001350098598149556
+      "peak_memory_gb_stdev": 0.001350098598149556,
+      "prompt_tps_mean": 1838.06,
+      "gen_tps_mean": 131.91133333333335,
+      "peak_memory_gb_mean": 2.8267861333333335,
+      "peak_memory_gb_max": 2.828320768
     },
     "status": "ok",
     "notes": "",
@@ -689,7 +1325,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "e27158bf-12de-48ed-86cf-74ba5d48d69a",
@@ -724,7 +1361,7 @@
     "quant": {
       "name": "4bit",
       "file_size_gb": 2.263022529,
-      "bits_per_weight": 4.500764157707815
+      "bits_per_weight": 4.500764157707816
     },
     "test": {
       "prompt_tokens": 512,
@@ -734,17 +1371,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1641.6802689972349,
-      "gen_tps": 159.2750417529167,
-      "ttft_ms": 331.82563869437826,
-      "load_time_s": 0.35612597231132287,
+      "prompt_tps": 1642.6241722071263,
+      "gen_tps": 159.555621037696,
+      "ttft_ms": 329.91170801687986,
+      "load_time_s": 0.34892037499230355,
       "peak_memory_gb": 3.00082906,
       "avg_power_w": null,
       "gen_tps_stdev": 1.1102689978606628,
       "prompt_tps_stdev": 14.310799300225082,
       "ttft_ms_stdev": 4.640782214418721,
       "load_time_s_stdev": 0.014032584284888315,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 1641.6802689972349,
+      "gen_tps_mean": 159.2750417529167,
+      "ttft_ms_mean": 331.82563869437826,
+      "load_time_s_mean": 0.35612597231132287,
+      "peak_memory_gb_mean": 3.00082906,
+      "peak_memory_gb_max": 3.00082906
     },
     "status": "ok",
     "notes": "",
@@ -753,7 +1396,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "6281af50-9bcb-4131-a56e-0436a46b1626",
@@ -775,7 +1419,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-1.7B",
-      "params_b": 2.031739904,
+      "params_b": 1.720574976,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-1.7B",
@@ -788,7 +1432,7 @@
     "quant": {
       "name": "Q8_0",
       "file_size_gb": 2.16503952,
-      "bits_per_weight": 8.524868821004363
+      "bits_per_weight": 10.066586113129661
     },
     "test": {
       "prompt_tokens": 512,
@@ -798,15 +1442,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 4035.3266666666664,
-      "gen_tps": 187.87333333333333,
+      "prompt_tps": 4036.62,
+      "gen_tps": 187.968,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 2.473279488,
+      "peak_memory_gb": 2.472656896,
       "avg_power_w": null,
       "gen_tps_stdev": 0.8579261817506971,
       "prompt_tps_stdev": 10.997187519240299,
-      "peak_memory_gb_stdev": 0.0006062817973099061
+      "peak_memory_gb_stdev": 0.0006062817973099061,
+      "prompt_tps_mean": 4035.3266666666664,
+      "gen_tps_mean": 187.87333333333333,
+      "peak_memory_gb_mean": 2.472667818666667,
+      "peak_memory_gb_max": 2.473279488
     },
     "status": "ok",
     "notes": "",
@@ -815,7 +1463,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "ee03a876-524a-4269-bef9-35b1676cecf6",
@@ -837,7 +1486,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-1.7B",
-      "params_b": 2.031739904,
+      "params_b": 1.720574976,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-1.7B",
@@ -850,7 +1499,7 @@
     "quant": {
       "name": "8bit",
       "file_size_gb": 1.828306541,
-      "bits_per_weight": 7.198978717307311
+      "bits_per_weight": 8.50090959825746
     },
     "test": {
       "prompt_tokens": 512,
@@ -860,17 +1509,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 3766.8201301106496,
-      "gen_tps": 204.54882469777445,
-      "ttft_ms": 151.15411129469672,
-      "load_time_s": 0.35349098561952513,
+      "prompt_tps": 3759.308787241185,
+      "gen_tps": 204.49372303381696,
+      "ttft_ms": 151.98320895433426,
+      "load_time_s": 0.34527762490324676,
       "peak_memory_gb": 2.434322604,
       "avg_power_w": null,
       "gen_tps_stdev": 0.4607168342300074,
       "prompt_tps_stdev": 52.95805993349218,
       "ttft_ms_stdev": 1.8452797971020667,
       "load_time_s_stdev": 0.014820145826004383,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 3766.8201301106496,
+      "gen_tps_mean": 204.54882469777445,
+      "ttft_ms_mean": 151.15411129469672,
+      "load_time_s_mean": 0.35349098561952513,
+      "peak_memory_gb_mean": 2.434322604,
+      "peak_memory_gb_max": 2.434322604
     },
     "status": "ok",
     "notes": "",
@@ -879,7 +1534,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "cdd3896a-cee1-4938-932c-3df61bd1d22d",
@@ -901,7 +1557,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-1.7B",
-      "params_b": 2.031739904,
+      "params_b": 1.720574976,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-1.7B",
@@ -914,7 +1570,7 @@
     "quant": {
       "name": "Q5_K_M",
       "file_size_gb": 1.471805856,
-      "bits_per_weight": 5.795253036483158
+      "bits_per_weight": 6.843320989924708
     },
     "test": {
       "prompt_tokens": 512,
@@ -924,15 +1580,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 3594.69,
-      "gen_tps": 206.71233333333333,
+      "prompt_tps": 3610.7,
+      "gen_tps": 207.462,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 1.778925568,
+      "peak_memory_gb": 1.77864704,
       "avg_power_w": null,
       "gen_tps_stdev": 2.1022607672059435,
       "prompt_tps_stdev": 62.53151765310024,
-      "peak_memory_gb_stdev": 0.0001657404446637165
+      "peak_memory_gb_stdev": 0.0001657404446637165,
+      "prompt_tps_mean": 3594.69,
+      "gen_tps_mean": 206.71233333333333,
+      "peak_memory_gb_mean": 1.7787344213333334,
+      "peak_memory_gb_max": 1.778925568
     },
     "status": "ok",
     "notes": "",
@@ -941,7 +1601,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "d1ce0225-75ce-4ef2-9e63-be0331bde6f1",
@@ -963,7 +1624,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-1.7B",
-      "params_b": 2.031739904,
+      "params_b": 1.720574976,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-1.7B",
@@ -976,7 +1637,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 1.282439584,
-      "bits_per_weight": 5.049621091657212
+      "bits_per_weight": 5.962841965684848
     },
     "test": {
       "prompt_tokens": 512,
@@ -986,15 +1647,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 3854.383333333333,
-      "gen_tps": 248.653,
+      "prompt_tps": 3838.69,
+      "gen_tps": 248.864,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 1.591033856,
+      "peak_memory_gb": 1.590706176,
       "avg_power_w": null,
       "gen_tps_stdev": 1.725204625544466,
       "prompt_tps_stdev": 58.51032928751398,
-      "peak_memory_gb_stdev": 0.0008948424248145495
+      "peak_memory_gb_stdev": 0.0008948424248145495,
+      "prompt_tps_mean": 3854.383333333333,
+      "gen_tps_mean": 248.653,
+      "peak_memory_gb_mean": 1.590362112,
+      "peak_memory_gb_max": 1.591033856
     },
     "status": "ok",
     "notes": "",
@@ -1003,7 +1668,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "7b2ee359-d1d8-428d-a008-1bf0e76765dc",
@@ -1025,7 +1691,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-1.7B",
-      "params_b": 2.031739904,
+      "params_b": 1.720574976,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-1.7B",
@@ -1038,7 +1704,7 @@
     "quant": {
       "name": "4bit",
       "file_size_gb": 0.96808021,
-      "bits_per_weight": 3.8118273233462068
+      "bits_per_weight": 4.501193954363312
     },
     "test": {
       "prompt_tokens": 512,
@@ -1048,17 +1714,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 3709.7174157890518,
-      "gen_tps": 313.24741962280103,
-      "ttft_ms": 146.42758337625614,
-      "load_time_s": 0.31682498601730913,
+      "prompt_tps": 3739.6010598740404,
+      "gen_tps": 313.4566258363819,
+      "ttft_ms": 145.24291595444083,
+      "load_time_s": 0.31779379094950855,
       "peak_memory_gb": 1.726140644,
       "avg_power_w": null,
       "gen_tps_stdev": 1.521265374028824,
       "prompt_tps_stdev": 99.81124373851142,
       "ttft_ms_stdev": 3.855830046411176,
       "load_time_s_stdev": 0.002664421786604762,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 3709.7174157890518,
+      "gen_tps_mean": 313.24741962280103,
+      "ttft_ms_mean": 146.42758337625614,
+      "load_time_s_mean": 0.31682498601730913,
+      "peak_memory_gb_mean": 1.726140644,
+      "peak_memory_gb_max": 1.726140644
     },
     "status": "ok",
     "notes": "",
@@ -1067,69 +1739,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
-  },
-  {
-    "id": "fc6ef173-e0d0-4394-beb7-8469a818dbd3",
-    "timestamp": "2026-11-29T00:23:57.879146+00:00",
-    "device": {
-      "id": "m4-max-64gb",
-      "chip": "M4 Max",
-      "cpu_cores": 16,
-      "gpu_cores": 40,
-      "memory_gb": 64,
-      "os": "macOS 27.2.1",
-      "machine": "Mac Studio",
-      "hardware_identifier": "Mac16,9"
     },
-    "backend": {
-      "name": "llama.cpp",
-      "version": "1.1.0 (build 12774, commit 171527522)"
-    },
-    "model": {
-      "family": "Qwen3",
-      "name": "Qwen3-0.6B",
-      "params_b": 0.751632384,
-      "active_params_b": null,
-      "architecture": "dense",
-      "hf_repo": "Qwen/Qwen3-0.6B",
-      "id": "qwen3-0-6b",
-      "file": "Qwen_Qwen3-0.6B-Q8_0.gguf",
-      "sha256": "c159d1518f16",
-      "artifact_repo": "bartowski/Qwen_Qwen3-0.6B-GGUF",
-      "revision": "60b85c0e3d8fe0f6474f406922a26d12aca4550d"
-    },
-    "quant": {
-      "name": "Q8_0",
-      "file_size_gb": 0.804753824,
-      "bits_per_weight": 8.565398097589153
-    },
-    "test": {
-      "prompt_tokens": 512,
-      "gen_tokens": 128,
-      "context_size": 640,
-      "repeats": 3,
-      "batch": 1
-    },
-    "results": {
-      "prompt_tps": 9478.343333333334,
-      "gen_tps": 354.936,
-      "ttft_ms": null,
-      "load_time_s": null,
-      "peak_memory_gb": 1.108115456,
-      "avg_power_w": null,
-      "gen_tps_stdev": 0.15188153278132402,
-      "prompt_tps_stdev": 62.33606045727775,
-      "peak_memory_gb_stdev": 0.0004023264594430345
-    },
-    "status": "ok",
-    "notes": "",
-    "protocol": 1,
-    "artifact_revision": "60b85c0e3d8fe0f6474f406922a26d12aca4550d",
-    "measurement": {
-      "memory": "sampled llama-bench RSS",
-      "power": null
-    }
+    "aggregation": "median"
   },
   {
     "id": "368ac761-0175-407c-b0d5-f1962fd64261",
@@ -1151,7 +1762,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.751632384,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -1164,7 +1775,7 @@
     "quant": {
       "name": "8bit",
       "file_size_gb": 0.633442994,
-      "bits_per_weight": 6.74205111417871
+      "bits_per_weight": 8.501878419847788
     },
     "test": {
       "prompt_tokens": 512,
@@ -1174,17 +1785,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 8571.5449299865,
-      "gen_tps": 401.79740103501393,
-      "ttft_ms": 65.57058302375178,
-      "load_time_s": 0.31275941695397097,
+      "prompt_tps": 8623.079182083198,
+      "gen_tps": 401.70000691205325,
+      "ttft_ms": 65.04054099787027,
+      "load_time_s": 0.310902708908543,
       "peak_memory_gb": 1.166051548,
       "avg_power_w": null,
       "gen_tps_stdev": 0.5917223862030333,
       "prompt_tps_stdev": 109.86165207180547,
       "ttft_ms_stdev": 0.9205861784684912,
       "load_time_s_stdev": 0.0041128691936358755,
-      "peak_memory_gb_stdev": 0.0012107912717315248
+      "peak_memory_gb_stdev": 0.0012107912717315248,
+      "prompt_tps_mean": 8571.5449299865,
+      "gen_tps_mean": 401.79740103501393,
+      "ttft_ms_mean": 65.57058302375178,
+      "load_time_s_mean": 0.31275941695397097,
+      "peak_memory_gb_mean": 1.1653524973333333,
+      "peak_memory_gb_max": 1.166051548
     },
     "status": "ok",
     "notes": "",
@@ -1193,7 +1810,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "de6ca347-1014-464e-86f9-671aee436c98",
@@ -1215,7 +1833,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.751632384,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -1228,7 +1846,7 @@
     "quant": {
       "name": "Q5_K_M",
       "file_size_gb": 0.551378336,
-      "bits_per_weight": 5.868595848046909
+      "bits_per_weight": 7.400431641698735
     },
     "test": {
       "prompt_tokens": 512,
@@ -1238,15 +1856,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 8321.126666666667,
-      "gen_tps": 343.45866666666666,
+      "prompt_tps": 8327.23,
+      "gen_tps": 342.782,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 0.854458368,
+      "peak_memory_gb": 0.854065152,
       "avg_power_w": null,
       "gen_tps_stdev": 1.3733070790370663,
       "prompt_tps_stdev": 77.34581587476679,
-      "peak_memory_gb_stdev": 0.00026637649834272475
+      "peak_memory_gb_stdev": 0.00026637649834272475,
+      "prompt_tps_mean": 8321.126666666667,
+      "gen_tps_mean": 343.45866666666666,
+      "peak_memory_gb_mean": 0.8541579946666666,
+      "peak_memory_gb_max": 0.854458368
     },
     "status": "ok",
     "notes": "",
@@ -1255,7 +1877,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "14c363ea-6f30-48aa-8489-b22b03201af9",
@@ -1277,7 +1900,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.751632384,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -1290,7 +1913,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 0.48422032,
-      "bits_per_weight": 5.153799440339175
+      "bits_per_weight": 6.499057260170423
     },
     "test": {
       "prompt_tokens": 512,
@@ -1300,15 +1923,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 8642.78,
-      "gen_tps": 364.038,
+      "prompt_tps": 8785.77,
+      "gen_tps": 367.407,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 0.78774272,
+      "peak_memory_gb": 0.787726336,
       "avg_power_w": null,
       "gen_tps_stdev": 7.782135375332388,
       "prompt_tps_stdev": 460.3722397147771,
-      "peak_memory_gb_stdev": 0.0006574728607671123
+      "peak_memory_gb_stdev": 0.0006574728607671123,
+      "prompt_tps_mean": 8642.78,
+      "gen_tps_mean": 364.038,
+      "peak_memory_gb_mean": 0.7873549653333334,
+      "peak_memory_gb_max": 0.78774272
     },
     "status": "ok",
     "notes": "",
@@ -1317,7 +1944,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "59ac7586-ecb5-4543-ac79-a8813869ee27",
@@ -1362,16 +1990,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 445.2365366903321,
-      "gen_tps": 44.38678496409164,
+      "prompt_tps": 445.28863748634564,
+      "gen_tps": 44.443240773340165,
       "ttft_ms": null,
-      "load_time_s": 1.0259407916666667,
-      "peak_memory_gb": 10.82753024,
+      "load_time_s": 1.025904625,
+      "peak_memory_gb": 10.82712064,
       "avg_power_w": null,
       "gen_tps_stdev": 0.3269051913914365,
       "prompt_tps_stdev": 0.45017994356913354,
       "load_time_s_stdev": 0.0011636715959982954,
-      "peak_memory_gb_stdev": 0.0008342979907734147
+      "peak_memory_gb_stdev": 0.0008342979907734147,
+      "prompt_tps_mean": 445.2365366903321,
+      "gen_tps_mean": 44.38678496409164,
+      "load_time_s_mean": 1.0259407916666667,
+      "peak_memory_gb_mean": 10.826858496,
+      "peak_memory_gb_max": 10.82753024
     },
     "status": "ok",
     "notes": "",
@@ -1380,7 +2013,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "fe51947c-d5c5-4fe4-86fa-26ca05ef58d3",
@@ -1425,16 +2059,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 427.0811686301531,
-      "gen_tps": 44.26555412498798,
+      "prompt_tps": 427.1147812580032,
+      "gen_tps": 44.17926149532304,
       "ttft_ms": null,
-      "load_time_s": 1.0230900276666666,
-      "peak_memory_gb": 10.925080576,
+      "load_time_s": 1.022935958,
+      "peak_memory_gb": 10.924228608,
       "avg_power_w": null,
       "gen_tps_stdev": 0.21819954911993128,
       "prompt_tps_stdev": 0.38670358968765783,
       "load_time_s_stdev": 0.000537349688341227,
-      "peak_memory_gb_stdev": 0.0010894230718411224
+      "peak_memory_gb_stdev": 0.0010894230718411224,
+      "prompt_tps_mean": 427.0811686301531,
+      "gen_tps_mean": 44.26555412498798,
+      "load_time_s_mean": 1.0230900276666666,
+      "peak_memory_gb_mean": 10.924075690666667,
+      "peak_memory_gb_max": 10.925080576
     },
     "status": "ok",
     "notes": "",
@@ -1443,7 +2082,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "e536a00c-eeb3-485b-88e5-03f89939abd6",
@@ -1478,7 +2118,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 8.988109952,
-      "bits_per_weight": 4.8682949038402406
+      "bits_per_weight": 4.868294903840241
     },
     "test": {
       "prompt_tokens": 512,
@@ -1488,16 +2128,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 442.203188954168,
-      "gen_tps": 44.14623641729517,
+      "prompt_tps": 442.4774937106837,
+      "gen_tps": 44.16415540538209,
       "ttft_ms": null,
-      "load_time_s": 1.0246771526666667,
-      "peak_memory_gb": 10.810916864,
+      "load_time_s": 1.023869333,
+      "peak_memory_gb": 10.810834944,
       "avg_power_w": null,
       "gen_tps_stdev": 0.3829959246255761,
       "prompt_tps_stdev": 0.5561555684693769,
       "load_time_s_stdev": 0.0019705926282725487,
-      "peak_memory_gb_stdev": 0.00013410881981375708
+      "peak_memory_gb_stdev": 0.00013410881981375708,
+      "prompt_tps_mean": 442.203188954168,
+      "gen_tps_mean": 44.14623641729517,
+      "load_time_s_mean": 1.0246771526666667,
+      "peak_memory_gb_mean": 10.810802176,
+      "peak_memory_gb_max": 10.810916864
     },
     "status": "ok",
     "notes": "",
@@ -1506,7 +2151,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "ca062bc8-4a3a-4135-acbc-a00476af2053",
@@ -1541,7 +2187,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 7.477204672,
-      "bits_per_weight": 4.883956574538751
+      "bits_per_weight": 4.88395657453875
     },
     "test": {
       "prompt_tokens": 512,
@@ -1551,16 +2197,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 539.6396998200805,
-      "gen_tps": 53.99124673186564,
+      "prompt_tps": 539.6739399675985,
+      "gen_tps": 54.20224041573118,
       "ttft_ms": null,
-      "load_time_s": 0.8602709306666667,
-      "peak_memory_gb": 9.03651328,
+      "load_time_s": 0.776841458,
+      "peak_memory_gb": 9.03462912,
       "avg_power_w": null,
       "gen_tps_stdev": 0.4102901531319086,
       "prompt_tps_stdev": 0.7234693514740054,
       "load_time_s_stdev": 0.14719104360109797,
-      "peak_memory_gb_stdev": 0.0012921911680571782
+      "peak_memory_gb_stdev": 0.0012921911680571782,
+      "prompt_tps_mean": 539.6396998200805,
+      "gen_tps_mean": 53.99124673186564,
+      "load_time_s_mean": 0.8602709306666667,
+      "peak_memory_gb_mean": 9.035060565333334,
+      "peak_memory_gb_max": 9.03651328
     },
     "status": "ok",
     "notes": "",
@@ -1569,7 +2220,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "4bf642e7-08ca-412c-a66f-13f5b3b42287",
@@ -1604,7 +2256,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 4.920738944,
-      "bits_per_weight": 4.902195585238759
+      "bits_per_weight": 4.902195624308535
     },
     "test": {
       "prompt_tokens": 512,
@@ -1614,16 +2266,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 842.573741694958,
-      "gen_tps": 76.89649976202523,
+      "prompt_tps": 841.9792432382653,
+      "gen_tps": 78.75764733679169,
       "ttft_ms": null,
-      "load_time_s": 0.7768686526666667,
-      "peak_memory_gb": 6.200508416,
+      "load_time_s": 0.776944083,
+      "peak_memory_gb": 6.20019712,
       "avg_power_w": null,
       "gen_tps_stdev": 3.9789682388997925,
       "prompt_tps_stdev": 1.8978839083247896,
       "load_time_s_stdev": 0.00035221531243023263,
-      "peak_memory_gb_stdev": 0.0006940192263540725
+      "peak_memory_gb_stdev": 0.0006940192263540725,
+      "prompt_tps_mean": 842.573741694958,
+      "gen_tps_mean": 76.89649976202523,
+      "load_time_s_mean": 0.7768686526666667,
+      "peak_memory_gb_mean": 6.199962282666667,
+      "peak_memory_gb_max": 6.200508416
     },
     "status": "ok",
     "notes": "",
@@ -1632,7 +2289,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "f4a172f4-f906-4d92-a5c8-128dce0ed61b",
@@ -1677,16 +2335,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 901.0362076246691,
-      "gen_tps": 82.89446485940182,
+      "prompt_tps": 901.7005508826803,
+      "gen_tps": 83.85848618398683,
       "ttft_ms": null,
-      "load_time_s": 0.520056347,
-      "peak_memory_gb": 5.342756864,
+      "load_time_s": 0.520086875,
+      "peak_memory_gb": 5.34102016,
       "avg_power_w": null,
       "gen_tps_stdev": 1.8126239114091538,
       "prompt_tps_stdev": 2.6754247967057854,
       "load_time_s_stdev": 6.675086779957856e-05,
-      "peak_memory_gb_stdev": 0.001340787920900132
+      "peak_memory_gb_stdev": 0.001340787920900132,
+      "prompt_tps_mean": 901.0362076246691,
+      "gen_tps_mean": 82.89446485940182,
+      "load_time_s_mean": 0.520056347,
+      "peak_memory_gb_mean": 5.341298688,
+      "peak_memory_gb_max": 5.342756864
     },
     "status": "ok",
     "notes": "",
@@ -1695,7 +2358,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "912b2186-b7cd-4a6e-af4d-ad02da0cda3a",
@@ -1740,16 +2404,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1538.4355583944887,
-      "gen_tps": 116.79594357365883,
+      "prompt_tps": 1538.045600648863,
+      "gen_tps": 117.49533001959786,
       "ttft_ms": null,
-      "load_time_s": 0.5211278753333334,
-      "peak_memory_gb": 4.006248448,
+      "load_time_s": 0.52115775,
+      "peak_memory_gb": 4.004052992,
       "avg_power_w": null,
       "gen_tps_stdev": 1.4422748330993869,
       "prompt_tps_stdev": 5.701825887590954,
       "load_time_s_stdev": 9.675235512547846e-05,
-      "peak_memory_gb_stdev": 0.0014307025653450644
+      "peak_memory_gb_stdev": 0.0014307025653450644,
+      "prompt_tps_mean": 1538.4355583944887,
+      "gen_tps_mean": 116.79594357365883,
+      "load_time_s_mean": 0.5211278753333334,
+      "peak_memory_gb_mean": 4.004620970666667,
+      "peak_memory_gb_max": 4.006248448
     },
     "status": "ok",
     "notes": "",
@@ -1758,7 +2427,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "c8fecdcf-c1ec-4967-a088-540ed982edcb",
@@ -1793,7 +2463,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 2.499012288,
-      "bits_per_weight": 5.152467352939779
+      "bits_per_weight": 4.649239260385464
     },
     "test": {
       "prompt_tokens": 512,
@@ -1803,16 +2473,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 1647.175563958026,
-      "gen_tps": 117.26927200197751,
+      "prompt_tps": 1646.1222888816014,
+      "gen_tps": 117.32473929617989,
       "ttft_ms": null,
-      "load_time_s": 0.792370625,
-      "peak_memory_gb": 4.041506816,
+      "load_time_s": 0.791921417,
+      "peak_memory_gb": 4.0398848,
       "avg_power_w": null,
       "gen_tps_stdev": 0.5317439756235784,
       "prompt_tps_stdev": 5.396090876540872,
       "load_time_s_stdev": 0.0015690139294758153,
-      "peak_memory_gb_stdev": 0.0013229847510858898
+      "peak_memory_gb_stdev": 0.0013229847510858898,
+      "prompt_tps_mean": 1647.175563958026,
+      "gen_tps_mean": 117.26927200197751,
+      "load_time_s_mean": 0.792370625,
+      "peak_memory_gb_mean": 4.040092330666667,
+      "peak_memory_gb_max": 4.041506816
     },
     "status": "ok",
     "notes": "",
@@ -1821,7 +2496,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "88ad48d4-091a-4fa7-9c48-cc1263648a19",
@@ -1843,7 +2519,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-1.7B",
-      "params_b": 2.031739904,
+      "params_b": 1.720574976,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-1.7B",
@@ -1856,7 +2532,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 1.359279776,
-      "bits_per_weight": 5.352180260175665
+      "bits_per_weight": 6.320118774062654
     },
     "test": {
       "prompt_tokens": 512,
@@ -1866,16 +2542,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 3965.281885528624,
-      "gen_tps": 222.4353378180286,
+      "prompt_tps": 3970.7775589024523,
+      "gen_tps": 225.37512633332278,
       "ttft_ms": null,
-      "load_time_s": 0.5212236386666667,
-      "peak_memory_gb": 2.469380096,
+      "load_time_s": 0.52158975,
+      "peak_memory_gb": 2.468462592,
       "avg_power_w": null,
       "gen_tps_stdev": 10.518596005275636,
       "prompt_tps_stdev": 13.229262720840413,
       "load_time_s_stdev": 0.0012993603419318973,
-      "peak_memory_gb_stdev": 0.0011112572051894746
+      "peak_memory_gb_stdev": 0.0011112572051894746,
+      "prompt_tps_mean": 3965.281885528624,
+      "gen_tps_mean": 222.4353378180286,
+      "load_time_s_mean": 0.5212236386666667,
+      "peak_memory_gb_mean": 2.468336981333333,
+      "peak_memory_gb_max": 2.469380096
     },
     "status": "ok",
     "notes": "",
@@ -1884,70 +2565,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
-  },
-  {
-    "id": "a87f0897-6728-4c1d-ae4e-a2f4fddd4d7a",
-    "timestamp": "2026-11-29T00:07:42.686240+00:00",
-    "device": {
-      "id": "m4-max-64gb",
-      "chip": "M4 Max",
-      "cpu_cores": 16,
-      "gpu_cores": 40,
-      "memory_gb": 64,
-      "os": "macOS 27.2.1",
-      "machine": "Mac Studio",
-      "hardware_identifier": "Mac16,9"
     },
-    "backend": {
-      "name": "ollama",
-      "version": "0.40.16"
-    },
-    "model": {
-      "family": "Qwen3",
-      "name": "Qwen3-0.6B",
-      "params_b": 0.751632384,
-      "active_params_b": null,
-      "architecture": "dense",
-      "hf_repo": "Qwen/Qwen3-0.6B",
-      "id": "qwen3-0-6b",
-      "file": "sha256-7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
-      "sha256": "7f4030143c1c",
-      "artifact_repo": null,
-      "revision": null
-    },
-    "quant": {
-      "name": "Q4_K_M",
-      "file_size_gb": 0.522640096,
-      "bits_per_weight": 5.562720363043858
-    },
-    "test": {
-      "prompt_tokens": 512,
-      "gen_tokens": 128,
-      "context_size": 8192,
-      "repeats": 3,
-      "batch": 1
-    },
-    "results": {
-      "prompt_tps": 9275.755616728446,
-      "gen_tps": 354.1119386712872,
-      "ttft_ms": null,
-      "load_time_s": 0.436929333,
-      "peak_memory_gb": 1.616707584,
-      "avg_power_w": null,
-      "gen_tps_stdev": 1.4492798239835791,
-      "prompt_tps_stdev": 295.4074638660959,
-      "load_time_s_stdev": 0.14720465878703326,
-      "peak_memory_gb_stdev": 0.0003040251228917255
-    },
-    "status": "ok",
-    "notes": "",
-    "protocol": 2,
-    "artifact_revision": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
-    "measurement": {
-      "memory": "sampled private runner RSS",
-      "power": null
-    }
+    "aggregation": "median"
   },
   {
     "id": "ae69616a-d38b-4c66-9678-24ec7278895d",
@@ -1969,7 +2588,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.6,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -1982,7 +2601,7 @@
     "quant": {
       "name": "Q8_0",
       "file_size_gb": 0.639446688,
-      "bits_per_weight": 8.52595584
+      "bits_per_weight": 8.582458167262232
     },
     "test": {
       "prompt_tokens": 16384,
@@ -1992,15 +2611,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 3407.9,
-      "gen_tps": 143.788,
+      "prompt_tps": 3408.55,
+      "gen_tps": 143.551,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 4.620107776,
+      "peak_memory_gb": 4.618878976,
       "avg_power_w": null,
       "gen_tps_stdev": 0.43320780233048306,
       "prompt_tps_stdev": 2.528458028126962,
-      "peak_memory_gb_stdev": 0.0010081597665557082
+      "peak_memory_gb_stdev": 0.0010081597665557082,
+      "prompt_tps_mean": 3407.9,
+      "gen_tps_mean": 143.788,
+      "peak_memory_gb_mean": 4.619031893333333,
+      "peak_memory_gb_max": 4.620107776
     },
     "status": "ok",
     "notes": "",
@@ -2009,7 +2632,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "7706bcfb-bb89-4a99-891c-755efad41c44",
@@ -2031,7 +2655,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.6,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -2044,7 +2668,7 @@
     "quant": {
       "name": "Q8_0",
       "file_size_gb": 0.639446688,
-      "bits_per_weight": 8.52595584
+      "bits_per_weight": 8.582458167262232
     },
     "test": {
       "prompt_tokens": 4096,
@@ -2054,15 +2678,19 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 7375.400000000001,
-      "gen_tps": 257.91900000000004,
+      "prompt_tps": 7361.46,
+      "gen_tps": 258.117,
       "ttft_ms": null,
       "load_time_s": null,
-      "peak_memory_gb": 1.773928448,
+      "peak_memory_gb": 1.773273088,
       "avg_power_w": null,
       "gen_tps_stdev": 0.4287796636968689,
       "prompt_tps_stdev": 45.60683172508266,
-      "peak_memory_gb_stdev": 0.0005989317554624271
+      "peak_memory_gb_stdev": 0.0005989317554624271,
+      "prompt_tps_mean": 7375.400000000001,
+      "gen_tps_mean": 257.91900000000004,
+      "peak_memory_gb_mean": 1.7733113173333332,
+      "peak_memory_gb_max": 1.773928448
     },
     "status": "ok",
     "notes": "",
@@ -2071,7 +2699,8 @@
     "measurement": {
       "memory": "sampled llama-bench RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "9de42443-41c2-4251-bfa2-0c0328678880",
@@ -2093,7 +2722,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.6,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -2106,7 +2735,7 @@
     "quant": {
       "name": "4bit",
       "file_size_gb": 0.335450584,
-      "bits_per_weight": 4.472674453333333
+      "bits_per_weight": 4.5023152960074215
     },
     "test": {
       "prompt_tokens": 16384,
@@ -2116,17 +2745,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 4464.686026316105,
-      "gen_tps": 171.76035333085966,
-      "ttft_ms": 3673.851527661706,
-      "load_time_s": 0.3280069306880857,
+      "prompt_tps": 4470.267411434178,
+      "gen_tps": 171.80797744374593,
+      "ttft_ms": 3669.1866249311715,
+      "load_time_s": 0.32778987498022616,
       "peak_memory_gb": 2.998829116,
       "avg_power_w": null,
       "gen_tps_stdev": 0.6089679620703361,
       "prompt_tps_stdev": 10.498982149754498,
       "ttft_ms_stdev": 8.627070514725167,
       "load_time_s_stdev": 0.014117959951871671,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 4464.686026316105,
+      "gen_tps_mean": 171.76035333085966,
+      "ttft_ms_mean": 3673.851527661706,
+      "load_time_s_mean": 0.3280069306880857,
+      "peak_memory_gb_mean": 2.998829116,
+      "peak_memory_gb_max": 2.998829116
     },
     "status": "ok",
     "notes": "",
@@ -2135,7 +2770,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "f04669ef-a61d-416f-99f1-29ac9207a64a",
@@ -2157,7 +2793,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.6,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -2170,7 +2806,7 @@
     "quant": {
       "name": "4bit",
       "file_size_gb": 0.335450584,
-      "bits_per_weight": 4.472674453333333
+      "bits_per_weight": 4.5023152960074215
     },
     "test": {
       "prompt_tokens": 4096,
@@ -2180,17 +2816,23 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 8739.55727223598,
-      "gen_tps": 356.5440217490681,
-      "ttft_ms": 473.0988190276548,
-      "load_time_s": 0.3260813473413388,
+      "prompt_tps": 8723.145806990076,
+      "gen_tps": 359.9293217509575,
+      "ttft_ms": 474.00950000155717,
+      "load_time_s": 0.3059050419833511,
       "peak_memory_gb": 1.639825508,
       "avg_power_w": null,
       "gen_tps_stdev": 6.9018169159434875,
       "prompt_tps_stdev": 62.12680986790803,
       "ttft_ms_stdev": 3.6751821375656077,
       "load_time_s_stdev": 0.04099109416851098,
-      "peak_memory_gb_stdev": 0.0
+      "peak_memory_gb_stdev": 0.0,
+      "prompt_tps_mean": 8739.55727223598,
+      "gen_tps_mean": 356.5440217490681,
+      "ttft_ms_mean": 473.0988190276548,
+      "load_time_s_mean": 0.3260813473413388,
+      "peak_memory_gb_mean": 1.639825508,
+      "peak_memory_gb_max": 1.639825508
     },
     "status": "ok",
     "notes": "",
@@ -2199,71 +2841,8 @@
     "measurement": {
       "memory": "MLX peak allocated bytes",
       "power": null
-    }
-  },
-  {
-    "id": "4c2036c2-94a6-42af-a623-a956cba159f1",
-    "timestamp": "2026-11-28T23:54:33.310494+00:00",
-    "device": {
-      "id": "m4-max-64gb",
-      "chip": "M4 Max",
-      "cpu_cores": 16,
-      "gpu_cores": 40,
-      "memory_gb": 64,
-      "os": "macOS 27.2.1",
-      "machine": "Mac Studio",
-      "hardware_identifier": "Mac16,9"
     },
-    "backend": {
-      "name": "mlx",
-      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
-    },
-    "model": {
-      "family": "Qwen3",
-      "name": "Qwen3-0.6B",
-      "params_b": 0.6,
-      "active_params_b": null,
-      "architecture": "dense",
-      "hf_repo": "Qwen/Qwen3-0.6B",
-      "id": "qwen3-0-6b",
-      "file": "model.safetensors",
-      "sha256": "392e8d466d56",
-      "artifact_repo": "mlx-community/Qwen3-0.6B-4bit",
-      "revision": "73e3e38d981303bc594367cd910ea6eb48349da8"
-    },
-    "quant": {
-      "name": "4bit",
-      "file_size_gb": 0.335450584,
-      "bits_per_weight": 4.472674453333333
-    },
-    "test": {
-      "prompt_tokens": 512,
-      "gen_tokens": 128,
-      "context_size": 8192,
-      "repeats": 3,
-      "batch": 1
-    },
-    "results": {
-      "prompt_tps": 8288.19555538242,
-      "gen_tps": 480.00184076138015,
-      "ttft_ms": 65.98868069704622,
-      "load_time_s": 0.33141108326769125,
-      "peak_memory_gb": 0.839747792,
-      "avg_power_w": null,
-      "gen_tps_stdev": 3.5688860647372835,
-      "prompt_tps_stdev": 354.3418809261712,
-      "ttft_ms_stdev": 2.9215453263923448,
-      "load_time_s_stdev": 0.012468788329738429,
-      "peak_memory_gb_stdev": 0.0
-    },
-    "status": "ok",
-    "notes": "",
-    "protocol": 1,
-    "artifact_revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
-    "measurement": {
-      "memory": "MLX peak allocated bytes",
-      "power": null
-    }
+    "aggregation": "median"
   },
   {
     "id": "4aaccf52-a182-4c79-b5a1-35629fa91598",
@@ -2285,7 +2864,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.6,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -2298,7 +2877,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 0.522640096,
-      "bits_per_weight": 5.562720363043858
+      "bits_per_weight": 7.014715760720176
     },
     "test": {
       "prompt_tokens": 16384,
@@ -2308,16 +2887,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 3518.20575200638,
-      "gen_tps": 145.11956556963378,
+      "prompt_tps": 3520.6811005136833,
+      "gen_tps": 145.80364577459895,
       "ttft_ms": null,
-      "load_time_s": 0.519890375,
-      "peak_memory_gb": 4.519673856,
+      "load_time_s": 0.520037458,
+      "peak_memory_gb": 4.51862528,
       "avg_power_w": null,
       "gen_tps_stdev": 2.2079971049261955,
       "prompt_tps_stdev": 6.345808138570623,
       "load_time_s_stdev": 0.0006775397197869641,
-      "peak_memory_gb_stdev": 0.0009837679082818226
+      "peak_memory_gb_stdev": 0.0009837679082818226,
+      "prompt_tps_mean": 3518.20575200638,
+      "gen_tps_mean": 145.11956556963378,
+      "load_time_s_mean": 0.519890375,
+      "peak_memory_gb_mean": 4.518668970666667,
+      "peak_memory_gb_max": 4.519673856
     },
     "status": "ok",
     "notes": "",
@@ -2326,7 +2910,8 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   },
   {
     "id": "ddc64b5f-62fc-454b-8323-3ca30fa1cde4",
@@ -2348,7 +2933,7 @@
     "model": {
       "family": "Qwen3",
       "name": "Qwen3-0.6B",
-      "params_b": 0.6,
+      "params_b": 0.59604992,
       "active_params_b": null,
       "architecture": "dense",
       "hf_repo": "Qwen/Qwen3-0.6B",
@@ -2361,7 +2946,7 @@
     "quant": {
       "name": "Q4_K_M",
       "file_size_gb": 0.522640096,
-      "bits_per_weight": 5.562720363043858
+      "bits_per_weight": 7.014715760720176
     },
     "test": {
       "prompt_tokens": 4096,
@@ -2371,16 +2956,21 @@
       "batch": 1
     },
     "results": {
-      "prompt_tps": 7607.4914684170435,
-      "gen_tps": 268.6347005095025,
+      "prompt_tps": 7596.368728034792,
+      "gen_tps": 267.45398433304706,
       "ttft_ms": null,
-      "load_time_s": 0.519252028,
-      "peak_memory_gb": 1.649836032,
+      "load_time_s": 0.519200334,
+      "peak_memory_gb": 1.64839424,
       "avg_power_w": null,
       "gen_tps_stdev": 2.861187332438903,
       "prompt_tps_stdev": 24.421704562775563,
       "load_time_s_stdev": 0.0001159879400066832,
-      "peak_memory_gb_stdev": 0.0012120100221192634
+      "peak_memory_gb_stdev": 0.0012120100221192634,
+      "prompt_tps_mean": 7607.4914684170435,
+      "gen_tps_mean": 268.6347005095025,
+      "load_time_s_mean": 0.519252028,
+      "peak_memory_gb_mean": 1.6485526186666666,
+      "peak_memory_gb_max": 1.649836032
     },
     "status": "ok",
     "notes": "",
@@ -2389,6 +2979,7 @@
     "measurement": {
       "memory": "sampled private runner RSS",
       "power": null
-    }
+    },
+    "aggregation": "median"
   }
 ]
