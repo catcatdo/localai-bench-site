@@ -13,6 +13,25 @@ import run_120b as runner
 
 
 class PairedProfiles(unittest.TestCase):
+    def test_unavailable_disk_has_a_distinct_exit_and_does_not_request_authorization(self):
+        variant = {"backend":"ollama","quant":"MXFP4"}
+        target = [(variant, "wired-57344", [512])]
+        with tempfile.TemporaryDirectory() as temp, patch.object(runner, "LimitGuard") as guard, \
+                patch.object(runner,"pending",return_value=target), patch.object(runner,"event"), \
+                patch.object(runner,"check_staging_space",side_effect=runner.InsufficientStagingSpace("Space unavailable")):
+            args = Mock(authorize=True, stop_at_hour=None, publish=False, variant=["ollama/MXFP4"])
+            self.assertEqual(runner.run(args, Mock(), temp), runner.STAGING_SPACE_DEFERRED)
+            guard.return_value.ensure_ready.assert_not_called()
+
+    def test_retry_capacity_includes_only_prequalified_blocks_on_the_volume(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(runner.shutil,"disk_usage") as space:
+            for free, cached, receipt, eligible in [(70,0,False,True), (69,0,False,False),
+                                                   (33,38,False,False), (33,38,True,True), (33,36,True,False)]:
+                with self.subTest(free=free,cached=cached,receipt=receipt), patch.object(
+                    runner,"staging_allocation",return_value=(Path(temp),None,1,cached*10**9,receipt)):
+                    space.return_value = Mock(free=free*10**9)
+                    self.assertEqual(runner.can_stage_now({}), eligible)
+
     def test_denied_elevated_only_skips_stage_and_still_runs_default(self):
         ollama = {"backend": "ollama", "quant": "MXFP4", "sha256": "ollama-pin"}
         mlx = {"backend": "mlx", "quant": "MXFP4-Q4", "revision": "mlx-pin"}

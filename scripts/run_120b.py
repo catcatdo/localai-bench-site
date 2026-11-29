@@ -15,7 +15,7 @@ import sys
 import tempfile
 import time
 
-from phase2 import CAMPAIGN, ROOT, SPECIAL, requires_quiet_evidence, selected_work
+from phase2 import CAMPAIGN, ROOT, SPECIAL, STAGING_SPACE_DEFERRED, requires_quiet_evidence, selected_work
 
 sys.path.insert(0, str(ROOT))
 from backends.common import CACHE, OLLAMA_STORE
@@ -249,6 +249,13 @@ def check_staging_space(variant, *, record=True):
             receipt.write_text(json.dumps({"volume": volume, "free_bytes": free}))
 
 
+def can_stage_now(variant):
+    """Read physical blocks on the staging volume without waiting or opening a download."""
+    location, _, _, cached, already_started = staging_allocation(variant)
+    free = shutil.disk_usage(location if location.is_dir() else CACHE).free
+    return free >= REQUIRED_FREE or (already_started and free + cached >= REQUIRED_FREE)
+
+
 def stage(variant, backend):
     check_staging_space(variant)
     if variant["backend"] == "ollama":
@@ -373,7 +380,12 @@ def run(args, lock, directory):
             if skipped_space:
                 queue = skipped_space + queue
                 skipped_space = []
-        return 75 if pending(requested) else 0
+        remaining = {(v["backend"], v["quant"]) for v, _, _ in pending(requested)}
+        if not remaining:
+            return 0
+        if not authorization_pending and remaining.issubset(skipped_space):
+            return STAGING_SPACE_DEFERRED
+        return 75
     finally:
         guard.close()
 

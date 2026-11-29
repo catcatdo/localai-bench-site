@@ -18,6 +18,7 @@ CAMPAIGN = "phase2-precision"
 PROFILES = ("default", "wired-57344")
 PROMPTS = (512, 4096, 16384)
 SPECIAL = "gpt-oss-120b"
+STAGING_SPACE_DEFERRED = 73
 LARGE = ("gpt-oss-20b", "qwen3-30b-a3b", "gemma-3-27b", "qwen3-32b",
          "llama-3-3-70b", "gpt-oss-120b")
 PRIMARY_ORDER = (
@@ -168,14 +169,20 @@ def main():
     parser.add_argument("--stop-at-hour", type=int, choices=range(24))
     args = parser.parse_args()
     cache = ROOT / ".cache"
-    if not (args.list or args.list_pending):
-        cache.mkdir(exist_ok=True)
-        lock = (cache / "phase2.lock").open("a")
+    if args.list or args.list_pending:
+        return campaign(args, cache)
+    cache.mkdir(exist_ok=True)
+    with (cache / "phase2.lock").open("a") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         except BlockingIOError:
             print("The phase 2 campaign is already running.")
             return 75
+        return campaign(args, cache)
+
+
+def campaign(args, cache):
+    from run_120b import can_stage_now
     rows = json.loads((ROOT / "data/attempts.json").read_text())
     ordered = selected_work(rows, pending=not args.list)
     if args.list or args.list_pending:
@@ -196,19 +203,23 @@ def main():
             deadline += timedelta(days=1)
         schedule = ["--stop-at-hour", str(args.stop_at_hour)]
     failed = False
+    disk_retry = None
     for special, entries in groupby(ordered, key=lambda item: item[0]["slug"] == SPECIAL):
         if deadline and datetime.now().astimezone() >= deadline:
             return 75
         if special:
             command = [sys.executable, "scripts/run_120b.py", *schedule]
-            for name in dict.fromkeys(f"{v['backend']}/{v['quant']}" for v, _, _ in entries):
+            variants = {f"{v['backend']}/{v['quant']}": v for v, _, _ in entries}
+            for name in variants:
                 command.extend(["--variant", name])
             if args.authorize_120b:
                 command.append("--authorize")
             if args.publish:
                 command.append("--publish")
             result = subprocess.run(command).returncode
-            if result:
+            if result == STAGING_SPACE_DEFERRED and list(variants) == ["ollama/MXFP4"]:
+                disk_retry = (variants["ollama/MXFP4"], command)
+            elif result:
                 print(f"120B profiles remain pending (exit {result}); continuing independent workloads.", flush=True)
                 failed = True
             continue
@@ -230,6 +241,14 @@ def main():
                 failed = True
             if result == 75:
                 return 75
+            if disk_retry and (deadline is None or datetime.now().astimezone() < deadline):
+                priority_variant, priority_command = disk_retry
+                if can_stage_now(priority_variant):
+                    print("Disk capacity recovered; resuming the priority Ollama 120B profiles.", flush=True)
+                    retry_status = subprocess.run(priority_command).returncode
+                    if retry_status != STAGING_SPACE_DEFERRED:
+                        disk_retry = None
+                        failed = failed or bool(retry_status)
     remaining = selected_work(json.loads((ROOT / "data/attempts.json").read_text()))
     if remaining:
         print(f"{len(remaining)} model, encoding, engine and memory-profile groups remain.", flush=True)

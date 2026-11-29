@@ -1,10 +1,13 @@
 """Resume tests for the five-repeat campaign. Never load a model."""
 from datetime import datetime, timedelta, timezone
+from pathlib import Path
 from subprocess import CompletedProcess
+import tempfile
 from unittest import TestCase, main
 from unittest.mock import call, patch
 
 from phase2 import CAMPAIGN, PROMPTS, plan, run_regular
+import phase2
 
 
 def remaining(slug, rows):
@@ -93,6 +96,40 @@ class ResumeTests(TestCase):
 
 
 class QuietWindowRetryTests(TestCase):
+    def test_space_retry_at_artifact_boundary_but_never_retry_denied_authorization(self):
+        ollama = {"slug":phase2.SPECIAL, "backend":"ollama", "quant":"MXFP4"}
+        regular = {"slug":"qwen3-32b", "backend":"mlx", "quant":"4bit"}
+        work = [(ollama, "wired-57344", [512]), (regular, "default", [512]),
+                ({**regular, "quant":"8bit"}, "default", [512]),
+                ({**regular, "quant":"Q8_0", "backend":"ollama"}, "default", [512])]
+        for first, retry, expected_calls in [
+            (phase2.STAGING_SPACE_DEFERRED, 0, ["120B","4bit","8bit","120B","Q8_0"]),
+            (phase2.STAGING_SPACE_DEFERRED, 75, ["120B","4bit","8bit","120B","Q8_0"]),
+            (75, 0, ["120B","4bit","8bit","Q8_0"]),
+        ]:
+            with self.subTest(first=first), tempfile.TemporaryDirectory() as temp:
+                root = Path(temp)
+                (root/"data").mkdir()
+                (root/"data"/"attempts.json").write_text("[]")
+                calls = []
+                def special(cmd):
+                    status = first if not calls else retry
+                    calls.append("120B")
+                    return CompletedProcess(cmd, status)
+                def ordinary(cmd, deadline):
+                    import json
+                    selection = json.loads((root/".cache"/"phase2-variant.json").read_text())
+                    calls.append(selection["models"][0]["quant"])
+                    return 0
+                with patch("phase2.ROOT", root), patch("phase2.sys.argv", ["phase2.py"]), \
+                        patch("phase2.os.chdir"), patch("phase2.selected_work", side_effect=[work, []]), \
+                        patch("phase2.subprocess.run", side_effect=special), patch("phase2.run_regular", side_effect=ordinary), \
+                        patch("run_120b.can_stage_now", side_effect=[False,True]) as ready:
+                    status = phase2.main()
+                    self.assertEqual(calls, expected_calls)
+                    self.assertEqual(bool(status), first == 75 or retry == 75)
+                    self.assertEqual(ready.call_count, 0 if first == 75 else 2)
+
     def test_repeated_deferral_resumes_same_worker_after_each_exit(self):
         command = ["bench.py", "--resume", "--cleanup", "--prompts", "512,4096"]
         exits = [CompletedProcess(command, result) for result in (75, 75, 0)]
