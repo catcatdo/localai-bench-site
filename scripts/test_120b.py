@@ -2,6 +2,7 @@
 import os
 from pathlib import Path
 import shlex
+import signal
 import subprocess
 import tempfile
 import time
@@ -12,6 +13,68 @@ import run_120b as runner
 
 
 class PairedProfiles(unittest.TestCase):
+    def test_denied_elevated_only_skips_stage_and_still_runs_default(self):
+        ollama = {"backend": "ollama", "quant": "MXFP4", "sha256": "ollama-pin"}
+        mlx = {"backend": "mlx", "quant": "MXFP4-Q4", "revision": "mlx-pin"}
+        cpp = {"backend": "llamacpp", "quant": "MXFP4", "revision": "cpp-pin"}
+        work = [(ollama, "wired-57344", [512]), (cpp, "wired-57344", [512]),
+                (mlx, "default", [512]), (mlx, "wired-57344", [512])]
+        guard = Mock(original=0)
+        guard.ensure_ready.side_effect = runner.Deferred("Administrator authorization unavailable")
+        with tempfile.TemporaryDirectory() as temp, patch.object(runner, "CACHE", Path(temp)), \
+             patch.object(runner, "LimitGuard", return_value=guard), patch.object(runner, "event"), \
+             patch.object(runner, "wired_limit", return_value=0), patch.object(runner, "pending", return_value=work), \
+             patch.object(runner.importlib, "import_module", return_value=Mock()), \
+             patch.object(runner, "stage") as stage, patch.object(runner, "timed_profile", return_value=0) as timed:
+            args = Mock(authorize=False, stop_at_hour=None, publish=False)
+            self.assertEqual(runner.run(args, Mock(), temp), 75)
+            self.assertEqual(stage.call_count, 1)
+            self.assertEqual(stage.call_args.args[0], mlx)
+            self.assertEqual(timed.call_count, 1)
+            self.assertEqual(timed.call_args.args[1], "default")
+            guard.ensure_ready.assert_called_once_with()
+
+    def test_denial_is_remembered_by_guard(self):
+        with tempfile.TemporaryDirectory() as temp, patch.object(runner, "wired_limit", return_value=0), \
+             patch.object(runner, "event"):
+            guard = runner.LimitGuard(temp, True)
+            with patch.object(guard, "start", side_effect=runner.Deferred("Cancelled")) as start:
+                for _ in range(2):
+                    with self.assertRaisesRegex(runner.Deferred, "Cancelled"):
+                        guard.ensure_ready()
+                start.assert_called_once_with()
+
+    def test_readiness_handshake_holds_stock_limit_until_profile(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            state, utility = folder / "state", folder / "sysctl"
+            state.write_text("0\n")
+            utility.write_text("#!/bin/sh\nstate=" + shlex.quote(str(state)) +
+                '\nif [ "$1" = "-n" ]; then cat "$state"; else echo "${1#*=}" > "$state"; fi\n')
+            utility.chmod(0o700)
+            with patch.object(runner, "wired_limit", side_effect=lambda: int(state.read_text())), \
+                 patch.object(runner, "event"):
+                guard = runner.LimitGuard(temp, False)
+                # Simulate a successful privilege broker without sudo or real sysctl writes.
+                def start():
+                    guard.previous_handler = signal.signal(signal.SIGUSR1, guard.notice)
+                    guard.sentinel = subprocess.Popen(["/bin/cat"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
+                    standin = runner.GUARD.replace("/usr/sbin/sysctl", shlex.quote(str(utility)))
+                    standin = standin.replace("previous=$original", 'previous=$original\n/bin/kill -USR1 "$owner"')
+                    guard.proc = subprocess.Popen(["/bin/sh", "-c", standin, "test", str(os.getpid()),
+                        str(guard.sentinel.pid), str(guard.flag), "0"])
+                try:
+                    with patch.object(guard, "start", side_effect=start) as launch:
+                        guard.ensure_ready()
+                        self.assertEqual(state.read_text().strip(), "0")
+                        self.assertFalse(guard.flag.exists())
+                        with guard.profile("wired-57344"):
+                            self.assertEqual(state.read_text().strip(), "57344")
+                        self.assertEqual(state.read_text().strip(), "0")
+                        launch.assert_called_once_with()
+                finally:
+                    guard.close()
+
     def test_insufficient_physical_space_never_starts_download(self):
         with tempfile.TemporaryDirectory() as folder, patch.object(runner, "CACHE", Path(folder)), \
              patch.object(runner, "OLLAMA_STORE", Path(folder)), \

@@ -23,6 +23,7 @@ from backends.common import CACHE, OLLAMA_STORE
 REQUIRED_FREE = 70_000_000_000
 KEY = "iogpu.wired_limit_mb"
 RAISED = 57344
+APPROVAL_TIMEOUT = 12 * 60
 
 
 class Deferred(RuntimeError):
@@ -55,6 +56,13 @@ restore() { /usr/sbin/sysctl "$key=$original" >/dev/null; }
 trap restore EXIT
 trap 'exit 1' INT HUP TERM
 previous=$original
+if [ "${5:-}" = notify ]; then
+    [ "$(/usr/bin/id -u)" = 0 ] && [ ! -f "$flag" ] && alive || exit 1
+    [ "$(LC_ALL=C TZ=UTC0 /bin/ps -p "$owner" -o lstart=)" = "$6" ] || exit 1
+    parent=$(/bin/ps -p "$sentinel" -o ppid=)
+    [ "$((parent))" = "$owner" ] || exit 1
+    /bin/kill -USR1 "$owner"
+fi
 while alive; do
     desired=$original
     if [ -f "$flag" ]; then desired=57344; fi
@@ -79,14 +87,51 @@ class LimitGuard:
         self.flag = Path(directory) / "raised"
         self.interactive = interactive
         self.proc = self.sentinel = None
+        self.ready = False
+        self.denied = None
+        self.previous_handler = None
         self.original = wired_limit()
         if self.original != 0:
             raise Deferred(f"Stock comparison requires automatic mode (0); current sysctl is {self.original}.")
 
+    def notice(self, signum, frame):
+        self.ready = True
+
+    def ensure_ready(self):
+        if self.denied is not None:
+            raise Deferred(self.denied)
+        if self.flag.exists() or wired_limit() != self.original:
+            raise Deferred("Cannot authorize a new measurement outside the original GPU memory profile.")
+        if self.ready and self.proc is not None and self.proc.poll() is None:
+            return
+        try:
+            if self.proc is not None:
+                raise Deferred("The previously authorized GPU limit guard has exited.")
+            self.start()
+            deadline = time.monotonic() + (APPROVAL_TIMEOUT if self.interactive else 10)
+            while not self.ready:
+                if self.proc.poll() is not None:
+                    raise Deferred("The GPU limit guard exited before confirming administrator authorization.")
+                if time.monotonic() >= deadline:
+                    raise Deferred("Timed out waiting for administrator authorization for the GPU limit guard.")
+                time.sleep(.25)
+            if self.proc.poll() is not None or self.flag.exists() or wired_limit() != self.original:
+                raise Deferred("The guard could not confirm readiness with the GPU limit at its original value.")
+            event("administrator authorization ready", wired_limit_mb=self.original)
+        except (Deferred, OSError, subprocess.SubprocessError) as exc:
+            self.denied = str(exc)
+            self.stop_helper()
+            event("administrator authorization unavailable", reason=self.denied)
+            raise Deferred(self.denied) from exc
+
     def start(self):
+        owner = str(os.getpid())
+        started = subprocess.check_output(["/bin/ps", "-p", owner, "-o", "lstart="], text=True,
+                                          env={**os.environ, "LC_ALL": "C", "TZ": "UTC0"}).rstrip("\n")
+        self.previous_handler = signal.signal(signal.SIGUSR1, self.notice)
         self.sentinel = subprocess.Popen(["/bin/cat"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
-        command = ["/bin/sh", "-c", GUARD, "localai-bench-limit", str(os.getpid()),
-                   str(self.sentinel.pid), str(self.flag), str(self.original)]
+        command = ["/bin/sh", "-c", GUARD, "localai-bench-limit", owner,
+                   str(self.sentinel.pid), str(self.flag), str(self.original), "notify", started]
         self.proc = subprocess.Popen(["/usr/bin/sudo", "-n", *command], stderr=subprocess.DEVNULL)
         try:
             self.proc.wait(timeout=0.6)
@@ -94,6 +139,8 @@ class LimitGuard:
             return
         if not self.interactive:
             raise Deferred("The raised profile needs macOS administrator authorization.")
+        event("macOS administrator approval requested", wait_seconds=APPROVAL_TIMEOUT,
+              wired_limit_mb=self.original)
         self.proc = subprocess.Popen(["/usr/bin/osascript", "-e", AUTH, shlex.join(command)],
                                      stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
@@ -112,8 +159,7 @@ class LimitGuard:
             self.wait_for(self.original, 3)
             yield
             return
-        if self.proc is None:
-            self.start()
+        self.ensure_ready()
         try:
             self.flag.touch()
             self.wait_for(RAISED, 100)
@@ -124,11 +170,11 @@ class LimitGuard:
             self.wait_for(self.original, 12)
             event("original setting verified", wired_limit_mb=self.original)
 
-    def close(self):
-        self.flag.unlink(missing_ok=True)
+    def stop_helper(self):
         if self.sentinel:
             self.sentinel.stdin.close()
             self.sentinel.wait(timeout=5)
+            self.sentinel = None
         if self.proc is not None:
             try:
                 self.proc.wait(timeout=5)
@@ -136,7 +182,24 @@ class LimitGuard:
                 # A pending authorization can return late; the guard checks both
                 # PIDs before it can change anything.
                 self.proc.terminate()
-        self.wait_for(self.original, 12)
+                try:
+                    self.proc.wait(timeout=5)
+                except subprocess.TimeoutExpired:
+                    # Its pipe sentinel has exited. The privileged script verifies
+                    # both process identities before sending a readiness signal.
+                    pass
+            self.proc = None
+        if self.previous_handler is not None:
+            signal.signal(signal.SIGUSR1, self.previous_handler)
+            self.previous_handler = None
+        self.ready = False
+
+    def close(self):
+        self.flag.unlink(missing_ok=True)
+        try:
+            self.stop_helper()
+        finally:
+            self.wait_for(self.original, 12)
 
 
 def stage(variant, backend):
@@ -229,6 +292,16 @@ def run(args, lock, directory):
                 continue
             if end and datetime.now().astimezone() >= end:
                 return 75
+            if "default" not in profiles and "wired-57344" in profiles:
+                try:
+                    guard.ensure_ready()
+                except Deferred as exc:
+                    if wired_limit() != guard.original:
+                        raise
+                    event("elevated-only artifact deferred before download", engine=variant["backend"],
+                          quant=variant["quant"], reason=str(exc))
+                    authorization_pending = True
+                    continue
             backend = importlib.import_module("backends." + variant["backend"])
             artifact = stage(variant, backend)
             selection = Path(directory) / "variant.json"
