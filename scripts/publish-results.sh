@@ -31,4 +31,7 @@ git add -- data/benchmarks.json data/attempts.json results/results.jsonl results
 if ! git diff --cached --quiet -- data/benchmarks.json data/attempts.json results/results.jsonl results/raw/; then
     git commit --only -m 'Publish verified Mac Studio benchmark results' -- data/benchmarks.json data/attempts.json results/results.jsonl results/raw/
     git_remote push origin main
+    if [ -f deliverables/update_report.py ]; then
+        .venv/bin/python deliverables/update_report.py --wait-current >>results/public-report.log 2>&1 &
+    fi
 fi

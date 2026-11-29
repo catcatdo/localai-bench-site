@@ -6,7 +6,7 @@ from html.parser import HTMLParser
 import json
 from pathlib import Path
 import urllib.error
-from urllib.parse import urldefrag, urljoin, urlsplit
+from urllib.parse import urldefrag, urljoin, urlsplit, urlunsplit
 from urllib.request import Request, urlopen
 import xml.etree.ElementTree as ET
 
@@ -64,11 +64,15 @@ def types(node):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="https://lilhwang.com/")
+    parser.add_argument("--deployment", help="Fetch from one immutable Pages deployment while checking production canonicals")
     parser.add_argument("--dist", type=Path, default=Path(__file__).resolve().parents[1] / "site/dist")
     args = parser.parse_args()
     origin = args.origin.rstrip("/") + "/"
     host = urlsplit(origin).netloc
+    deploy_host = urlsplit(args.deployment).netloc if args.deployment else host
     def fetch(url):
+        address = urlsplit(url)
+        url = urlunsplit((address.scheme, deploy_host, address.path, address.query, ""))
         req = Request(url, headers={"User-Agent": "LocalAIBench-ReleaseCheck/1"})
         for attempt in range(3):
             try:
@@ -103,8 +107,12 @@ def main():
                     issues.append(f"Missing pair OG image: {url}")
             for href in page.links:
                 target = urldefrag(urljoin(url, href))[0]
-                if urlsplit(target).netloc == host and target not in pages:
-                    targets.add(target)
+                target_path = urlsplit(target)
+                if target_path.netloc == host:
+                    # Every calculator query is handled by the same static document.
+                    file_url = urlunsplit((target_path.scheme, host, target_path.path, "", ""))
+                    if file_url not in pages:
+                        targets.add(file_url)
         def check_resource(target):
             try:
                 fetch(target)
