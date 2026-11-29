@@ -1665,6 +1665,38 @@
       "repo": "mlx-community/phi-4-8bit",
       "revision": "7a40ce2189ec31997a0f9bb949d60206f90527c8",
       "download_bytes": 15585931243
+    },
+    {
+      "slug": "smollm2-360m",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "HuggingFaceTB/SmolLM2-360M-Instruct-Q8-mlx",
+      "revision": "f490e92c20a48dcfdbb730c1681fc101bfeb5ef9",
+      "download_bytes": 389422428
+    },
+    {
+      "slug": "deepseek-r1-distill-14b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-14B-8bit",
+      "revision": "2fbbaeaa759a51ea55b6baba8574e340a0a71200",
+      "download_bytes": 15705629343
+    },
+    {
+      "slug": "smollm2-135m",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "Irfanuruchi/SmolLM2-135M-Instruct-MLX-4bit",
+      "revision": "4668cb6e1294806686fcd6456493734da0eaa6cb",
+      "download_bytes": 79364435
+    },
+    {
+      "slug": "smollm2-360m",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "Irfanuruchi/SmolLM2-360M-Instruct-MLX-4bit",
+      "revision": "5568cb66857d23db47189d26b4ed645168bbdeaf",
+      "download_bytes": 207273005
     }
   ]
 }

@@ -7,7 +7,8 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 export HF_HUB_DISABLE_XET=1 HF_HUB_DISABLE_PROGRESS_BARS=1
 stamp=$(shasum -a 256 models.yaml | cut -c1-16)
 finished=".cache/campaign-$stamp.finished"
-[ ! -e "$finished" ] || [ ! -e ".cache/phase2-completed-pass" ] || exit 0
+remaining=$(.venv/bin/python scripts/phase2.py --list-pending)
+[ ! -e "$finished" ] || [ -n "$remaining" ] || exit 0
 private_pid=""
 if ! curl --silent --fail --max-time 3 http://127.0.0.1:11541/api/version >/dev/null; then
     ./scripts/serve-ollama.sh >>results/private-daemon.log 2>&1 &
@@ -19,7 +20,7 @@ if ! curl --silent --fail --max-time 3 http://127.0.0.1:11541/api/version >/dev/
     done
 fi
 status=0
-if [ ! -e ".cache/phase2-completed-pass" ]; then
+if [ -n "$remaining" ]; then
     /usr/bin/caffeinate -i .venv/bin/python scripts/phase2.py --stop-at-hour 7 "$@" || status=$?
     [ "$status" -ne 75 ] || exit 0
     [ "$status" -eq 0 ] || exit "$status"

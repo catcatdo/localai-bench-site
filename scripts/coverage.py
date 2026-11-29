@@ -21,7 +21,9 @@ def main():
             subset = [r for r in phase if r["model"]["id"] == slug and r["backend"]["name"] == engine]
             observed = {r["test"]["prompt_tokens"] for r in subset if r["status"] in ("ok", "oom")}
             counts = ", ".join(f"{count} {status}" for status, count in sorted(Counter(r["status"] for r in subset).items()))
-            cells.append(f"{len(observed & PROMPTS)}/3 contexts" + (f" ({counts})" if counts else ""))
+            common = {r["test"]["prompt_tokens"] for r in subset if r["status"] in ("ok", "oom")
+                      and r["test"]["context_size"] == r["test"]["prompt_tokens"] + 128}
+            cells.append(f"{len(observed & PROMPTS)}/3 prompts, {len(common & PROMPTS)}/3 matched windows" + (f" ({counts})" if counts else ""))
         print(" | ".join([slug, *cells]))
 
 

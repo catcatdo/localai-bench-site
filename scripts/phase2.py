@@ -9,6 +9,7 @@ import subprocess
 import sys
 
 import yaml
+import psutil
 
 ROOT = Path(__file__).resolve().parents[1]
 CAMPAIGN = "phase2"
@@ -46,10 +47,33 @@ def priority(variant, small):
     return None
 
 
+def outstanding(variants, models):
+    rows = json.loads((ROOT / "data/attempts.json").read_text())
+    complete = {(r["model"]["id"], r["backend"]["name"], r["quant"]["name"], r["test"]["prompt_tokens"], r["test"]["context_size"],
+                 r.get("artifact_revision")) for r in rows if r.get("campaign") == CAMPAIGN
+                and r["device"]["id"] == "m4-max-64gb" and r["status"] in ("ok", "oom")}
+    limits = {m["slug"]: m.get("max_context") or 0 for m in models}
+    installed_bytes = psutil.virtual_memory().total
+    pending = []
+    for v in variants:
+        backend = "llama.cpp" if v["backend"] == "llamacpp" else v["backend"]
+        size = v.get("download_bytes") or v.get("expected_bytes") or 0
+        # Mirror the runner's host-weight preflight. These optional encodings
+        # have no observed OOM and are excluded from completed measurements.
+        if size > installed_bytes and backend != "ollama":
+            continue
+        revision = v.get("revision") or v.get("sha256")
+        if any((v["slug"], backend, v["quant"], p, p + 128, revision) not in complete
+               for p in (512, 4096, 16384) if p + 128 <= limits[v["slug"]]):
+            pending.append(v)
+    return pending
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true", help="Push validated data after each variant")
     parser.add_argument("--list", action="store_true", help="Print selected variants and exit")
+    parser.add_argument("--list-pending", action="store_true", help="List variants with an outstanding supported workload")
     parser.add_argument("--stop-at-hour", type=int, choices=range(24))
     args = parser.parse_args()
     models = json.loads((ROOT / "data/models.json").read_text())
@@ -57,7 +81,9 @@ def main():
     variants = yaml.safe_load((ROOT / "models.yaml").read_text())["models"]
     ordered = sorted((v for v in variants if priority(v, small) is not None),
                      key=lambda v: priority(v, small))
-    if args.list:
+    if not args.list:
+        ordered = outstanding(ordered, models)
+    if args.list or args.list_pending:
         for v in ordered:
             print(v["slug"], v["backend"], v["quant"])
         return 0

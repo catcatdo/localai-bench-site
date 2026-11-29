@@ -315,7 +315,8 @@
         "Q8_0"
       ],
       "mlx": [
-        "4bit"
+        "4bit",
+        "8bit"
       ]
     },
     "source_revision": "1df8507178afcc1bef68cd8c393f61a886323761",
@@ -909,7 +910,8 @@
         "Q8_0"
       ],
       "mlx": [
-        "8bit"
+        "8bit",
+        "4bit"
       ]
     },
     "config_source": "https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/blob/12fd25f77366fa6b3b4b768ec3050bf629380bac/config.json",
@@ -943,6 +945,10 @@
         "Q4_K_M",
         "Q5_K_M",
         "Q8_0"
+      ],
+      "mlx": [
+        "8bit",
+        "4bit"
       ]
     },
     "config_source": "https://huggingface.co/HuggingFaceTB/SmolLM2-360M-Instruct/blob/a10cc1512eabd3dde888204e902eca88bddb4951/config.json",

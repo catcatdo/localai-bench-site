@@ -15,6 +15,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+import psutil
 
 from backends.common import Busy, CACHE, ROOT, checkpoint, hardware, oom_error, thermal
 from export import aggregate, atomic, export, journal_lock, key
@@ -140,6 +141,7 @@ def main():
     rows = reconcile()
     export()
     device = hardware()
+    installed_bytes = psutil.virtual_memory().total
     logging.info("Device %s, free disk %.1f GB, %s", device, shutil.disk_usage(ROOT).free / 1e9,
                  subprocess.check_output(["pmset", "-g", "ps"], text=True).strip())
     models = {m["slug"]: m for m in json.loads(Path(args.catalog).read_text())}
@@ -187,7 +189,7 @@ def main():
                 logging.info("Skipping unsupported context for %s (%s)", m["name"], p)
                 continue
             context = max(8192, 2 ** (p + 127).bit_length())
-            if name == "llama.cpp":
+            if name == "llama.cpp" or args.campaign == "phase2":
                 context = p + 128
             test = dict(prompt_tokens=p, gen_tokens=128, context_size=context, repeats=3, batch=1)
             model = {k: m.get(k) for k in ("family", "name", "params_b", "active_params_b", "architecture", "hf_repo")}
@@ -204,7 +206,7 @@ def main():
                 continue
             if artifact is None:
                 idle()
-                if needed and needed > device["memory_gb"] * 1e9 and v["backend"] != "ollama":
+                if needed and needed > installed_bytes and v["backend"] != "ollama":
                     logging.warning("Deferred %s: weights exceed physical memory; no observed OOM.", v)
                     break
                 if needed + 10e9 > shutil.disk_usage(ROOT).free:
@@ -224,7 +226,8 @@ def main():
             count = artifact.get("parameters") or (m["params_b"] * 1e9 if m.get("params_b") else None)
             record["quant"].update(file_size_gb=artifact["bytes"] / 1e9,
                 bits_per_weight=artifact["bytes"] * 8 / count if count else None)
-            record["measurement"] = {"memory": {"mlx":"MLX peak allocated bytes","ollama":"sampled private runner RSS",
+            record["measurement"] = {"installed_memory_bytes": installed_bytes,
+                 "memory": {"mlx":"MLX peak allocated bytes","ollama":"sampled private runner RSS",
                  "llama.cpp":"sampled llama-bench RSS"}[name], "power": "CPU + GPU, 500 ms" if args.power else None}
             measure(backend, record, artifact, args.power)
             rows.append(record)
