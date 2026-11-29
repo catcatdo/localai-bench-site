@@ -1,0 +1,21 @@
+import {useEffect,useRef,useState} from 'preact/hooks';
+import {date,num,type Run} from '../lib/engine';
+import Field from './Field';
+const sortFields=['timestamp','model','gen','prompt','memory'] as const;
+type SortKey=typeof sortFields[number];
+const valueFor=(r:Run,k:SortKey)=>k==='timestamp'?r.timestamp:k==='model'?r.model.name:k==='gen'?r.results.gen_tps:k==='prompt'?r.results.prompt_tps:r.results.peak_memory_gb;
+const base={q:'',backend:'all',status:'all',sort:'timestamp' as SortKey,dir:'desc'};
+export default function DataTable({runs}:{runs:Run[]}){
+ const [f,set]=useState(base);const finder=useRef<HTMLInputElement>(null);
+ useEffect(()=>{function load(){const p=new URLSearchParams(location.search);set({q:p.get('q')||'',backend:p.get('backend')||'all',status:p.get('status')||'all',sort:sortFields.includes(p.get('sort') as SortKey)?p.get('sort') as SortKey:'timestamp',dir:p.get('dir')==='asc'?'asc':'desc'});}load();addEventListener('popstate',load);return()=>removeEventListener('popstate',load)},[]);
+ const update=(v:Partial<typeof base>)=>{const next={...f,...v};set(next);const url=new URL(location.href);for(const [k,v] of Object.entries(next)){if(v===base[k as keyof typeof base])url.searchParams.delete(k);else url.searchParams.set(k,v)}history.replaceState(null,'',url)};
+ const needle=f.q.trim().toLowerCase();
+ const rows=runs.filter(r=>(f.backend==='all'||r.backend.name===f.backend)&&(f.status==='all'||r.status===f.status)&&[r.model.name,r.quant.name,r.device.chip,r.backend.name,r.backend.version].join(' ').toLowerCase().includes(needle)).sort((a,b)=>{const x=valueFor(a,f.sort),y=valueFor(b,f.sort);if(x==null)return y==null?0:1;if(y==null)return -1;const cmp=typeof x==='string'&&typeof y==='string'?x.localeCompare(y):Number(x)-Number(y);return f.dir==='asc'?cmp:-cmp});
+ function th(label:string,k:SortKey){return <th aria-sort={f.sort!==k?'none':f.dir==='asc'?'ascending':'descending'}><button class="sort" type="button" onClick={()=>update({sort:k,dir:f.sort===k&&f.dir==='desc'?'asc':'desc'})}>{label} {f.sort===k?(f.dir==='asc'?'↑':'↓'):'↕'}</button></th>}
+ return <section aria-label="Benchmark observations"><div class="filters"><div class="search-box"><label class="field" for="query"><span>Search measurements</span><input id="query" ref={finder} type="text" placeholder="Model, hardware or quantization" value={f.q} onInput={e=>update({q:e.currentTarget.value})}/></label>{f.q&&<button aria-label="Clear search" onClick={()=>{update({q:''});finder.current?.focus()}}>×</button>}</div>
+ <Field label="Backend" id="filter-backend" value={f.backend} options={['all','llama.cpp','mlx','ollama'].map(value=>({value,label:value==='all'?'All backends':value}))} change={backend=>update({backend})}/>
+ <Field label="Outcome" id="filter-status" value={f.status} options={[{value:'all',label:'All outcomes'},{value:'ok',label:'Successful'},{value:'oom',label:'Out of memory'},{value:'error',label:'Run error'}]} change={status=>update({status})}/></div>
+ <p role="status" class="filter-summary small">{rows.length} of {runs.length} records</p>
+ <div class="table-wrap"><table><thead><tr>{th('UTC date','timestamp')}{th('Model','model')}<th>Hardware</th><th>Encoding / runtime</th><th>Prompt / window</th>{th('Decode, tok/s','gen')}{th('Prefill, tok/s','prompt')}{th('Peak GB','memory')}<th>Outcome</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{date(r.timestamp)}<small class="td-sub">Measured</small></td><td>{r.model.name}</td><td>{r.device.chip}<small class="td-sub">{r.device.memory_gb} GB</small></td><td>{r.quant.name}<small class="td-sub">{r.backend.name} {r.backend.version}</small></td><td>{num(r.test.prompt_tokens,0)} / {num(r.test.context_size,0)}</td><td>{num(r.results.gen_tps)}{r.results.gen_tps_stdev!=null&&<small class="td-sub">SD {num(r.results.gen_tps_stdev,2)}</small>}</td><td>{num(r.results.prompt_tps)}</td><td>{num(r.results.peak_memory_gb)}</td><td>{r.status==='ok'?'Successful':r.status==='oom'?'Out of memory':'Run error'}</td></tr>)}
+ {!rows.length&&<tr><td class="table-empty" colSpan={9}>{runs.length?'No matching records. Change the search or filters to widen your selection.':'The first benchmark records will appear after a verified export.'}</td></tr>}</tbody></table></div></section>
+}

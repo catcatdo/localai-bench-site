@@ -1,0 +1,6 @@
+---
+import Layout from '../../components/Layout.astro';
+import {models,runs} from '../../lib/catalog';
+import {matchesModel,num} from '../../lib/engine';
+---
+<Layout title="Local Language Model Catalog" desc="Browse open-weight model architectures, published context windows, compatible quantizations and first-party benchmark records." trail={[['Models','/models/']]}><header class="article-head"><h1>Model catalog</h1><p class="lede">Inspect published model specifications, memory footprints and the hardware configurations tested so far.</p></header><div class="index-grid">{models.map(m=><a class="index-card" href={'/models/'+m.slug+'/'}><span>{m.family} · {m.architecture.toUpperCase()}</span><strong>{m.name}</strong><small>{num(m.params_b)}B parameters · {runs.filter(r=>matchesModel(r,m)).length} records</small></a>)}</div></Layout>

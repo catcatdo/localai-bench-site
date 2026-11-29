@@ -1,0 +1,158 @@
+{
+  "record": {
+    "id": "a87f0897-6728-4c1d-ae4e-a2f4fddd4d7a",
+    "timestamp": "2026-11-29T00:07:42.686240+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-0.6B",
+      "params_b": 0.751632384,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "Qwen/Qwen3-0.6B",
+      "id": "qwen3-0-6b",
+      "file": "sha256-7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+      "sha256": "7f4030143c1c",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 0.522640096,
+      "bits_per_weight": 5.562720363043858
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 8192,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 9275.755616728446,
+      "gen_tps": 354.1119386712872,
+      "ttft_ms": null,
+      "load_time_s": 0.436929333,
+      "peak_memory_gb": 1.616707584,
+      "avg_power_w": null,
+      "gen_tps_stdev": 1.4492798239835791,
+      "prompt_tps_stdev": 295.4074638660959,
+      "load_time_s_stdev": 0.14720465878703326,
+      "peak_memory_gb_stdev": 0.0003040251228917255
+    },
+    "status": "ok",
+    "notes": "",
+    "protocol": 2,
+    "artifact_revision": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+    "measurement": {
+      "memory": "sampled private runner RSS",
+      "power": null
+    }
+  },
+  "samples": [
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 9109.347756467281,
+      "gen_tps": 354.82520700447134,
+      "load_time_s": 0.522152416,
+      "ttft_ms": null,
+      "peak_memory_gb": 1.616707584,
+      "prompt_sha256": "164f39f0bce22c563df31d7d048bed276b587b803de9357a106a05399a8ace86",
+      "native": {
+        "done_reason": "length",
+        "total_duration": 940416500,
+        "load_duration": 522152416,
+        "prompt_eval_count": 512,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 56206000,
+        "eval_count": 128,
+        "eval_duration": 360741000
+      }
+    },
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 9101.089642177862,
+      "gen_tps": 352.4442559846687,
+      "load_time_s": 0.26695225,
+      "ttft_ms": null,
+      "peak_memory_gb": 1.616101376,
+      "prompt_sha256": "164f39f0bce22c563df31d7d048bed276b587b803de9357a106a05399a8ace86",
+      "native": {
+        "done_reason": "length",
+        "total_duration": 687564916,
+        "load_duration": 266952250,
+        "prompt_eval_count": 512,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 56257000,
+        "eval_count": 128,
+        "eval_duration": 363178000
+      }
+    },
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 9616.829451540196,
+      "gen_tps": 355.0663530247215,
+      "load_time_s": 0.521683333,
+      "ttft_ms": null,
+      "peak_memory_gb": 1.61644544,
+      "prompt_sha256": "164f39f0bce22c563df31d7d048bed276b587b803de9357a106a05399a8ace86",
+      "native": {
+        "done_reason": "length",
+        "total_duration": 936862083,
+        "load_duration": 521683333,
+        "prompt_eval_count": 512,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 53240000,
+        "eval_count": 128,
+        "eval_duration": 360496000
+      }
+    }
+  ],
+  "warmup": {
+    "prompt_tokens": 512,
+    "gen_tokens": 128,
+    "prompt_tps": 9539.069195513657,
+    "gen_tps": 347.37770540742247,
+    "load_time_s": 0.5251625,
+    "ttft_ms": null,
+    "peak_memory_gb": 1.618771968,
+    "prompt_sha256": "164f39f0bce22c563df31d7d048bed276b587b803de9357a106a05399a8ace86",
+    "native": {
+      "done_reason": "length",
+      "total_duration": 948581416,
+      "load_duration": 525162500,
+      "prompt_eval_count": 512,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 53674000,
+      "eval_count": 128,
+      "eval_duration": 368475000
+    }
+  },
+  "weights": [
+    {
+      "file": "sha256-7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+      "sha256": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa",
+      "bytes": 522640096
+    }
+  ],
+  "thermal": [
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  ]
+}

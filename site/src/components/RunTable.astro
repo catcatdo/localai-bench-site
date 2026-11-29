@@ -1,0 +1,10 @@
+---
+import type {Run} from '../lib/engine';
+import {num,date} from '../lib/engine';
+import {modelFor,deviceFor} from '../lib/catalog';
+import Ads from './Ads.astro';
+interface Props {rows:Run[]}
+const {rows}=Astro.props;
+const entries=rows.map(r=>({r,m:modelFor(r),d:deviceFor(r)}));
+---
+{rows.length?<div class="table-wrap"><table><thead><tr><th>Model / hardware</th><th>Runtime</th><th>Prompt / window</th><th>Decode</th><th>Source</th></tr></thead><tbody>{entries.map(({r,m,d})=><tr><td>{m?<a href={'/models/'+m.slug+'/'}>{m.name}</a>:r.model.name}<small class="td-sub">{d?<a href={'/devices/'+d.id+'/'}>{d.name}</a>:r.device.chip}</small></td><td>{r.backend.name} {r.backend.version}<small class="td-sub">{r.quant.name}</small></td><td>{num(r.test.prompt_tokens,0)} / {num(r.test.context_size,0)}</td><td>{r.status==='ok'?num(r.results.gen_tps)+(r.results.gen_tps!==null?' tok/s':''):r.status==='oom'?'Out of memory':'Run error'}</td><td><span class="badge measured">Measured</span><small class="td-sub">{date(r.timestamp)} UTC</small></td></tr>)}</tbody></table></div>:<div class="empty-card">No completed observations for this selection. The calculator can estimate its memory footprint.</div>}<Ads placement="table"/>

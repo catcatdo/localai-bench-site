@@ -1,0 +1,9 @@
+---
+import Layout from '../../components/Layout.astro';import DataTable from '../../components/DataTable';import Ads from '../../components/Ads.astro';
+import {runs,repo} from '../../lib/catalog';
+const desc='Download the first-party local LLM benchmark dataset or filter runs by model, GPU, runtime, prompt length and outcome.';
+const url=new URL('/data/benchmarks.json',Astro.site).href;
+const schema={'@context':'https://schema.org','@type':'Dataset',name:'Local AI Bench observations',description:desc,url:new URL('/data/',Astro.site).href,creator:{'@type':'Organization',name:'Local AI Bench'},measurementTechnique:'On-device, single-stream inference benchmark',variableMeasured:['Generation throughput','Prompt processing throughput','Peak memory'],distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:url}};
+const faq:[string,string][]=[['What does each record represent?','A record describes one hardware, model artifact, runtime version and test condition. It includes the outcome and available timing and memory measurements.'],['Why are some cells blank?','A dash means the metric was unavailable for that backend or run. Failed tests preserve their outcome.'],['Can I reproduce a row?','The downloadable JSON includes configuration details and artifact identifiers. The methodology explains how to run the benchmark and compare results.']];
+---
+<Layout title="Download & Explore the Local LLM Benchmark Dataset" desc={desc} trail={[['Data','/data/']]} schema={schema} faq={faq}><header class="article-head"><h1>Benchmark data</h1><p class="lede">Inspect each test at its measured prompt length and context window. Exported rows include failed runs and the backend version used.</p></header><a class="button" href="/data/benchmarks.json" download>Download JSON</a><DataTable runs={runs} client:load/><Ads placement="table"/></Layout>

@@ -1,0 +1,5 @@
+---
+interface Props { placement: 'top'|'table'|'sidebar' }
+const {placement}=Astro.props;
+---
+{import.meta.env.PUBLIC_SHOW_AD_SLOTS==='true'&&<aside class:list={['ad-slot','ad-'+placement]} aria-label="Advertisement">Advertisement</aside>}

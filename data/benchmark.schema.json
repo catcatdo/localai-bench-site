@@ -1,0 +1,23 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Local AI Bench normalized workload",
+  "type": "object",
+  "required": ["id","timestamp","device","backend","model","quant","test","results","status","notes"],
+  "properties": {
+    "id": {"type":"string","format":"uuid"},
+    "timestamp": {"type":"string","format":"date-time"},
+    "device": {"type":"object","required":["id","chip","cpu_cores","gpu_cores","memory_gb","os","machine"],"properties":{
+      "id":{"type":"string"},"chip":{"type":"string"},"cpu_cores":{"type":"integer","minimum":1},"gpu_cores":{"type":"integer","minimum":1},
+      "memory_gb":{"type":"number","exclusiveMinimum":0},"os":{"type":"string"},"machine":{"type":"string"}}},
+    "backend":{"type":"object","required":["name","version"],"properties":{
+      "name":{"enum":["llama.cpp","mlx","ollama"]},"version":{"type":"string","minLength":1}}},
+    "model":{"type":"object","required":["id","family","name","params_b","active_params_b","architecture","hf_repo","file","sha256"],"properties":{
+      "id":{"type":"string"},"family":{"type":"string"},"name":{"type":"string"},"params_b":{"type":["number","null"]},
+      "active_params_b":{"type":["number","null"]},"architecture":{"enum":["dense","moe"]},"hf_repo":{"type":"string"},"file":{"type":"string"},"sha256":{"type":"string","pattern":"^[0-9a-f]{12}$"}}},
+    "quant":{"type":"object","required":["name","bits_per_weight","file_size_gb"],"properties":{"name":{"type":"string"},"bits_per_weight":{"type":["number","null"],"exclusiveMinimum":0},"file_size_gb":{"type":"number","exclusiveMinimum":0}}},
+    "test":{"type":"object","required":["prompt_tokens","gen_tokens","context_size","repeats","batch"],"properties":{"prompt_tokens":{"type":"integer","minimum":1},"gen_tokens":{"type":"integer","minimum":1},"context_size":{"type":"integer","minimum":1},"repeats":{"const":3},"batch":{"const":1}}},
+    "results":{"type":"object","required":["prompt_tps","gen_tps","gen_tps_stdev","ttft_ms","load_time_s","peak_memory_gb","avg_power_w"],"additionalProperties":{"type":["number","null"],"minimum":0}},
+    "status":{"enum":["ok","oom","error"]},"notes":{"type":"string"}
+  },
+  "allOf":[{"if":{"properties":{"status":{"const":"ok"}}},"then":{"properties":{"results":{"properties":{"gen_tps":{"type":"number","exclusiveMinimum":0},"prompt_tps":{"type":"number","exclusiveMinimum":0},"gen_tps_stdev":{"type":"number"}}}}}}]
+}

@@ -1,0 +1,5 @@
+---
+interface Props {items:[string,string][]}
+const {items}=Astro.props;
+---
+<section class="faq"><h2>Frequently asked questions</h2>{items.map(([q,a])=><details><summary>{q}</summary><p>{a}</p></details>)}</section>

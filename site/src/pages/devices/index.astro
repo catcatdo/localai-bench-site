@@ -1,0 +1,5 @@
+---
+import Layout from '../../components/Layout.astro';
+import {devices,runs} from '../../lib/catalog';import {matchesDevice} from '../../lib/engine';
+---
+<Layout title="Hardware Catalog for Local LLMs" desc="Explore unified-memory Macs and dedicated NVIDIA and AMD graphics cards for local language model inference." trail={[['Hardware','/devices/']]}><header class="article-head"><h1>Hardware catalog</h1><p class="lede">Start with a specific chip and memory configuration. Each profile links its source specifications and available test results.</p></header>{['apple','nvidia','amd'].map(platform=><section class="block"><div class="section-head"><h2>{platform==='apple'?'Apple silicon':platform.toUpperCase()}</h2></div><div class="index-grid">{devices.filter(d=>d.platform===platform).map(d=><a class="index-card" href={'/devices/'+d.id+'/'}><span>{d.memory_gb} GB · {platform==='apple'?'Unified memory':'Dedicated VRAM'}</span><strong>{d.name}</strong><small>{runs.filter(r=>matchesDevice(r,d)).length} test records</small></a>)}</div></section>)}</Layout>

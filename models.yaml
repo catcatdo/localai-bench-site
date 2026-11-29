@@ -1,0 +1,502 @@
+{
+  "models": [
+    {
+      "slug": "qwen3-0-6b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3:0.6b-q4_K_M",
+      "expected_bytes": 522640096,
+      "sha256": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa"
+    },
+    {
+      "slug": "qwen3-0-6b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3:0.6b-q8_0",
+      "expected_bytes": 832278240,
+      "sha256": "31db9797248620627b127c47c75caa76ec2ce9b7de9dc0f2faca02ba59615818"
+    },
+    {
+      "slug": "qwen3-1-7b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3:1.7b-q4_K_M",
+      "expected_bytes": 1359279776,
+      "sha256": "3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6"
+    },
+    {
+      "slug": "qwen3-1-7b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3:1.7b-q8_0",
+      "expected_bytes": 2220088992,
+      "sha256": "48bffa1478e612465567147cae67bf5e1539ed3080ec5415a35789d6fd4c851d"
+    },
+    {
+      "slug": "qwen3-4b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3:4b-q4_K_M",
+      "expected_bytes": 2620774592,
+      "sha256": "163553aea1b1de62de7c5eb2ef5afb756b4b3133308d9ae7e42e951d8d696ef5"
+    },
+    {
+      "slug": "qwen3-4b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3:4b-q8_0",
+      "expected_bytes": 4368878272,
+      "sha256": "fb684cd1056921c526f12a9efbad10c4627e151ecc1e28314fae1c2cce0c2c15"
+    },
+    {
+      "slug": "qwen3-8b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3:8b-q4_K_M",
+      "expected_bytes": 5225374496,
+      "sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f"
+    },
+    {
+      "slug": "qwen3-8b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3:8b-q8_0",
+      "expected_bytes": 8851075872,
+      "sha256": "d87f4a5a2f1a6051d9fac010c12f76f3ba2137b137d413ba8f4d3a3d06b3a25b"
+    },
+    {
+      "slug": "qwen3-14b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "qwen3:14b-q4_K_M",
+      "expected_bytes": 9276184896,
+      "sha256": "a8cc1361f3145dc01f6d77c6c82c9116b9ffe3c97b34716fe20418455876c40e"
+    },
+    {
+      "slug": "qwen3-14b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "qwen3:14b-q8_0",
+      "expected_bytes": 15895141696,
+      "sha256": "6335adf2028978aee1cd610abcb7047e9b882ad2ebb8214ceee799fd3ddf423b"
+    },
+    {
+      "slug": "llama-3-1-8b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "llama3.1:8b-instruct-q4_K_M",
+      "expected_bytes": 4920738944,
+      "sha256": "667b0c1932bc6ffc593ed1d03f895bf2dc8dc6df21db3042284a6f4416b06a29"
+    },
+    {
+      "slug": "llama-3-1-8b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "llama3.1:8b-instruct-q8_0",
+      "expected_bytes": 8540775552,
+      "sha256": "cc04e85e1f866a5ba87dd66b5260f0cb32354e2c66505e86a7ac3c0092272b7d"
+    },
+    {
+      "slug": "gemma-3-4b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "gemma3:4b-it-q4_K_M",
+      "expected_bytes": 2499012288,
+      "sha256": "f06e91e18fc74295d0c781bf91622508c75655e2c18ed869d52447ffe1e667e1"
+    },
+    {
+      "slug": "gemma-3-4b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "gemma3:4b-it-q8_0",
+      "expected_bytes": 4139481376,
+      "sha256": "b46dd6d60d63905f8736cfc41f4c1e4acac3268f0b9ec56a13d6193eb05099cb"
+    },
+    {
+      "slug": "deepseek-r1-distill-7b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "deepseek-r1:7b-qwen-distill-q4_K_M",
+      "expected_bytes": 4683073184,
+      "sha256": "96c415656d377afbff962f6cdb2394ab092ccbcbaab4b82525bc4ca800fe8a49"
+    },
+    {
+      "slug": "deepseek-r1-distill-7b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "deepseek-r1:7b-qwen-distill-q8_0",
+      "expected_bytes": 8098524832,
+      "sha256": "00f1a2d40c8ac6b4b2e39869e4d6b0c8ed3d139056cff3f61614b8cd1a2c74d6"
+    },
+    {
+      "slug": "deepseek-r1-distill-14b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "deepseek-r1:14b-qwen-distill-q4_K_M",
+      "expected_bytes": 8988109952,
+      "sha256": "6e9f90f02bb3b39b59e81916e8cfce9deb45aeaeb9a54a5be4414486b907dc1e"
+    },
+    {
+      "slug": "deepseek-r1-distill-14b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "deepseek-r1:14b-qwen-distill-q8_0",
+      "expected_bytes": 15701597312,
+      "sha256": "1604e71f507e1a0597896f2a8dda3b8acb574d8559526bb9adad961386543649"
+    },
+    {
+      "slug": "mistral-nemo-12b",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "mistral-nemo:12b-instruct-2407-q4_K_M",
+      "expected_bytes": 7477204672,
+      "sha256": "dd3af152229f92a3d61f3f115217c9c72f4b94d8be6778156dab23f894703c28"
+    },
+    {
+      "slug": "mistral-nemo-12b",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "mistral-nemo:12b-instruct-2407-q8_0",
+      "expected_bytes": 13022369472,
+      "sha256": "824229be17606dd8177fc91c1d330b065bc4f3de2873eab614376b988dcbf48a"
+    },
+    {
+      "slug": "phi-4",
+      "backend": "ollama",
+      "quant": "Q4_K_M",
+      "tag": "phi4:14b-q4_K_M",
+      "expected_bytes": 9053114464,
+      "sha256": "fd7b6731c33c57f61767612f56517460ec2d1e2e5a3f0163e0eb3d8d8cb5df20"
+    },
+    {
+      "slug": "phi-4",
+      "backend": "ollama",
+      "quant": "Q8_0",
+      "tag": "phi4:14b-q8_0",
+      "expected_bytes": 15580500064,
+      "sha256": "0bc207fe2eecc3385d4099d7a04ac6e37adc0c2f02e95be84cd7d7e4f441b54e"
+    },
+    {
+      "slug": "qwen3-0-6b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Qwen_Qwen3-0.6B-GGUF",
+      "revision": "60b85c0e3d8fe0f6474f406922a26d12aca4550d",
+      "file": "Qwen_Qwen3-0.6B-Q4_K_M.gguf",
+      "expected_bytes": 484220320,
+      "sha256": "9acfc1e001311f34b4252001b626f2e466d592a42065f66571bff3790d4e1b14"
+    },
+    {
+      "slug": "qwen3-0-6b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Qwen_Qwen3-0.6B-GGUF",
+      "revision": "60b85c0e3d8fe0f6474f406922a26d12aca4550d",
+      "file": "Qwen_Qwen3-0.6B-Q5_K_M.gguf",
+      "expected_bytes": 551378336,
+      "sha256": "2df7894c99ee7716f0ed3c7d454c2386a7ae976c4b0ad0e716d55399c1360648"
+    },
+    {
+      "slug": "qwen3-0-6b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Qwen_Qwen3-0.6B-GGUF",
+      "revision": "60b85c0e3d8fe0f6474f406922a26d12aca4550d",
+      "file": "Qwen_Qwen3-0.6B-Q8_0.gguf",
+      "expected_bytes": 804753824,
+      "sha256": "c159d1518f16bc42533d9a09f034eb598b670341adc2b08b9a9751614aea71eb"
+    },
+    {
+      "slug": "qwen3-1-7b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Qwen_Qwen3-1.7B-GGUF",
+      "revision": "dcb19155b962dbb6389f4691a982043a8e651022",
+      "file": "Qwen_Qwen3-1.7B-Q4_K_M.gguf",
+      "expected_bytes": 1282439584,
+      "sha256": "72c5c3cb38fa32d5256e2fe30d03e7a64c6c79e668ad84057e3bd66e250b24fb"
+    },
+    {
+      "slug": "qwen3-1-7b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Qwen_Qwen3-1.7B-GGUF",
+      "revision": "dcb19155b962dbb6389f4691a982043a8e651022",
+      "file": "Qwen_Qwen3-1.7B-Q5_K_M.gguf",
+      "expected_bytes": 1471805856,
+      "sha256": "4287aca1b231f27dbd20012c4bf9693c89b6c849dc02b7027096da54564d4037"
+    },
+    {
+      "slug": "qwen3-1-7b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Qwen_Qwen3-1.7B-GGUF",
+      "revision": "dcb19155b962dbb6389f4691a982043a8e651022",
+      "file": "Qwen_Qwen3-1.7B-Q8_0.gguf",
+      "expected_bytes": 2165039520,
+      "sha256": "74bb7c53538ab2cc81b93f0c64da14a503159de68cff3c6770428d3850479db3"
+    },
+    {
+      "slug": "qwen3-4b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Qwen_Qwen3-4B-GGUF",
+      "revision": "cb76885dc66d50759b207c5a48c4e78dfa00c638",
+      "file": "Qwen_Qwen3-4B-Q4_K_M.gguf",
+      "expected_bytes": 2497280960,
+      "sha256": "fbe1d5edd4ce802ae3ae7c7e4ab7d09789d697fdac1fc7929f8df4ca3c41bae3"
+    },
+    {
+      "slug": "qwen3-4b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Qwen_Qwen3-4B-GGUF",
+      "revision": "cb76885dc66d50759b207c5a48c4e78dfa00c638",
+      "file": "Qwen_Qwen3-4B-Q5_K_M.gguf",
+      "expected_bytes": 2889513920,
+      "sha256": "3e6002bee4457c8061c04bfb742c3b23aca976606dfe0e0963cbfd434a370eac"
+    },
+    {
+      "slug": "qwen3-4b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Qwen_Qwen3-4B-GGUF",
+      "revision": "cb76885dc66d50759b207c5a48c4e78dfa00c638",
+      "file": "Qwen_Qwen3-4B-Q8_0.gguf",
+      "expected_bytes": 4280405440,
+      "sha256": "4050871d20fa939e88e83b1a86060061bdeff01e0d9e5d000d374766f0caf7d7"
+    },
+    {
+      "slug": "qwen3-8b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Qwen_Qwen3-8B-GGUF",
+      "revision": "0b69f75b7472688e6808490aa2b85efdb81b5ce7",
+      "file": "Qwen_Qwen3-8B-Q4_K_M.gguf",
+      "expected_bytes": 5027784224,
+      "sha256": "54fffa050078e984116639c83dfb64b5aa6d4cd474e018b076777c632bbccccd"
+    },
+    {
+      "slug": "qwen3-8b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Qwen_Qwen3-8B-GGUF",
+      "revision": "0b69f75b7472688e6808490aa2b85efdb81b5ce7",
+      "file": "Qwen_Qwen3-8B-Q5_K_M.gguf",
+      "expected_bytes": 5851112992,
+      "sha256": "fa45032e10b515a10374426bee3a41d5340aa78b67f0bed503469479a9772d9b"
+    },
+    {
+      "slug": "qwen3-8b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Qwen_Qwen3-8B-GGUF",
+      "revision": "0b69f75b7472688e6808490aa2b85efdb81b5ce7",
+      "file": "Qwen_Qwen3-8B-Q8_0.gguf",
+      "expected_bytes": 8709518880,
+      "sha256": "edbd7ae01df991a2d4061e61451ad3d6829d8ca19f7cc846f7177499ac280c33"
+    },
+    {
+      "slug": "llama-3-1-8b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf",
+      "expected_bytes": 4920739232,
+      "sha256": "7b064f5842bf9532c91456deda288a1b672397a54fa729aa665952863033557c"
+    },
+    {
+      "slug": "llama-3-1-8b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q5_K_M.gguf",
+      "expected_bytes": 5732992416,
+      "sha256": "14e10feba0c82a55da198dcd69d137206ad22d116a809926d27fa5f2398c69c7"
+    },
+    {
+      "slug": "llama-3-1-8b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf",
+      "expected_bytes": 8540775840,
+      "sha256": "9da71c45c90a821809821244d4971e5e5dfad7eb091f0b8ff0546392393b6283"
+    },
+    {
+      "slug": "gemma-3-4b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/google_gemma-3-4b-it-GGUF",
+      "revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+      "file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+      "expected_bytes": 2489758112,
+      "sha256": "4996030242583a40aa151ff93f49ed787ac8c25e4120c3ae4588b2e2a7d1ae94"
+    },
+    {
+      "slug": "gemma-3-4b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/google_gemma-3-4b-it-GGUF",
+      "revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+      "file": "google_gemma-3-4b-it-Q5_K_M.gguf",
+      "expected_bytes": 2829562272,
+      "sha256": "7b2da98f1f31f3467ca8812122809ff6da3fa3f33bd181b350b9a21996db6cef"
+    },
+    {
+      "slug": "gemma-3-4b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/google_gemma-3-4b-it-GGUF",
+      "revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+      "file": "google_gemma-3-4b-it-Q8_0.gguf",
+      "expected_bytes": 4130226592,
+      "sha256": "0bce184b82f70ef6f1fb12c8d4984844baaa0bad0f4aae7150e443f803c4f509"
+    },
+    {
+      "slug": "deepseek-r1-distill-7b",
+      "backend": "llamacpp",
+      "quant": "Q4_K_M",
+      "repo": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+      "revision": "361004151d4f4f6b446dc5e6d46fbf4422a80d5f",
+      "file": "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+      "expected_bytes": 4683073504,
+      "sha256": "731ece8d06dc7eda6f6572997feb9ee1258db0784827e642909d9b565641937b"
+    },
+    {
+      "slug": "deepseek-r1-distill-7b",
+      "backend": "llamacpp",
+      "quant": "Q5_K_M",
+      "repo": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+      "revision": "361004151d4f4f6b446dc5e6d46fbf4422a80d5f",
+      "file": "DeepSeek-R1-Distill-Qwen-7B-Q5_K_M.gguf",
+      "expected_bytes": 5444831200,
+      "sha256": "7b736fc4913dce4c7fbcebe5cb965a2fa7314a14b59e25fb53d415f9d18d7aa1"
+    },
+    {
+      "slug": "deepseek-r1-distill-7b",
+      "backend": "llamacpp",
+      "quant": "Q8_0",
+      "repo": "bartowski/DeepSeek-R1-Distill-Qwen-7B-GGUF",
+      "revision": "361004151d4f4f6b446dc5e6d46fbf4422a80d5f",
+      "file": "DeepSeek-R1-Distill-Qwen-7B-Q8_0.gguf",
+      "expected_bytes": 8098525152,
+      "sha256": "cae89f90c4c2f1894c95393903d2a9776aea7083023ae6cd285b1cc7adafc323"
+    },
+    {
+      "slug": "qwen3-0-6b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3-0.6B-4bit",
+      "revision": "73e3e38d981303bc594367cd910ea6eb48349da8",
+      "download_bytes": 351383618
+    },
+    {
+      "slug": "qwen3-0-6b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3-0.6B-8bit",
+      "revision": "11de96878523501bcaa86104e3c186de07ff9068",
+      "download_bytes": 649376541
+    },
+    {
+      "slug": "qwen3-1-7b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3-1.7B-4bit",
+      "revision": "3b1b1768f8f8cf8351c712464f906e86c2b8269e",
+      "download_bytes": 984013244
+    },
+    {
+      "slug": "qwen3-1-7b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3-1.7B-8bit",
+      "revision": "8c24f6782a91421513803ce527a27dcc560ab904",
+      "download_bytes": 1844239576
+    },
+    {
+      "slug": "qwen3-4b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3-4B-4bit",
+      "revision": "4dcb3d101c2a062e5c1d4bb173588c54ea6c4d25",
+      "download_bytes": 2278969756
+    },
+    {
+      "slug": "qwen3-4b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3-4B-8bit",
+      "revision": "0348ad770d2ae658ca47b0579b2d2c37b20bbcac",
+      "download_bytes": 4290106214
+    },
+    {
+      "slug": "qwen3-8b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Qwen3-8B-4bit",
+      "revision": "545dc4251c05440727734bcd94334791f6ab0192",
+      "download_bytes": 4623782544
+    },
+    {
+      "slug": "qwen3-8b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Qwen3-8B-8bit",
+      "revision": "48a0b75b1ae72503e21e1558d040bc227510ff06",
+      "download_bytes": 8719009971
+    },
+    {
+      "slug": "llama-3-1-8b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/Meta-Llama-3.1-8B-Instruct-4bit",
+      "revision": "241a666dad6cb93c8ff213d39a7f34a36bf26db4",
+      "download_bytes": 4526682492
+    },
+    {
+      "slug": "llama-3-1-8b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/Meta-Llama-3.1-8B-Instruct-8bit",
+      "revision": "142d428004044c37c441272c91316251d9aecc58",
+      "download_bytes": 8541691351
+    },
+    {
+      "slug": "gemma-3-4b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/gemma-3-4b-it-4bit",
+      "revision": "93724907d4ed1745d2fe50baadf3b0b01a65abf2",
+      "download_bytes": 3439894985
+    },
+    {
+      "slug": "gemma-3-4b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/gemma-3-4b-it-8bit",
+      "revision": "61cfff4de4bc5b975437be840d504f07f0424df2",
+      "download_bytes": 5715468718
+    },
+    {
+      "slug": "deepseek-r1-distill-7b",
+      "backend": "mlx",
+      "quant": "4bit",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-7B-4bit",
+      "revision": "21848dbf533d2518a1ef895104820d5ee51317ea",
+      "download_bytes": 4295828879
+    },
+    {
+      "slug": "deepseek-r1-distill-7b",
+      "backend": "mlx",
+      "quant": "8bit",
+      "repo": "mlx-community/DeepSeek-R1-Distill-Qwen-7B-8bit",
+      "revision": "e16f33910798366569bd763abb4edf246fba4922",
+      "download_bytes": 8103481374
+    }
+  ]
+}

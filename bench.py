@@ -23,10 +23,13 @@ from export import atomic, export, key
 RESULTS = ROOT / "results"
 METRICS = ("prompt_tps", "gen_tps", "ttft_ms", "load_time_s", "peak_memory_gb", "avg_power_w")
 PROTOCOL = 1
+cutoff = None
 
 
 def idle():
     while True:
+        if cutoff and datetime.now().astimezone() >= cutoff:
+            raise SystemExit(75)
         try:
             checkpoint()
             return
@@ -112,6 +115,8 @@ def main():
     parser.add_argument("--prompts", default="512,4096,16384", help="Comma-separated prompt token counts")
     parser.add_argument("--max-weight-gb", type=float, help="Select variants at or below this download size")
     parser.add_argument("--limit", type=int, help="Maximum number of model variants selected")
+    parser.add_argument("--stop-at-hour", type=int, choices=range(24),
+                        help="Finish the current workload at this next local hour, then exit 75")
     parser.add_argument("--resume", action="store_true")
     parser.add_argument("--cleanup", action="store_true")
     parser.add_argument("--power", action="store_true", help="Use previously authorized sudo -n powermetrics")
@@ -149,6 +154,15 @@ def main():
     prompts = list(dict.fromkeys(map(int, args.prompts.split(","))))
     if any(p < 1 for p in prompts):
         parser.error("Prompt lengths must be positive")
+    global cutoff
+    cutoff = None
+    failures = 0
+    if args.stop_at_hour is not None:
+        from datetime import timedelta
+        now = datetime.now().astimezone()
+        cutoff = now.replace(hour=args.stop_at_hour, minute=0, second=0, microsecond=0)
+        if cutoff <= now:
+            cutoff += timedelta(days=1)
     versions = {}
     for v in selected:
         backend = importlib.import_module("backends." + v["backend"])
@@ -160,6 +174,9 @@ def main():
         artifact = None
         needed = byte_size(v)
         for p in prompts:
+            if cutoff and datetime.now().astimezone() >= cutoff:
+                logging.info("Reached the end of the scheduled measurement window.")
+                return 75
             if p + 128 > (m.get("max_context") or 0):
                 logging.info("Skipping unsupported context for %s (%s)", m["name"], p)
                 continue
@@ -172,8 +189,8 @@ def main():
             record = dict(id=str(uuid.uuid4()), timestamp=datetime.now(timezone.utc).isoformat(), device=device,
                           backend={"name": name, "version": version}, model=model,
                           quant={"name": v["quant"]}, test=test, results=dict.fromkeys((*METRICS, "gen_tps_stdev")),
-                          status="error", notes="", protocol=PROTOCOL, artifact_revision=v.get("revision") or v.get("sha256"))
-            if args.resume and any(key(r) == key(record) and r["backend"]["version"] == version
+                          status="error", notes="", protocol=2 if name == "ollama" else PROTOCOL, artifact_revision=v.get("revision") or v.get("sha256"))
+            if args.resume and any(r.get("protocol", 1) == record["protocol"] and key(r) == key(record) and r["backend"]["version"] == version
                 and r["device"] == device and r["status"] in ("ok", "oom")
                 and r.get("artifact_revision") == record["artifact_revision"] for r in rows):
                 continue
@@ -183,6 +200,7 @@ def main():
                     logging.warning("Deferred %s: weights exceed physical memory; no observed OOM.", v)
                     break
                 if needed + 10e9 > shutil.disk_usage(ROOT).free:
+                    failures += 1
                     logging.warning("Deferred %s: insufficient free disk with 10 GB reserve.", v)
                     break
                 try:
@@ -190,6 +208,7 @@ def main():
                     if v.get("sha256") and artifact["sha256"] != v["sha256"]:
                         raise ValueError("Artifact hash differs from catalog")
                 except Exception as exc:
+                    failures += 1
                     logging.error("Artifact preparation failed for %s %s %s: %s", m["name"], name, v["quant"], exc)
                     break
             record["model"].update(file=artifact["file"], sha256=artifact["sha256"][:12],
@@ -201,9 +220,11 @@ def main():
                  "llama.cpp":"sampled llama-bench RSS"}[name], "power": "CPU + GPU, 500 ms" if args.power else None}
             measure(backend, record, artifact, args.power)
             rows.append(record)
+            failures += int(record["status"] == "error")
         if args.cleanup and artifact:
             backend.cleanup(v, artifact)
+    return int(failures > 0)
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

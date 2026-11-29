@@ -1,5 +1,6 @@
 """Use only the dedicated benchmark daemon and its private model store."""
 import json
+from hashlib import sha256
 import subprocess
 import urllib.request
 
@@ -46,11 +47,20 @@ def prepare(variant):
 def sample(artifact, test):
     tag = artifact["path"]
     daemon = verify_private_daemon()
-    def generate(copies, n):
+    def generate(prompt, n):
         return request(OLLAMA_URL + "/api/generate", {
-            "model": tag, "prompt": " one" * copies, "raw": True, "stream": False,
+            "model": tag, "prompt": prompt, "raw": True, "stream": False,
             "keep_alive": "1m", "options": {"num_ctx": test["context_size"],
                 "num_predict": n, "temperature": 0, "seed": 42, "repeat_penalty": 1.0}})
+
+    words = (" the river runs through a green valley where people work and live "
+             "the sun rises over the water and a small boat leaves the shore").split()
+    ending = ("\n\nWrite a detailed chapter of a novel about a surveyor discovering an abandoned "
+              "railway station beside this river. Describe the rooms, the weather and what the surveyor "
+              "finds in an old notebook. Continue for at least a thousand words.\n\nChapter One\n\n")
+    def prompt_text(count):
+        return "".join(" " + words[i % len(words)] for i in range(count)) + ending
+
     def unload():
         request(OLLAMA_URL + "/api/generate", {"model": tag, "keep_alive": 0, "stream": False})
         for _ in range(200):
@@ -61,20 +71,31 @@ def sample(artifact, test):
 
     target = test["prompt_tokens"]
     try:
-        # Tokenizers may add BOS. Calibrate once and discard this short probe.
-        if "offset" not in artifact:
-            probe = generate(16, 1)
-            artifact["offset"] = probe["prompt_eval_count"] - 16
-            unload()
+        # Observe the actual tokenizer, including BOS. Cache only input text,
+        # never KV state. Calibration probes do not enter the statistics.
+        counts = artifact.setdefault("prompt_word_counts", {})
+        if target not in counts:
+            count = max(0, target - 60)
+            for _ in range(6):
+                probe = generate(prompt_text(count), 1)
+                observed = probe["prompt_eval_count"]
+                unload()
+                if observed == target:
+                    counts[target] = count
+                    break
+                count = max(0, count + target - observed)
+            else:
+                raise ValueError("Could not construct the requested number of prompt tokens")
+        prompt = prompt_text(counts[target])
         with Monitor(daemon, children_only=True) as monitor:
-            r = generate(target - artifact["offset"], test["gen_tokens"])
+            r = generate(prompt, test["gen_tokens"])
         if r.get("prompt_eval_cached_count", 0):
             raise ValueError("Unexpected reused prompt tokens")
         return {"prompt_tokens": r["prompt_eval_count"], "gen_tokens": r["eval_count"],
                 "prompt_tps": r["prompt_eval_count"] * 1e9 / r["prompt_eval_duration"],
                 "gen_tps": r["eval_count"] * 1e9 / r["eval_duration"],
                 "load_time_s": r["load_duration"] / 1e9, "ttft_ms": None,
-                "peak_memory_gb": monitor.peak / 1e9 or None, "native":
+                "peak_memory_gb": monitor.peak / 1e9 or None, "prompt_sha256": sha256(prompt.encode()).hexdigest(), "native":
                 {k: v for k, v in r.items() if k.endswith(("_duration", "_count", "_reason"))}}
     finally:
         unload()

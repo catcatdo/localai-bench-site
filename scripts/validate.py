@@ -35,7 +35,7 @@ def main():
         assert math.isclose(statistics.mean(speeds), r["results"]["gen_tps"])
         assert math.isclose(statistics.stdev(speeds), r["results"]["gen_tps_stdev"])
         combos.add((r["device"]["id"], r["model"]["id"], r["quant"]["name"], r["backend"]["name"]))
-        same = key(r) + (r["backend"]["version"], r["model"]["sha256"], r["device"]["os"])
+        same = key(r) + (r.get("protocol", 1), r["backend"]["version"], r["model"]["sha256"], r["device"]["os"])
         repeated[same].append(r["results"]["gen_tps"])
     exported = json.loads((ROOT / "data/benchmarks.json").read_text())
     assert all(r["id"] in seen and r["status"] in ("ok", "oom") for r in exported)

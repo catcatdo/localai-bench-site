@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent
 def key(r):
     return (r["device"]["id"], r["device"]["gpu_cores"], r["backend"]["name"], r["model"]["id"],
             r["quant"]["name"], *(r["test"][f] for f in
-            ("prompt_tokens", "gen_tokens", "context_size", "batch", "repeats")), r.get("protocol", 1))
+            ("prompt_tokens", "gen_tokens", "context_size", "batch", "repeats")))
 
 
 def atomic(path, content):

@@ -1,0 +1,6 @@
+---
+interface Props {kind:'cloud'|'hardware'; name?:string}
+const {kind,name}=Astro.props;
+const links=kind==='cloud'?[['Runpod',import.meta.env.PUBLIC_RUNPOD_URL||'https://www.runpod.io/'],['Vast.ai',import.meta.env.PUBLIC_VAST_URL||'https://vast.ai/']]:[['Amazon',import.meta.env.PUBLIC_AMAZON_URL||'https://www.amazon.com/s?'+new URLSearchParams({k:name||'Mac Studio'})]];
+---
+<aside class="affiliate"><div><h3>{kind==='cloud'?'Need more GPU memory?':'Check hardware availability'}</h3><p>{kind==='cloud'?'Compare hosted GPU capacity and hourly rates.':'Check the selected memory and chip configuration before buying.'} We may earn a commission from qualifying links.</p></div><div class="links">{links.map(([label,url])=><a rel="sponsored noopener" href={url}>{label}</a>)}</div></aside>

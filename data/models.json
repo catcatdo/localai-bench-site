@@ -1,0 +1,318 @@
+[
+  {
+    "slug": "qwen3-0-6b",
+    "hf_repo": "Qwen/Qwen3-0.6B",
+    "family": "Qwen3",
+    "name": "Qwen3-0.6B",
+    "params_b": 0.751632384,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 40960,
+    "source": "https://huggingface.co/Qwen/Qwen3-0.6B",
+    "layers": 28,
+    "hidden_size": 1024,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "apache-2.0",
+    "quantizations": {
+      "llama.cpp": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mlx": [
+        "4bit",
+        "8bit"
+      ],
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "qwen3-1-7b",
+    "hf_repo": "Qwen/Qwen3-1.7B",
+    "family": "Qwen3",
+    "name": "Qwen3-1.7B",
+    "params_b": 2.031739904,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 40960,
+    "source": "https://huggingface.co/Qwen/Qwen3-1.7B",
+    "layers": 28,
+    "hidden_size": 2048,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "apache-2.0",
+    "quantizations": {
+      "llama.cpp": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mlx": [
+        "4bit",
+        "8bit"
+      ],
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "qwen3-4b",
+    "hf_repo": "Qwen/Qwen3-4B",
+    "family": "Qwen3",
+    "name": "Qwen3-4B",
+    "params_b": 4.022468096,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 40960,
+    "source": "https://huggingface.co/Qwen/Qwen3-4B",
+    "layers": 36,
+    "hidden_size": 2560,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "apache-2.0",
+    "quantizations": {
+      "llama.cpp": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mlx": [
+        "4bit",
+        "8bit"
+      ],
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "qwen3-8b",
+    "hf_repo": "Qwen/Qwen3-8B",
+    "family": "Qwen3",
+    "name": "Qwen3-8B",
+    "params_b": 8.19073536,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 40960,
+    "source": "https://huggingface.co/Qwen/Qwen3-8B",
+    "layers": 36,
+    "hidden_size": 4096,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "apache-2.0",
+    "quantizations": {
+      "llama.cpp": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mlx": [
+        "4bit",
+        "8bit"
+      ],
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "qwen3-14b",
+    "hf_repo": "Qwen/Qwen3-14B",
+    "family": "Qwen3",
+    "name": "Qwen3-14B",
+    "params_b": 14.7683072,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 40960,
+    "source": "https://huggingface.co/Qwen/Qwen3-14B",
+    "layers": 40,
+    "hidden_size": 5120,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "apache-2.0",
+    "quantizations": {
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "llama-3-1-8b",
+    "hf_repo": "meta-llama/Llama-3.1-8B-Instruct",
+    "family": "Llama 3.1",
+    "name": "Llama-3.1-8B-Instruct",
+    "params_b": 8.030261248,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 131072,
+    "source": "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct",
+    "layers": null,
+    "hidden_size": null,
+    "kv_heads": null,
+    "head_dim": null,
+    "release_date": null,
+    "license": "llama3.1",
+    "quantizations": {
+      "llama.cpp": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mlx": [
+        "4bit",
+        "8bit"
+      ],
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "gemma-3-4b",
+    "hf_repo": "google/gemma-3-4b-it",
+    "family": "Gemma 3",
+    "name": "gemma-3-4b-it",
+    "params_b": 4.300079472,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 131072,
+    "source": "https://huggingface.co/google/gemma-3-4b-it",
+    "layers": null,
+    "hidden_size": null,
+    "kv_heads": null,
+    "head_dim": null,
+    "release_date": null,
+    "license": "gemma",
+    "quantizations": {
+      "llama.cpp": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mlx": [
+        "4bit",
+        "8bit"
+      ],
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "deepseek-r1-distill-7b",
+    "hf_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "family": "DeepSeek-R1-Distill",
+    "name": "DeepSeek-R1-Distill-Qwen-7B",
+    "params_b": 7.615616512,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 131072,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-7B",
+    "layers": 28,
+    "hidden_size": 3584,
+    "kv_heads": 4,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "mit",
+    "quantizations": {
+      "llama.cpp": [
+        "Q4_K_M",
+        "Q5_K_M",
+        "Q8_0"
+      ],
+      "mlx": [
+        "4bit",
+        "8bit"
+      ],
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "deepseek-r1-distill-14b",
+    "hf_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "family": "DeepSeek-R1-Distill",
+    "name": "DeepSeek-R1-Distill-Qwen-14B",
+    "params_b": 14.770033664,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 131072,
+    "source": "https://huggingface.co/deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+    "layers": 48,
+    "hidden_size": 5120,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "mit",
+    "quantizations": {
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "mistral-nemo-12b",
+    "hf_repo": "mistralai/Mistral-Nemo-Instruct-2407",
+    "family": "Mistral Nemo",
+    "name": "Mistral-Nemo-Instruct-2407",
+    "params_b": 12.2477824,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 131072,
+    "source": "https://huggingface.co/mistralai/Mistral-Nemo-Instruct-2407",
+    "layers": 40,
+    "hidden_size": 5120,
+    "kv_heads": 8,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "apache-2.0",
+    "quantizations": {
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  },
+  {
+    "slug": "phi-4",
+    "hf_repo": "microsoft/phi-4",
+    "family": "Phi",
+    "name": "phi-4",
+    "params_b": 14.6595072,
+    "active_params_b": null,
+    "architecture": "dense",
+    "max_context": 16384,
+    "source": "https://huggingface.co/microsoft/phi-4",
+    "layers": 40,
+    "hidden_size": 5120,
+    "kv_heads": 10,
+    "head_dim": 128,
+    "release_date": null,
+    "license": "mit",
+    "quantizations": {
+      "ollama": [
+        "Q4_K_M",
+        "Q8_0"
+      ]
+    }
+  }
+]
