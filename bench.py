@@ -8,9 +8,13 @@ import logging
 import os
 import re
 import shutil
+import struct
 import subprocess
+import sys
+import tempfile
 import time
 import uuid
+from contextlib import contextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -23,6 +27,7 @@ from export import aggregate, atomic, export, journal_lock, key
 RESULTS = ROOT / "results"
 METRICS = ("prompt_tps", "gen_tps", "ttft_ms", "load_time_s", "peak_memory_gb", "avg_power_w")
 PROTOCOL = 1
+DISK_RESERVE = 10_000_000_000
 cutoff = None
 
 
@@ -47,16 +52,59 @@ def remaining_download(variant, expected):
     return max(0, expected - cached)
 
 
-def disk_ready(variant, expected):
+def macos_download_reserve(needed, free):
+    """Use the volume's nonessential-storage estimate and hold a real emergency reserve."""
+    if sys.platform != "darwin" or free < 2 * DISK_RESERVE:
+        return None
+    script = '''function run(argv) {
+        ObjC.import("Foundation");
+        const key = "NSURLVolumeAvailableCapacityForOpportunisticUsageKey";
+        const url = $.NSURL.fileURLWithPath(argv[0]);
+        const values = ObjC.deepUnwrap(url.resourceValuesForKeysError([key], null));
+        return String(values[key] || 0);
+    }'''
+    try:
+        available = int(subprocess.check_output(
+            ["osascript", "-l", "JavaScript", "-e", script, str(CACHE)],
+            text=True, timeout=8, stderr=subprocess.DEVNULL).strip())
+        if available < needed:
+            return None
+        reserve = tempfile.TemporaryFile(dir=CACHE)
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    try:
+        # Darwin sys/fcntl.h: F_PREALLOCATE, F_ALLOCATEALL, F_PEOFPOSMODE.
+        # Unlike truncate(), this reserves actual blocks until the descriptor closes.
+        layout = struct.Struct("@Iiqqq")
+        allocation = fcntl.fcntl(reserve.fileno(), 42, layout.pack(4, 3, 0, DISK_RESERVE, 0))
+        if layout.unpack(allocation)[-1] >= DISK_RESERVE:
+            logging.info("macOS reports %.1f GB for nonessential storage; holding a %.1f GB disk reserve for the download.",
+                         available / 1e9, DISK_RESERVE / 1e9)
+            return reserve
+    except OSError:
+        pass
+    reserve.close()
+    return None
+
+
+@contextmanager
+def download_space(variant, expected):
     # APFS can reclaim deleted model weights after their directory disappears.
     deadline = time.monotonic() + 120
     while True:
-        needed = remaining_download(variant, expected) + 10e9
+        needed = remaining_download(variant, expected) + DISK_RESERVE
         free = shutil.disk_usage(ROOT).free
         if free >= needed:
-            return True
+            yield True
+            return
+        reserve = macos_download_reserve(needed, free)
+        if reserve is not None:
+            with reserve:
+                yield True
+            return
         if time.monotonic() >= deadline or (cutoff and datetime.now().astimezone() >= cutoff):
-            return False
+            yield False
+            return
         logging.info("Waiting for disk space: %.1f GB free, %.1f GB needed including reserve.",
                      free / 1e9, needed / 1e9)
         time.sleep(15)
@@ -255,12 +303,13 @@ def main():
                 if needed and needed > installed_bytes and v["backend"] != "ollama":
                     logging.warning("Deferred %s: weights exceed physical memory; no observed OOM.", v)
                     break
-                if not disk_ready(v, needed):
-                    failures += 1
-                    logging.warning("Deferred %s: insufficient free disk with 10 GB reserve.", v)
-                    break
                 try:
-                    artifact = backend.prepare(v)
+                    with download_space(v, needed) as ready:
+                        if not ready:
+                            failures += 1
+                            logging.warning("Deferred %s: insufficient free disk with 10 GB reserve.", v)
+                            break
+                        artifact = backend.prepare(v)
                     if v.get("sha256") and artifact["sha256"] != v["sha256"]:
                         raise ValueError("Artifact hash differs from catalog")
                 except Exception as exc:
