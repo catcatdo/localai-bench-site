@@ -1,0 +1,203 @@
+{
+  "record": {
+    "id": "c7c179f8-b584-45a4-9c5e-e62c75f38a12",
+    "timestamp": "2026-11-29T02:34:49.328264+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "Gemma 3",
+      "name": "gemma-3-27b-it",
+      "params_b": 27.43240664,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "google/gemma-3-27b-it",
+      "id": "gemma-3-27b",
+      "file": "sha256-3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45",
+      "sha256": "3eb75691d2db",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 16.555661472,
+      "bits_per_weight": 4.903745211932188
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 241.12667381654703,
+      "gen_tps": 25.395298655656216,
+      "ttft_ms": null,
+      "load_time_s": 1.805968792,
+      "peak_memory_gb": 19.869663232,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.07937733047422627,
+      "prompt_tps_mean": 241.10965370361794,
+      "prompt_tps_stdev": 0.05301757713840149,
+      "gen_tps_mean": 25.404596859999383,
+      "load_time_s_mean": 1.8048891113333334,
+      "load_time_s_stdev": 0.0020624070951006292,
+      "peak_memory_gb_mean": 19.869985450666668,
+      "peak_memory_gb_stdev": 0.0006157274903379916,
+      "peak_memory_gb_max": 19.870695424
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 2,
+    "artifact_revision": "3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private runner RSS",
+      "power": null,
+      "ollama_reported_residency_bytes": [
+        {
+          "size": 16748799589,
+          "size_vram": 16748799589
+        },
+        {
+          "size": 16748799589,
+          "size_vram": 16748799589
+        },
+        {
+          "size": 16748799589,
+          "size_vram": 16748799589
+        }
+      ]
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  "samples": [
+    {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "prompt_tps": 241.05021624487782,
+      "gen_tps": 25.330278132390678,
+      "load_time_s": 1.802511,
+      "ttft_ms": null,
+      "peak_memory_gb": 19.869663232,
+      "prompt_sha256": "3c3deca0a509c7c44c3db3c0aff569b59912cf00ef8b9af25649b7bc8adc6454",
+      "native": {
+        "done_reason": "length",
+        "total_duration": 23858650917,
+        "load_duration": 1802511000,
+        "prompt_eval_count": 4096,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 16992310000,
+        "eval_count": 128,
+        "eval_duration": 5053241000
+      },
+      "residency": {
+        "size": 16748799589,
+        "size_vram": 16748799589
+      }
+    },
+    {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "prompt_tps": 241.12667381654703,
+      "gen_tps": 25.48821379195126,
+      "load_time_s": 1.805968792,
+      "ttft_ms": null,
+      "peak_memory_gb": 19.870695424,
+      "prompt_sha256": "3c3deca0a509c7c44c3db3c0aff569b59912cf00ef8b9af25649b7bc8adc6454",
+      "native": {
+        "done_reason": "length",
+        "total_duration": 23829988959,
+        "load_duration": 1805968792,
+        "prompt_eval_count": 4096,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 16986921999,
+        "eval_count": 128,
+        "eval_duration": 5021929000
+      },
+      "residency": {
+        "size": 16748799589,
+        "size_vram": 16748799589
+      }
+    },
+    {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "prompt_tps": 241.15207104942894,
+      "gen_tps": 25.395298655656216,
+      "load_time_s": 1.806187542,
+      "ttft_ms": null,
+      "peak_memory_gb": 19.869597696,
+      "prompt_sha256": "3c3deca0a509c7c44c3db3c0aff569b59912cf00ef8b9af25649b7bc8adc6454",
+      "native": {
+        "done_reason": "length",
+        "total_duration": 23845409709,
+        "load_duration": 1806187542,
+        "prompt_eval_count": 4096,
+        "prompt_eval_cached_count": 0,
+        "prompt_eval_duration": 16985133000,
+        "eval_count": 128,
+        "eval_duration": 5040303000
+      },
+      "residency": {
+        "size": 16748799589,
+        "size_vram": 16748799589
+      }
+    }
+  ],
+  "warmup": {
+    "prompt_tokens": 4096,
+    "gen_tokens": 128,
+    "prompt_tps": 240.98950195365646,
+    "gen_tps": 25.176198972221016,
+    "load_time_s": 1.805630292,
+    "ttft_ms": null,
+    "peak_memory_gb": 19.870957568,
+    "prompt_sha256": "3c3deca0a509c7c44c3db3c0aff569b59912cf00ef8b9af25649b7bc8adc6454",
+    "native": {
+      "done_reason": "length",
+      "total_duration": 23900872042,
+      "load_duration": 1805630292,
+      "prompt_eval_count": 4096,
+      "prompt_eval_cached_count": 0,
+      "prompt_eval_duration": 16996591000,
+      "eval_count": 128,
+      "eval_duration": 5084167000
+    },
+    "residency": {
+      "size": 16748799589,
+      "size_vram": 16748799589
+    }
+  },
+  "weights": [
+    {
+      "file": "sha256-3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45",
+      "sha256": "3eb75691d2db8bb04109c517466bb10bc0e4f035227d1a46cbba2f1d8e6afa45",
+      "bytes": 16555661472
+    }
+  ],
+  "thermal": [
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  ]
+}
