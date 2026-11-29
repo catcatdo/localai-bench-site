@@ -1,5 +1,233 @@
 [
   {
+    "id": "0b69246b-057e-4f35-b8bb-37aaab514d30",
+    "timestamp": "2026-11-29T02:26:26.722737+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-30B-A3B",
+      "params_b": 30.532122624,
+      "active_params_b": 3.3,
+      "architecture": "moe",
+      "hf_repo": "Qwen/Qwen3-30B-A3B",
+      "id": "qwen3-30b-a3b",
+      "file": "Qwen3-30B-A3B-Q4_K_M.gguf",
+      "sha256": "0d003f6662fa",
+      "artifact_repo": "Qwen/Qwen3-30B-A3B-GGUF",
+      "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a"
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 18.556685824,
+      "bits_per_weight": 4.862206549481988
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 16512,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 814.079,
+      "gen_tps": 74.9229,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": 22.010773504,
+      "avg_power_w": null,
+      "gen_tps_stdev": 1.0994447371287022,
+      "prompt_tps_mean": 814.1073333333334,
+      "prompt_tps_stdev": 0.14854067905236057,
+      "gen_tps_mean": 74.6198,
+      "peak_memory_gb_mean": 22.010653354666665,
+      "peak_memory_gb_stdev": 0.0010700311669867972,
+      "peak_memory_gb_max": 22.01165824
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled llama-bench RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "f4160b4f-9b72-4be0-a163-6c26021506d1",
+    "timestamp": "2026-11-29T02:25:09.894028+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-30B-A3B",
+      "params_b": 30.532122624,
+      "active_params_b": 3.3,
+      "architecture": "moe",
+      "hf_repo": "Qwen/Qwen3-30B-A3B",
+      "id": "qwen3-30b-a3b",
+      "file": "Qwen3-30B-A3B-Q4_K_M.gguf",
+      "sha256": "0d003f6662fa",
+      "artifact_repo": "Qwen/Qwen3-30B-A3B-GGUF",
+      "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a"
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 18.556685824,
+      "bits_per_weight": 4.862206549481988
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1359.62,
+      "gen_tps": 109.107,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": 19.56864,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.6302785098668705,
+      "prompt_tps_mean": 1359.7633333333333,
+      "prompt_tps_stdev": 1.20142970386669,
+      "gen_tps_mean": 109.281,
+      "peak_memory_gb_mean": 19.568416085333332,
+      "peak_memory_gb_stdev": 0.000520777581165659,
+      "peak_memory_gb_max": 19.568787456
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled llama-bench RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "65345e2a-43ad-48b0-9086-1e0eabc52dfc",
+    "timestamp": "2026-11-29T02:18:29.904442+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-30B-A3B",
+      "params_b": 30.532122624,
+      "active_params_b": 3.3,
+      "architecture": "moe",
+      "hf_repo": "Qwen/Qwen3-30B-A3B",
+      "id": "qwen3-30b-a3b",
+      "file": "Qwen3-30B-A3B-Q4_K_M.gguf",
+      "sha256": "0d003f6662fa",
+      "artifact_repo": "Qwen/Qwen3-30B-A3B-GGUF",
+      "revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a"
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 18.556685824,
+      "bits_per_weight": 4.862206549481988
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 1615.81,
+      "gen_tps": 134.447,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": 18.852052992,
+      "avg_power_w": null,
+      "gen_tps_stdev": 1.5213997940493287,
+      "prompt_tps_mean": 1611.49,
+      "prompt_tps_stdev": 8.515826442571457,
+      "gen_tps_mean": 133.85366666666667,
+      "peak_memory_gb_mean": 18.852162218666667,
+      "peak_memory_gb_stdev": 0.0015102931993867294,
+      "peak_memory_gb_max": 18.85372416
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "e4d4bafdfb96a411a163846265362aceb0b9c63a",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled llama-bench RSS",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
     "id": "28909201-3464-4cbb-9a78-e58f6daa1a0d",
     "timestamp": "2026-11-29T02:16:27.897401+00:00",
     "device": {
