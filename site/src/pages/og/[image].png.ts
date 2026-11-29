@@ -3,6 +3,17 @@ import sharp from 'sharp';
 import {combinations,devices,models} from '../../lib/catalog';
 export function getStaticPaths(){
  const items=[['home','Local AI Bench','Local LLM benchmarks and hardware calculator'],
+  ['calculator','Local LLM calculator','Select a model, device, quantization and context window'],
+  ['models','Language models','Model specifications, weight formats and observed performance'],
+  ['devices','Local AI hardware','Apple silicon, NVIDIA and AMD hardware configurations'],
+  ['data','Benchmark data','All recorded attempts, including repeat runs and failures'],
+  ['methodology','Measurement methodology','Reproduce the on-device benchmarks and inspect the raw samples'],
+  ['about','About Local AI Bench','First-party measurements for local language models'],
+  ['contact','Contact Local AI Bench','Report a correction or a reproducible benchmark issue'],
+  ['privacy','Privacy policy','How Local AI Bench handles visitor data'],
+  ['compare-m4-max-vs-m3-ultra-for-llm','M4 Max vs M3 Ultra','Memory capacity, bandwidth and local model fit'],
+  ['guides-best-mac-for-local-llm','Choosing a Mac for local LLMs','Compare memory, model size and measured performance'],
+  ['404','Page unavailable','Local AI Bench'],
   ['runtime-comparison','MLX vs llama.cpp vs Ollama','M4 Max 64 GB · measured runtime comparison'],
   ['largest-mac','Largest measured 64 GB Mac model','M4 Max · completed inference trials'],
   ...models.map(m=>['model-'+m.slug,m.name,m.family+' · '+m.params_b+'B parameters']),

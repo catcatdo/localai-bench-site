@@ -133,7 +133,8 @@ def hardware():
 
 
 def oom_error(message):
-    return bool(re.search(r'out of (?:device |gpu |system |host )?memory|cannot allocate memory|'
-                          r'failed to allocate (?:buffer|memory)|insufficient (?:system )?memory|'
+    return bool(re.search(r'out of (?:device |gpu |system |host )?memory|cannot allocate memory|not enough memory|'
+                          r'failed to allocate (?:[\w-]+ ){0,3}(?:buffer|memory)|'
+                          r'failed to allocate [\d,.]+\s*(?:[kmgt]i?b|bytes)\b|insufficient (?:system )?memory|'
                           r'requires more system memory|kIOGPUCommandBufferCallbackErrorOutOfMemory|'
                           r'Metal::malloc.*allocation|std::bad_alloc', message, re.I))

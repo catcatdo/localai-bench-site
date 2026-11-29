@@ -1,6 +1,7 @@
 """Check the rendered public site, its internal links and per-page search metadata."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from hashlib import sha256
 from html.parser import HTMLParser
 import json
@@ -65,6 +66,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--origin", default="https://lilhwang.com/")
     parser.add_argument("--deployment", help="Fetch from one immutable Pages deployment while checking production canonicals")
+    parser.add_argument("--output", type=Path, help="Save the audit summary as JSON")
     parser.add_argument("--dist", type=Path, default=Path(__file__).resolve().parents[1] / "site/dist")
     args = parser.parse_args()
     origin = args.origin.rstrip("/") + "/"
@@ -101,10 +103,10 @@ def main():
             if "/can-i-run/" in url:
                 if not {"FAQPage", "Dataset"} <= types(page.schemas):
                     issues.append(f"Missing pair structured data: {url}")
-                if page.og:
-                    images[url] = urljoin(url, page.og)
-                else:
-                    issues.append(f"Missing pair OG image: {url}")
+            if page.og:
+                images[url] = urljoin(url, page.og)
+            else:
+                issues.append(f"Missing OG image: {url}")
             for href in page.links:
                 target = urldefrag(urljoin(url, href))[0]
                 target_path = urlsplit(target)
@@ -119,18 +121,25 @@ def main():
             except OSError as exc:
                 return f"{target}: {exc}"
         issues.extend(error for error in pool.map(check_resource, targets) if error)
-        digests = list(pool.map(lambda u: sha256(fetch(u)).hexdigest(), images.values()))
-        if len(set(digests)) != len(images):
-            issues.append("Some combination pages use identical OG images")
+        digests = dict(zip(images, pool.map(lambda u: sha256(fetch(u)).hexdigest(), images.values())))
+        pair_digests = [digest for url, digest in digests.items() if "/can-i-run/" in url]
+        if len(set(digests.values())) != len(images):
+            issues.append("Some pages use identical OG images")
     attempts = json.loads(fetch(urljoin(origin, "data/attempts.json")))
     data_rows = pages[urljoin(origin, "data/")].rows
     if data_rows < len(attempts):
         issues.append(f"Only {data_rows} HTML data rows for {len(attempts)} published attempts")
     if fetch(urljoin(origin, "ads.txt")):
         issues.append("ads.txt contains data")
-    print(json.dumps(dict(html_pages=len(pages), sitemap_urls=len(sitemap), extra_internal_resources=len(targets),
-                          pair_pages=len(images), distinct_pair_images=len(set(digests)), attempts=len(attempts),
-                          server_rendered_data_rows=data_rows, issues=issues), indent=2))
+    report = dict(checked_at=datetime.now(timezone.utc).isoformat(), origin=origin,
+                  deployment=args.deployment or origin, html_pages=len(pages), sitemap_urls=len(sitemap),
+                  extra_internal_resources=len(targets), distinct_page_images=len(set(digests.values())),
+                  pair_pages=len(pair_digests), distinct_pair_images=len(set(pair_digests)),
+                  attempts=len(attempts), server_rendered_data_rows=data_rows, issues=issues)
+    formatted = json.dumps(report, indent=2)
+    print(formatted)
+    if args.output:
+        args.output.write_text(formatted + "\n")
     return int(bool(issues))
 
 

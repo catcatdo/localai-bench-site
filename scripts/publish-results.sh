@@ -24,9 +24,6 @@ if git diff --quiet -- data/benchmarks.json data/attempts.json results/results.j
     exit 0
 fi
 npm --prefix site run build
-if [ -f deliverables/refresh_drafts.py ]; then
-    .venv/bin/python deliverables/refresh_drafts.py || echo "Local draft refresh pending." >&2
-fi
 git add -- data/benchmarks.json data/attempts.json results/results.jsonl results/raw/
 if ! git diff --cached --quiet -- data/benchmarks.json data/attempts.json results/results.jsonl results/raw/; then
     git commit --only -m 'Publish verified Mac Studio benchmark results' -- data/benchmarks.json data/attempts.json results/results.jsonl results/raw/

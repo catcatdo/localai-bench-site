@@ -140,6 +140,8 @@ def main():
     parser.add_argument("--max-weight-gb", type=float, help="Select variants at or below this download size")
     parser.add_argument("--limit", type=int, help="Maximum number of model variants selected")
     parser.add_argument("--campaign", help="Resume only trials recorded in this named campaign")
+    parser.add_argument("--context-policy", choices=("shared", "legacy"), default="shared",
+                        help="Shared reserves input plus output tokens; legacy reproduces the original MLX/Ollama windows")
     parser.add_argument("--catalog-order", action="store_true", help="Use the supplied variant order")
     parser.add_argument("--wait-lock", action="store_true", help="Wait for the current benchmark to finish")
     parser.add_argument("--stop-at-hour", type=int, choices=range(24),
@@ -212,7 +214,7 @@ def main():
                 logging.info("Skipping unsupported context for %s (%s)", m["name"], p)
                 continue
             context = max(8192, 2 ** (p + 127).bit_length())
-            if name == "llama.cpp" or args.campaign == "phase2":
+            if name == "llama.cpp" or args.context_policy == "shared":
                 context = p + 128
             test = dict(prompt_tokens=p, gen_tokens=128, context_size=context, repeats=3, batch=1)
             model = {k: m.get(k) for k in ("family", "name", "params_b", "active_params_b", "architecture", "hf_repo")}
