@@ -98,6 +98,13 @@ def sample(artifact, test):
                 "load_time_s": r["load_duration"] / 1e9, "ttft_ms": None,
                 "peak_memory_gb": monitor.peak / 1e9 or None, "prompt_sha256": sha256(prompt.encode()).hexdigest(), "native":
                 {k: v for k, v in r.items() if k.endswith(("_duration", "_count", "_reason"))}}
+        # Capture the private runner's placement after timing, before unloading.
+        try:
+            loaded = request(OLLAMA_URL + "/api/ps", timeout=5)["models"]
+            if len(loaded) == 1:
+                sample_result["residency"] = {k: loaded[0].get(k) for k in ("size", "size_vram")}
+        except (OSError, RuntimeError, KeyError):
+            pass
     except BaseException:
         # Preserve the generation diagnostic if the runner also fails to unload.
         try:

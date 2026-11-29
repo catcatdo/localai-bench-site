@@ -111,6 +111,12 @@ def measure(backend, record, artifact, power):
                     raise ValueError(f"Observed {sample[field]} {field}, requested {record['test'][field]}")
             time.sleep(10)
         record["results"].update(aggregate(samples))
+        residency = [s["residency"] for s in samples if s.get("residency")]
+        if residency:
+            record["measurement"]["ollama_reported_residency_bytes"] = residency
+            if any(isinstance(r.get("size_vram"), int) and isinstance(r.get("size"), int)
+                   and r["size_vram"] < r["size"] for r in residency):
+                record["notes"] += " Ollama reported partial GPU residency."
         record["status"] = "ok"
     except Exception as exc:
         record["status"] = "oom" if oom_error(str(exc)) else "error"
