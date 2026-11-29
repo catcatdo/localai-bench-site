@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'preact/hooks';
-import {assess,availableQuants,backends,date,hrefFor,initial,num,scenarios,type Backend,type Catalog,type Selection} from '../lib/engine';
+import {assess,availableQuants,backends,date,initial,num,scenariosFor,type Backend,type Catalog,type Selection} from '../lib/engine';
 import Field from './Field';
 const choices=(items:string[])=>items.map(value=>({label:value,value}));
 function valid(c:Catalog,input:Selection):Selection {
@@ -8,8 +8,10 @@ function valid(c:Catalog,input:Selection):Selection {
  const bs=backends.filter(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length);
  const backend=bs.includes(input.backend)?input.backend:bs[0]||'llama.cpp';
  const quants=availableQuants(m,backend,c.runs);
- const scenario=scenarios.find(v=>v.prompt===Number(input.prompt)&&v.context===Number(input.context))||scenarios[0];
- return {device:d.id,model:m.slug,backend,quant:quants.includes(input.quant)?input.quant:quants[0]||'',...scenario};
+ const quant=quants.includes(input.quant)?input.quant:quants[0]||'';
+ const scenarios=scenariosFor(backend,c.runs,m,d,quant);
+ const scenario=scenarios.find(v=>v.prompt===Number(input.prompt)&&v.context===Number(input.context))||scenarios.find(v=>v.prompt===Number(input.prompt))||scenarios[0];
+ return {device:d.id,model:m.slug,backend,quant,...scenario};
 }
 export default function Calculator({catalog:c}:{catalog:Catalog}){
  const [s,set]=useState<Selection>(()=>valid(c,initial(c)));
@@ -33,6 +35,7 @@ export default function Calculator({catalog:c}:{catalog:Catalog}){
  const deviceClass=(d:{chip:string;platform:string})=>d.platform+'/'+d.chip;
  const chips=[...new Map(c.devices.map(v=>[deviceClass(v),v])).values()];
  const bs=backends.filter(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length);
+ const scenarios=scenariosFor(s.backend,c.runs,m,d,s.quant);
  const measured=run?.status==='ok'||run?.status==='oom';
  const speedMeasured=run?.status==='ok' && run.results.gen_tps!=null;
  const memoryMeasured=run?.status==='ok'&&run.results.peak_memory_gb!=null;
@@ -51,7 +54,7 @@ export default function Calculator({catalog:c}:{catalog:Catalog}){
    <Field id="memory" label={d.platform==='apple'?'Unified memory':'Video memory'} value={d.id} options={c.devices.filter(v=>deviceClass(v)===deviceClass(d)).map(v=>({value:v.id,label:v.memory_gb+' GB · '+v.name}))} change={v=>change({device:v})}/>
    <Field id="runtime" label="Backend" value={s.backend} options={bs.length?choices(bs):[{value:'llama.cpp',label:'No cataloged runtime'}]} change={v=>change({backend:v as Backend})}/>
    <Field id="quant" label="Quantization" value={s.quant} options={s.quant?choices(availableQuants(m,s.backend,c.runs)):[{value:'',label:'No artifact listed'}]} change={v=>change({quant:v})}/>
-   <Field id="context" label="Prompt / context window" value={String(s.prompt)} options={scenarios.map(v=>({value:String(v.prompt),label:num(v.prompt,0)+' / '+num(v.context,0)+' tokens'}))} change={v=>change(scenarios.find(p=>p.prompt===Number(v))!)}/>
+   <Field id="context" label="Prompt / context window" value={s.prompt+'/'+s.context} options={scenarios.map(v=>({value:v.prompt+'/'+v.context,label:num(v.prompt,0)+' / '+num(v.context,0)+' tokens'}))} change={v=>change(scenarios.find(p=>p.prompt+'/'+p.context===v)!)}/>
   </div></div>
   <div class="display-pane" aria-live="polite" aria-atomic="true">
    <div class="readout-top"><span class="kicker">Configuration result</span><span class={'badge '+(measured?'measured':'estimated')}>{measured?'Measured':'Estimated'}</span></div>

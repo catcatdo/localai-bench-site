@@ -18,7 +18,7 @@ from pathlib import Path
 import yaml
 
 from backends.common import Busy, CACHE, ROOT, checkpoint, hardware, oom_error, thermal
-from export import atomic, export, key
+from export import atomic, export, journal_lock, key
 
 RESULTS = ROOT / "results"
 METRICS = ("prompt_tps", "gen_tps", "ttft_ms", "load_time_s", "peak_memory_gb", "avg_power_w")
@@ -26,14 +26,16 @@ PROTOCOL = 1
 cutoff = None
 
 
-def idle():
+def idle(stop_if_late=True):
     while True:
-        if cutoff and datetime.now().astimezone() >= cutoff:
+        if stop_if_late and cutoff and datetime.now().astimezone() >= cutoff:
             raise SystemExit(75)
         try:
             checkpoint()
             return
         except Busy as exc:
+            if cutoff and datetime.now().astimezone() >= cutoff:
+                raise SystemExit(75)
             logging.info("Paused: %s", exc)
             time.sleep(15)
 
@@ -42,7 +44,8 @@ def reconcile():
     """A durable raw record can reconstruct the journal after any interruption."""
     raw = [json.loads(p.read_text())["record"] for p in (RESULTS / "raw").glob("*.json")]
     raw.sort(key=lambda x: x["timestamp"])
-    atomic(RESULTS / "results.jsonl", "".join(json.dumps(r) + "\n" for r in raw))
+    with journal_lock():
+        atomic(RESULTS / "results.jsonl", "".join(json.dumps(r) + "\n" for r in raw))
     return raw
 
 
@@ -50,7 +53,7 @@ def persist(record, samples, warmup, artifact, thermal_state):
     raw = {"record": record, "samples": samples, "warmup": warmup,
            "weights": artifact["weights"], "thermal": thermal_state}
     atomic(RESULTS / "raw" / f"{record['id']}.json", json.dumps(raw, indent=2, allow_nan=False) + "\n")
-    with (RESULTS / "results.jsonl").open("a") as handle:
+    with journal_lock(), (RESULTS / "results.jsonl").open("a") as handle:
         handle.write(json.dumps(record, allow_nan=False) + "\n")
         handle.flush()
         os.fsync(handle.fileno())
@@ -62,7 +65,7 @@ def measure(backend, record, artifact, power):
     thermal_state = [thermal()]
     try:
         for index in range(record["test"]["repeats"] + 1):
-            idle()
+            idle(stop_if_late=False)
             logging.info("%s %s %s / %d tokens: %s", record["model"]["id"], record["quant"]["name"],
                          record["backend"]["name"], record["test"]["prompt_tokens"],
                          "warm-up" if index == 0 else f"sample {index}")

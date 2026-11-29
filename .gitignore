@@ -4,6 +4,7 @@ __pycache__/
 .DS_Store
 results/bench.log
 results/.lock
+results/.journal.lock
 results/*.tmp
 .env*
 !.env.example

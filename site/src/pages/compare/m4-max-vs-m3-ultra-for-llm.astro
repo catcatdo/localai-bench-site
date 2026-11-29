@@ -1,5 +1,5 @@
 ---
-import Layout from '../../components/Layout.astro';import {devices,rig,models,catalog} from '../../lib/catalog';import {initial,assess,num,hrefFor} from '../../lib/engine';
+import Layout from '../../components/Layout.astro';import {devices,rig,models,catalog} from '../../lib/catalog';import {initial,assess,hrefFor} from '../../lib/engine';
 const ultra=devices.find(d=>d.id==='m3-ultra-96gb')!;const ds=[rig,ultra];
 const ms=['qwen3-32b','llama-3-3-70b','gpt-oss-120b'].map(s=>models.find(m=>m.slug===s)).filter(m=>!!m);
 const faq:[string,string][]=[['Which configuration has more memory?',ultra.name+' adds '+(ultra.memory_gb-rig.memory_gb)+' GB of unified memory over '+rig.name+'.'],['Does higher memory bandwidth guarantee faster decoding?','Bandwidth sets a theoretical upper bound. Kernel implementation, quantization and the number of active parameters determine how much bandwidth a runtime can use.'],['How should I compare test rows?','Match the exact model, encoding, backend, generated length and prompt conditions. A speed result from a different chip or context remains a separate observation.']];

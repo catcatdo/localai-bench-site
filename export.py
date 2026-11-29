@@ -1,5 +1,7 @@
 """Export the latest completed measurement for each comparable workload."""
 import json
+import fcntl
+from contextlib import contextmanager
 from copy import deepcopy
 import os
 from pathlib import Path
@@ -19,6 +21,13 @@ def atomic(path, content):
     temp.replace(path)
 
 
+@contextmanager
+def journal_lock():
+    with (ROOT / "results/.journal.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def normalized(record, catalog):
     """Attach the current sourced metadata while preserving the immutable timing evidence."""
     row = deepcopy(record)
@@ -34,6 +43,11 @@ def normalized(record, catalog):
 
 
 def export():
+    with journal_lock():
+        return export_locked()
+
+
+def export_locked():
     latest = {}
     model_file = ROOT / "data/models.json"
     catalog = {m["slug"]: m for m in json.loads(model_file.read_text())} if model_file.exists() else {}

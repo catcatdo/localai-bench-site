@@ -1,6 +1,6 @@
 ---
 import Layout from '../../components/Layout.astro';import Affiliate from '../../components/Affiliate.astro';
-import {catalog,rig,models,devices} from '../../lib/catalog';import {assess,initial,num,hrefFor} from '../../lib/engine';
+import {catalog,rig,models} from '../../lib/catalog';import {assess,initial,num,hrefFor} from '../../lib/engine';
 const m=models.find(m=>m.slug==='qwen3-32b')||models[0];const s=initial(catalog,m,rig),a=assess(catalog,s);
 const faq:[string,string][]=[['Should I prioritize memory or memory bandwidth?','First find a configuration that holds the weights, cache and runtime buffers for the context you use. Bandwidth becomes a useful comparison once the workload fits.'],['Which Mac is the test machine?',rig.name+' is the first test configuration. Its device page lists recorded runs and the source specifications for the chip.'],['What changes for mixture-of-experts models?','The full set of experts contributes to resident weight memory. The smaller active parameter count per token can change decode performance.']];
 ---

@@ -1,6 +1,6 @@
 ---
 import Layout from '../../components/Layout.astro';import RunTable from '../../components/RunTable.astro';
-import {models,devices,latest,rig,catalog,combinations,linkPair} from '../../lib/catalog';
+import {models,latest,rig,catalog,combinations,linkPair} from '../../lib/catalog';
 import {availableQuants,footprints,initial,assess,hrefFor,num,matchesModel,backends} from '../../lib/engine';
 export function getStaticPaths(){return models.map(m=>({params:{slug:m.slug},props:{m}}))}
 const {m}=Astro.props;const rows=latest.filter(r=>matchesModel(r,m));const pairs=combinations.filter(p=>p.m.slug===m.slug);

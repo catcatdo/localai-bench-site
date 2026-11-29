@@ -1,6 +1,6 @@
 ---
 import Layout from '../../components/Layout.astro';import DataTable from '../../components/DataTable';import Ads from '../../components/Ads.astro';
-import {runs,repo} from '../../lib/catalog';
+import {runs} from '../../lib/catalog';
 const desc='Download the first-party local LLM benchmark dataset or filter runs by model, GPU, runtime, prompt length and outcome.';
 const url=new URL('/data/benchmarks.json',Astro.site).href;
 const schema={'@context':'https://schema.org','@type':'Dataset',name:'Local AI Bench observations',description:desc,url:new URL('/data/',Astro.site).href,creator:{'@type':'Organization',name:'Local AI Bench'},measurementTechnique:'On-device, single-stream inference benchmark',variableMeasured:['Generation throughput','Prompt processing throughput','Peak memory'],distribution:{'@type':'DataDownload',encodingFormat:'application/json',contentUrl:url}};

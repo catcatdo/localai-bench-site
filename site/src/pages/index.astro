@@ -10,7 +10,7 @@ const faq:[string,string][]=[
  ['What does an empty speed readout mean?','The configuration needs a matching measurement or sufficient calibration data from the same device and runtime.'],
 ];
 ---
-<Layout title="Local LLM Hardware Benchmarks & Fit Calculator" desc="Check whether your local LLM fits. Explore first-party on-device benchmarks, model memory estimates and decode speed by hardware, quantization and context." faq={faq} home>
+<Layout title="Local LLM Hardware Benchmarks & Fit Calculator" desc="Check whether your local LLM fits. Explore first-party on-device benchmarks, model memory estimates and decode speed by hardware, quantization and context." faq={faq}>
 <div class="hero"><div><div class="kicker"><span class="hero-mark"></span>Local LLM calculator</div><h1>Will it run locally?</h1></div><p>Check memory fit and generation speed for your model, runtime and hardware. Start with the test rig or choose your own configuration.</p></div>
 <Calculator catalog={catalog} client:load/>
 <section class="block"><div class="section-head"><div><h2>Latest measurements</h2><p>First-party runs from the benchmark log.</p></div><a href="/data/">View all data</a></div><RunTable rows={latest.slice(0,5)}/></section>

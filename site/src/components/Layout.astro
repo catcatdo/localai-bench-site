@@ -4,8 +4,8 @@ import '@fontsource/barlow-condensed/latin-700.css';
 import '../styles/global.css';
 import Faq from './Faq.astro';
 import Ads from './Ads.astro';
-interface Props {title:string;desc:string;trail?:[string,string][];faq?:[string,string][];og?:string;schema?:object;home?:boolean}
-const {title,desc,trail=[],faq=[],og='home',schema,home=false}=Astro.props;
+interface Props {title:string;desc:string;trail?:[string,string][];faq?:[string,string][];og?:string;schema?:object}
+const {title,desc,trail=[],faq=[],og='home',schema}=Astro.props;
 const absolute=(path:string)=>new URL(path,Astro.site).href;
 const canonical=absolute(Astro.url.pathname);
 const bread:[string,string][]=[['Home','/'],...trail];

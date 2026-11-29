@@ -1,6 +1,5 @@
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
 import {matchesDevice,matchesModel,type Catalog,type Model,type Device,type Run} from './engine';
 const directory=path.resolve(process.env.BENCH_DATA_DIR || '../data');
 const read=(name:string)=>JSON.parse(readFileSync(path.join(directory,name+'.json'),'utf8'));

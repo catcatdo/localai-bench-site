@@ -1,7 +1,7 @@
 ---
 import Layout from '../../components/Layout.astro';import RunTable from '../../components/RunTable.astro';import Affiliate from '../../components/Affiliate.astro';
 import {combinations,catalog,linkPair,latest} from '../../lib/catalog';
-import {initial,assess,num,hrefFor,matchesDevice,matchesModel,footprints,scenarios} from '../../lib/engine';
+import {initial,assess,num,hrefFor,matchesDevice,matchesModel,footprints} from '../../lib/engine';
 export function getStaticPaths(){return combinations.map(({m,d})=>({params:{pair:m.slug+'-on-'+d.id},props:{m,d}}))}
 const {m,d}=Astro.props;const s=initial(catalog,m,d);const a=assess(catalog,s);const rows=latest.filter(r=>matchesDevice(r,d)&&matchesModel(r,m));
 const measured=a.run?.status==='ok'||a.run?.status==='oom';

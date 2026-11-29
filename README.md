@@ -1,6 +1,6 @@
 # Local AI Bench
 
-An English hardware reference for running language models locally. Every **Measured** result is backed by three recorded runs on identified hardware. **Estimated** figures use published architecture or device specifications and an explicit model of memory or speed. Browse the [public repository](https://github.com/catcatdo/localai-bench-site).
+An English hardware reference for running language models locally. Every **Measured** result is backed by three recorded runs on identified hardware. **Estimated** figures use published architecture or device specifications and an explicit model of memory or speed. Visit [Local AI Bench](https://lilhwang.com/) or browse the [public repository](https://github.com/catcatdo/localai-bench-site).
 
 ## Run on Apple silicon
 
@@ -24,6 +24,8 @@ python scripts/validate.py --gate
 ```
 
 Choose `--prompts 512` for a short pass or `--only qwen3-0-6b --backends ollama` for a single model. The default tests 512, 4,096 and 16,384 input tokens, each with 128 output tokens and one sequence. Use `--cleanup` to reclaim only the selected variant's project-local weights after its workloads finish. The default retains weights. The 10 GB disk reserve, model context limit, and host capacity preflights can defer a selection. A preflight skip is logged and never published as an observed OOM. Supply `--power` only with authorization for `sudo -n powermetrics`; CPU and GPU samples are summed in watts, and unavailable values stay null.
+
+On the first test host, a macOS user LaunchAgent starts the catalog run at 22:00 local time. It finishes the workload in progress at the 07:00 cutoff and resumes outstanding combinations during the next window. It releases project-owned weights after each variant, validates the journal, builds the site and pushes new data to the production repository. Once the catalog finishes, the campaign marker prevents repeating it without a catalog change. The Mac must be awake and the user session logged in when the job can run. Check `results/campaign.log` and `results/bench.log` for progress.
 
 ## Measurement protocol
 

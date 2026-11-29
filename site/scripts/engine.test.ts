@@ -22,3 +22,12 @@ test('calibration requires independent measurements in the requested stratum',()
  assert.ok(speedRange({...c,runs:[r,...extra]},m,d,s,4.5));
  assert.equal(speedRange({...c,runs:[r,...extra]},m,d,{...s,prompt:4096},4.5),null);
 });
+test('llama.cpp defaults and custom observed working contexts are selectable',async()=>{
+ const {initial,scenariosFor}=await import('../src/lib/engine.ts');
+ const other:Run={...r,backend:{name:'llama.cpp',version:'test'},test:{...r.test,context_size:768}};
+ const result=initial({...c,runs:[other]},m,d);
+ assert.equal(result.context,768);
+ assert.deepEqual(scenariosFor('llama.cpp',[other],m,d,'4bit'),[
+  {prompt:512,context:640},{prompt:512,context:768},{prompt:4096,context:4224},{prompt:16384,context:16512}]);
+ assert.deepEqual(scenariosFor('mlx',[],m,d,'4bit')[0],{prompt:512,context:8192});
+});

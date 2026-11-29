@@ -20,9 +20,15 @@ export interface Run {
 export interface Selection { model:string; device:string; backend:Backend; quant:string; prompt:number; context:number }
 export interface Catalog {models:Model[];devices:Device[];runs:Run[]}
 export const backends:Backend[]=['ollama','llama.cpp','mlx'];
-export const scenarios = [
+const standardScenarios = [
   {prompt:512,context:8192}, {prompt:4096,context:8192}, {prompt:16384,context:32768},
 ];
+export function scenariosFor(backend:Backend, rows:Run[], model:Model, device:Device, quant:string) {
+  const defaults=standardScenarios.map(({prompt,context})=>({prompt,context:backend==='llama.cpp'?prompt+128:context}));
+  const found=rows.filter(r=>r.backend.name===backend&&matchesModel(r,model)&&matchesDevice(r,device)&&r.quant.name===quant&&
+    r.test.gen_tokens===128&&r.test.batch===1).map(r=>({prompt:r.test.prompt_tokens,context:r.test.context_size}));
+  return [...new Map([...defaults,...found].map(p=>[p.prompt+'/'+p.context,p])).values()].sort((a,b)=>a.prompt-b.prompt||a.context-b.context);
+}
 export const approxBpw:Record<string,number>={Q2_K:3.35,Q3_K_S:3.5,Q3_K_M:3.9,Q4_K_M:4.85,Q5_K_M:5.7,Q8_0:8.5,'4bit':4.5,'8bit':8.5,MXFP4:4.25};
 const positive=(n:number|null|undefined):n is number=> typeof n==='number' && Number.isFinite(n) && n>0;
 export function matchesModel(r:Run,m:Model) { return (r.model.id || r.model.slug) ? (r.model.id || r.model.slug)===m.slug : r.model.name===m.name }
@@ -45,7 +51,7 @@ export function footprints(m:Model,quant:string,ctx:number,bpw=approxBpw[quant])
   return {weight,cache,overhead,total:weight+cache+overhead};
 }
 // Fit a bandwidth-throughput coefficient through the origin for the same device,
-// runtime, architecture and prompt regime. Residual quartiles bound the estimate.
+// runtime, architecture and prompt regime. Observed residual extremes bound the estimate.
 export function speedRange(c:Catalog,m:Model,d:Device,s:Selection,bpw:number) {
   if(!positive(d.bandwidth_gbs)||!positive(bpw))return null;
   const bandwidth=d.bandwidth_gbs;
@@ -82,11 +88,11 @@ export function assess(c:Catalog,s:Selection) {
 }
 export function initial(c:Catalog,model?:Model,device?:Device):Selection {
   const d=device||c.devices.find(v=>v.id==='m4-max-64gb')||c.devices[0];
-  const rows=c.runs.filter(r=>r.status==='ok'&&matchesDevice(r,d)&&(!model||matchesModel(r,model))&&r.test.gen_tokens===128&&r.test.batch===1&&scenarios.some(v=>v.prompt===r.test.prompt_tokens&&v.context===r.test.context_size)).sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
+  const rows=c.runs.filter(r=>r.status!=='error'&&matchesDevice(r,d)&&(!model||matchesModel(r,model))&&r.test.gen_tokens===128&&r.test.batch===1).sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
   const run=rows.find(r=>c.models.some(m=>matchesModel(r,m)));
   const m=model||(run&&c.models.find(v=>matchesModel(run,v)))||c.models.find(v=>v.slug==='qwen3-32b')||c.models[0];
   const b=run?.backend.name as Backend ||backends.find(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length)||'llama.cpp';
-  return {device:d.id,model:m.slug,backend:b,quant:run?.quant.name||availableQuants(m,b,c.runs)[0]||'Q4_K_M',prompt:run?.test.prompt_tokens||512,context:run?.test.context_size||8192};
+  return {device:d.id,model:m.slug,backend:b,quant:run?.quant.name||availableQuants(m,b,c.runs)[0]||'Q4_K_M',prompt:run?.test.prompt_tokens||512,context:run?.test.context_size||(b==='llama.cpp'?640:8192)};
 }
 export const num=(n:number|null|undefined,digits=1)=>Number.isFinite(n)?Number(n).toLocaleString('en-US',{maximumFractionDigits:digits,minimumFractionDigits:digits}):'—';
 export const date=(s:string)=>s.slice(0,10);
