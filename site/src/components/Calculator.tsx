@@ -1,6 +1,7 @@
 import {useEffect,useState} from 'preact/hooks';
 import {assess,availableQuants,backends,date,num,scenariosFor,windowCohort,type Backend,type Catalog,type Selection} from '../lib/engine';
 import Field from './Field';
+import DecodeVariation from './DecodeVariation';
 const choices=(items:string[])=>items.map(value=>({label:value,value}));
 function valid(c:Catalog,input:Selection):Selection {
  const d=c.devices.find(v=>v.id===input.device)||c.devices[0];
@@ -94,10 +95,11 @@ export default function Calculator({catalogUrl,defaultSelection,defaultResult}:C
    {memory&&<div class="meter"><div class="meter-label"><span>Estimated allocation</span><strong>{num(memory.total)} GB</strong></div><div class="segments" aria-hidden="true">{bars}</div><div class="ticks"><span>0 GB</span><span>{num(d.memory_gb,0)} GB installed</span></div></div>}
    {m.attention_note&&<p class="readout-note">{m.attention_note}</p>}
    <div class="display-metrics">
-    <div><small>Decode speed</small><strong>{speedMeasured?num(run!.results.gen_tps):speed?num(speed.low,0)+'–'+num(speed.high,0):'—'}{(speedMeasured||speed)&&<em> tok/s</em>}</strong><span>{speedMeasured?'Measured':speed?'Estimated · '+speed.count+' calibration points':'Awaiting calibration'}</span></div>
+    <div><small>Decode speed</small><strong>{speedMeasured?num(run!.results.gen_tps):speed?num(speed.low,0)+'–'+num(speed.high,0):'—'}{(speedMeasured||speed)&&<em> tok/s</em>}</strong><span>{speedMeasured?'Measured':speed?'Estimated · '+speed.count+' calibration points':'Awaiting calibration'}</span>{run&&<DecodeVariation run={run}/>}</div>
     <div><small>{memoryMeasured?'Peak memory':'GPU memory budget'}</small><strong>{memoryMeasured?num(run!.results.peak_memory_gb):budgetLow===budgetHigh?num(budgetHigh,0):num(budgetLow,1)+'–'+num(budgetHigh,1)}<em> GB</em></strong><span>{memoryMeasured?'Measured':d.platform==='apple'?'Estimated · 65–75% of RAM':'Rated VRAM'}</span></div>
    </div>
    <p class="readout-note">{run?'Tested '+date(run.timestamp)+' UTC · '+run.backend.name+' '+run.backend.version+(run.status==='error'?' · Run error; memory shown is estimated.':''):d.platform==='apple'?'The GPU shares memory with macOS. Its available budget varies by system.':'This fit estimate assumes full GPU residency on a single accelerator.'}</p>
+   {s.model==='gpt-oss-120b'&&d.id==='m4-max-64gb'&&<a class="gpu-limit-link" href="/can-i-run/gpt-oss-120b-on-m4-max-64gb/#gpu-wired-limits">Compare GPU wired limits on this Mac</a>}
   </div>
  </section>;
 }

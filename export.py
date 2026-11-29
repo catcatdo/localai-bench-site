@@ -11,9 +11,11 @@ ROOT = Path(__file__).resolve().parent
 
 
 def key(r):
+    measurement = r.get("measurement", {})
     return (r["device"]["id"], r["device"]["gpu_cores"], r["backend"]["name"], r["model"]["id"],
             r["quant"]["name"], *(r["test"][f] for f in
-            ("prompt_tokens", "gen_tokens", "context_size", "batch", "repeats")))
+            ("prompt_tokens", "gen_tokens", "context_size", "batch", "repeats")),
+            measurement.get("gpu_memory_profile"), measurement.get("wired_limit_mb"))
 
 
 def atomic(path, content):
@@ -29,7 +31,7 @@ def journal_lock():
         yield
 
 
-def aggregate(samples):
+def aggregate(samples, *, with_range=False):
     metrics = {}
     for field in ("prompt_tps", "gen_tps", "ttft_ms", "load_time_s", "peak_memory_gb", "avg_power_w"):
         values = [sample.get(field) for sample in samples]
@@ -37,6 +39,12 @@ def aggregate(samples):
             metrics[field] = statistics.median(values)
             metrics[field + "_mean"] = statistics.mean(values)
             metrics[field + "_stdev"] = statistics.stdev(values)
+            if with_range:
+                low, high, center = min(values), max(values), metrics[field]
+                metrics[field + "_min"] = low
+                metrics[field + "_max"] = high
+                metrics[field + "_variation_pct"] = (100 * max(high-center, center-low) / center
+                                                      if center > 0 else None)
             if field == "peak_memory_gb":
                 metrics[field + "_max"] = max(values)
     return metrics

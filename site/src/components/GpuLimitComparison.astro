@@ -1,0 +1,65 @@
+---
+import {backends, date, num, type GpuMemoryProfile, type Model, type Run} from '../lib/engine';
+import DecodeVariation from './DecodeVariation';
+import OutcomeBadge from './OutcomeBadge';
+
+interface Props { model: Model; rows: Run[] }
+const {model,rows} = Astro.props;
+const profiles: GpuMemoryProfile[] = ['default','wired-57344'];
+const evidence = rows.filter(r => r.test.repeats === 5 && r.test.gen_tokens === 128
+  && r.test.batch === 1 && r.test.context_size === r.test.prompt_tokens + 128
+  && typeof r.measurement?.wired_limit_mb === 'number'
+  && ((r.measurement.gpu_memory_profile === 'default' && r.measurement.wired_limit_mb === 0) ||
+      (r.measurement.gpu_memory_profile === 'wired-57344' && r.measurement.wired_limit_mb === 57344)));
+const lines = backends.flatMap(backend => {
+  const quants = new Set([...(model.quantizations?.[backend] || []),
+    ...evidence.filter(r => r.backend.name === backend).map(r => r.quant.name)]);
+  return [...quants].flatMap(quant => [512,4096,16384].flatMap(prompt => {
+    const matches = evidence.filter(r => r.backend.name === backend && r.quant.name === quant && r.test.prompt_tokens === prompt);
+    // Keep different artifacts, execution protocols and runtime versions on separate lines.
+    const cohorts = new Map<string,Run[]>();
+    for (const run of matches) {
+      const key = JSON.stringify([run.artifact_revision,run.model.sha256,run.backend.version,run.device.os,run.protocol,run.test.prompt_recipe]);
+      const cohort = cohorts.get(key) || [];
+      cohort.push(run);
+      cohorts.set(key,cohort);
+    }
+    if (!cohorts.size) cohorts.set('',[]);
+    return [...cohorts.values()].flatMap(cohort => {
+      const hashes = new Set(cohort.map(r => r.test.prompt_sha256).filter(Boolean));
+      // An allocation failure can occur before tokenization and have no prompt hash.
+      const groups = hashes.size < 2 ? [cohort] : [...new Set(cohort.map(r=>r.test.prompt_sha256))].map(hash=>cohort.filter(r=>r.test.prompt_sha256===hash));
+      return groups.map(group => {
+        const newest = group.toSorted((a,b)=>b.timestamp.localeCompare(a.timestamp));
+        return {backend,quant,prompt,reference:newest[0],cells:profiles.map(profile=>newest.find(r=>r.measurement?.gpu_memory_profile===profile))};
+      });
+    });
+  }));
+});
+---
+<section class="block" id="gpu-wired-limits">
+  <div class="section-head"><div>
+    <h2>GPU wired limit on the 64 GB Mac</h2>
+    <p>Compare the same encoding, runtime version and prompt under two macOS settings. Each test requests 128 output tokens.</p>
+  </div></div>
+  <div class="table-wrap" tabindex="0" role="region" aria-label="gpt-oss-120b results by GPU wired limit">
+    <table><thead><tr><th scope="col">Runtime / encoding</th><th scope="col">Input / window</th><th scope="col">macOS default</th><th scope="col">57,344 MiB (56 GiB)</th></tr></thead>
+      <tbody>{lines.map(({backend,quant,prompt,reference,cells})=><tr>
+        <th scope="row">{backend} · {quant}{reference&&<small class="td-sub">{reference.backend.version} · {reference.model.sha256}</small>}</th>
+        <td>{num(prompt,0)} / {num(prompt+128,0)}</td>
+        {cells.map(r=><td>{r?<div>
+          <OutcomeBadge status={r.status}/>
+          {r.status==='ok'&&<><strong class="td-sub">{num(r.results.gen_tps)} tok/s median decode</strong><DecodeVariation run={r}/></>}
+          <small class="td-sub">Recorded sysctl value {num(r.measurement?.wired_limit_mb,0)}</small>
+          {r.preflight?.metal_recommended_working_set_bytes!=null&&<small class="td-sub">Metal recommendation {num(r.preflight.metal_recommended_working_set_bytes/2**30,2)} GiB</small>}
+          <a class="td-sub" href={'/data/#'+r.id}>{date(r.timestamp)} UTC · view run</a>
+        </div>:<span class="small">Not measured</span>}</td>)}
+      </tr>)}</tbody>
+    </table>
+  </div>
+  <div class="article"><h3>What changes at 56 GiB?</h3>
+    <p>On 29 November 2026, this Mac reported <code>iogpu.wired_limit_mb=0</code> (automatic). Metal reported a recommended working set of 51.84 GiB (55,662,788,608 bytes). This recommendation describes a performance threshold. The workload outcomes above show whether the model actually ran. <a href="https://developer.apple.com/documentation/metal/mtldevice/recommendedmaxworkingsetsize">Apple’s Metal working-set reference</a></p>
+    <p>Raising the wired limit to 56 GiB allows the GPU to hold more of the shared memory. With less headroom for macOS and other apps, the Mac can experience memory pressure or become unresponsive. <a href="https://github.com/ml-explore/mlx-lm#large-models">MLX LM guidance for large models</a></p>
+    <p>In one shell, save the original setting with <code>limit_before=$(sysctl -n iogpu.wired_limit_mb)</code>. Apply <code>sudo sysctl iogpu.wired_limit_mb=57344</code> for the raised test. Afterwards, restore it with <code>sudo sysctl "iogpu.wired_limit_mb=$limit_before"</code> and read the setting again to verify.</p>
+  </div>
+</section>

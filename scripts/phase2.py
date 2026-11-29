@@ -7,12 +7,16 @@ import os
 from pathlib import Path
 import subprocess
 import sys
+import time
 
 import yaml
 import psutil
 
 ROOT = Path(__file__).resolve().parents[1]
-CAMPAIGN = "phase2"
+CAMPAIGN = "phase2-precision"
+PROFILES = ("default", "wired-57344")
+PROMPTS = (512, 4096, 16384)
+SPECIAL = "gpt-oss-120b"
 LARGE = ("gpt-oss-20b", "qwen3-30b-a3b", "gemma-3-27b", "qwen3-32b",
          "llama-3-3-70b", "gpt-oss-120b")
 
@@ -47,86 +51,159 @@ def priority(variant, small):
     return None
 
 
-def outstanding(variants, models):
-    rows = json.loads((ROOT / "data/attempts.json").read_text())
-    complete = {(r["model"]["id"], r["backend"]["name"], r["quant"]["name"], r["test"]["prompt_tokens"], r["test"]["context_size"],
-                 r.get("artifact_revision")) for r in rows if r.get("campaign") == CAMPAIGN
-                and r["device"]["id"] == "m4-max-64gb" and r["status"] in ("ok", "oom")}
+def successful_workloads(rows):
+    legacy, precision, observed_engines = set(), set(), set()
+    newest_build = {}
+    for row in sorted(rows, key=lambda r: r.get("timestamp", ""), reverse=True):
+        test = row["test"]
+        if (row["device"]["id"] != "m4-max-64gb" or row["status"] not in ("ok", "oom")
+                or test["gen_tokens"] != 128 or test["batch"] != 1):
+            continue
+        model, engine = row["model"]["id"], row["backend"]["name"]
+        campaign = row.get("campaign")
+        if campaign in ("phase2", CAMPAIGN):
+            observed_engines.add((model, engine))
+        prompt = test["prompt_tokens"]
+        if test["context_size"] != prompt + 128:
+            continue
+        key = (model, engine, row["quant"]["name"], prompt, row.get("artifact_revision"))
+        if campaign == "phase2" and test["repeats"] == 3:
+            legacy.add(key)
+        if campaign == CAMPAIGN and row.get("protocol") == 5 and test["repeats"] == 5:
+            profile = row.get("measurement", {}).get("gpu_memory_profile")
+            limit = row.get("measurement", {}).get("wired_limit_mb")
+            build = (row["backend"].get("version"), row["device"].get("os"))
+            if model == SPECIAL and newest_build.setdefault(engine, build) != build:
+                continue
+            if (profile == "default" and isinstance(limit, int)) or (profile == "wired-57344" and limit == 57344):
+                precision.add((*key, profile))
+    return legacy, precision, observed_engines
+
+
+def plan(variants, models, rows, *, pending=True):
+    small = [m["slug"] for m in models if 0 < (m.get("params_b") or 0) < 15]
     limits = {m["slug"]: m.get("max_context") or 0 for m in models}
+    legacy, precision, observed = successful_workloads(rows)
+    items = []
     installed_bytes = psutil.virtual_memory().total
-    pending = []
     for v in variants:
-        backend = "llama.cpp" if v["backend"] == "llamacpp" else v["backend"]
+        priority_key = priority(v, small)
+        if priority_key is None:
+            continue
+        tier, model_index, engine_index, quant = priority_key
+        slug = v["slug"]
+        engine = "llama.cpp" if v["backend"] == "llamacpp" else v["backend"]
         size = v.get("download_bytes") or v.get("expected_bytes") or 0
-        # Mirror the runner's host-weight preflight. These optional encodings
-        # have no observed OOM and are excluded from completed measurements.
-        if size > installed_bytes and backend != "ollama":
+        if size > installed_bytes and engine != "ollama":
+            # Optional formats beyond this host's weight-import limit remain unmeasured.
             continue
         revision = v.get("revision") or v.get("sha256")
-        if any((v["slug"], backend, v["quant"], p, p + 128, revision) not in complete
-               for p in (512, 4096, 16384) if p + 128 <= limits[v["slug"]]):
-            pending.append(v)
-    return pending
+        for profile in (PROFILES if slug == SPECIAL else ("default",)):
+            prompts = []
+            for p in PROMPTS:
+                if p + 128 > limits[slug]:
+                    continue
+                key = (slug, engine, quant, p, revision)
+                old_primary = slug != SPECIAL and tier == 0 and key in legacy
+                if not pending or (not old_primary and (*key, profile) not in precision):
+                    prompts.append(p)
+            if prompts:
+                order = (slug != SPECIAL, tier, tier == 0 and (slug, engine) in observed, model_index, engine_index, quant)
+                items.append((order, v, profile, prompts))
+    return [(v, profile, prompts) for _, v, profile, prompts in sorted(items, key=lambda item: item[0])]
+
+
+def selected_work(rows, pending=True):
+    models = json.loads((ROOT / "data/models.json").read_text())
+    variants = yaml.safe_load((ROOT / "models.yaml").read_text())["models"]
+    return plan(variants, models, rows, pending=pending)
+
+
+def run_regular(command, deadline):
+    """A deferred child has finished restoring services. Resume it in the next quiet window."""
+    while deadline is None or datetime.now().astimezone() < deadline:
+        status = subprocess.run(command).returncode
+        if status != 75:
+            return status
+        delay = 60
+        if deadline is not None:
+            delay = min(delay, (deadline - datetime.now().astimezone()).total_seconds())
+            if delay <= 0:
+                break
+        print(f"Measurement deferred. Waiting {delay:g}s before resuming the pending prompts.", flush=True)
+        time.sleep(delay)
+    return 75
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--publish", action="store_true", help="Push validated data after each variant")
-    parser.add_argument("--list", action="store_true", help="Print selected variants and exit")
-    parser.add_argument("--list-pending", action="store_true", help="List variants with an outstanding supported workload")
+    parser.add_argument("--publish", action="store_true", help="Publish validated measurements")
+    parser.add_argument("--authorize-120b", action="store_true",
+                        help="Allow the 120B helper to request administrator approval interactively")
+    parser.add_argument("--list", action="store_true", help="List all supported measurement profiles")
+    parser.add_argument("--list-pending", action="store_true", help="List remaining profiles and prompt lengths")
     parser.add_argument("--stop-at-hour", type=int, choices=range(24))
     args = parser.parse_args()
-    models = json.loads((ROOT / "data/models.json").read_text())
-    small = [m["slug"] for m in models if 0 < (m.get("params_b") or 0) < 15]
-    variants = yaml.safe_load((ROOT / "models.yaml").read_text())["models"]
-    ordered = sorted((v for v in variants if priority(v, small) is not None),
-                     key=lambda v: priority(v, small))
-    if not args.list:
-        ordered = outstanding(ordered, models)
-    if args.list or args.list_pending:
-        for v in ordered:
-            print(v["slug"], v["backend"], v["quant"])
-        return 0
     cache = ROOT / ".cache"
-    cache.mkdir(exist_ok=True)
-    lock = (cache / "phase2.lock").open("a")
-    try:
-        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-    except BlockingIOError:
-        print("The phase 2 campaign is already running.")
-        return 75
+    if not (args.list or args.list_pending):
+        cache.mkdir(exist_ok=True)
+        lock = (cache / "phase2.lock").open("a")
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print("The phase 2 campaign is already running.")
+            return 75
+    rows = json.loads((ROOT / "data/attempts.json").read_text())
+    ordered = selected_work(rows, pending=not args.list)
+    if args.list or args.list_pending:
+        for v, profile, prompts in ordered:
+            print(v["slug"], v["backend"], v["quant"], profile, ",".join(map(str, prompts)))
+        return 0
     os.chdir(ROOT)
     os.environ.setdefault("ASTRO_TELEMETRY_DISABLED", "1")
     os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
     os.environ.setdefault("HF_HUB_DISABLE_XET", "1")
     selection = cache / "phase2-variant.json"
-    failed = False
+    schedule = []
     deadline = None
     if args.stop_at_hour is not None:
         now = datetime.now().astimezone()
         deadline = now.replace(hour=args.stop_at_hour, minute=0, second=0, microsecond=0)
         if deadline <= now:
             deadline += timedelta(days=1)
-    for index, variant in enumerate(ordered, 1):
+        schedule = ["--stop-at-hour", str(args.stop_at_hour)]
+    failed = False
+    if any(v["slug"] == SPECIAL for v, _, _ in ordered):
+        command = [sys.executable, "scripts/run_120b.py", *schedule]
+        if args.authorize_120b:
+            command.append("--authorize")
+        if args.publish:
+            command.append("--publish")
+        result = subprocess.run(command).returncode
+        if result:
+            print(f"120B profiles remain pending (exit {result}); continuing independent workloads.", flush=True)
+            failed = True
+    regular = [item for item in ordered if item[0]["slug"] != SPECIAL]
+    for index, (variant, profile, prompts) in enumerate(regular, 1):
         if deadline and datetime.now().astimezone() >= deadline:
             return 75
-        print(f"[{index}/{len(ordered)}] {variant['slug']} {variant['backend']} {variant['quant']}", flush=True)
+        print(f"[{index}/{len(regular)}] {variant['slug']} {variant['backend']} {variant['quant']} {prompts}", flush=True)
         selection.write_text(json.dumps({"models": [variant]}))
         command = [sys.executable, "bench.py", "--models", str(selection), "--campaign", CAMPAIGN,
-                   "--resume", "--cleanup", "--wait-lock"]
-        if deadline:
-            command += ["--stop-at-hour", str(args.stop_at_hour)]
-        result = subprocess.run(command).returncode
-        if result == 75:
-            return 75
+                   "--gpu-memory-profile", profile, "--prompts", ",".join(map(str, prompts)),
+                   "--resume", "--cleanup", "--wait-lock", *schedule]
+        result = run_regular(command, deadline)
         if result:
             failed = True
         if args.publish and subprocess.run(["./scripts/publish-results.sh"]).returncode:
-            print("Data retained locally; publication will retry after the next variant.", flush=True)
+            print("Data retained locally; publication will retry.", flush=True)
             failed = True
-    if not failed:
-        (cache / "phase2-completed-pass").write_text(datetime.now().astimezone().isoformat())
-    return int(failed)
+        if result == 75:
+            return 75
+    remaining = selected_work(json.loads((ROOT / "data/attempts.json").read_text()))
+    if remaining:
+        print(f"{len(remaining)} model, encoding, engine and memory-profile groups remain.", flush=True)
+    return int(failed or bool(remaining))
 
 
 if __name__ == "__main__":

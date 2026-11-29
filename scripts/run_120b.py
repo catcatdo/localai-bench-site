@@ -1,0 +1,255 @@
+"""Stage one 120B artifact on real disk, measure both GPU profiles, then remove it."""
+import argparse
+from contextlib import contextmanager
+from datetime import datetime, timedelta, timezone
+import fcntl
+import importlib
+import json
+import os
+from pathlib import Path
+import shlex
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+
+from phase2 import CAMPAIGN, ROOT, SPECIAL, selected_work
+
+sys.path.insert(0, str(ROOT))
+from backends.common import CACHE, OLLAMA_STORE
+
+REQUIRED_FREE = 70_000_000_000
+KEY = "iogpu.wired_limit_mb"
+RAISED = 57344
+
+
+class Deferred(RuntimeError):
+    pass
+
+
+def event(message, **fields):
+    record = {"utc": datetime.now(timezone.utc).isoformat(), "event": message, **fields}
+    with (ROOT / "results/120b-conditions.log").open("a") as handle:
+        handle.write(json.dumps(record) + "\n")
+    print(message, fields, flush=True)
+
+
+def wired_limit():
+    return int(subprocess.check_output(["/usr/sbin/sysctl", "-n", KEY], text=True))
+
+
+# This fixed, root-owned-command-only guard never runs the model or project scripts as
+# root. Its only write is to this one sysctl. The unprivileged owner controls an
+# existence flag in its private temporary directory. EOF from a killed owner also
+# terminates the pipe sentinel, including when the owner died during authentication.
+GUARD = """
+set -eu
+owner=$1; sentinel=$2; flag=$3; original=$4
+key=iogpu.wired_limit_mb
+alive() { /bin/kill -0 "$owner" 2>/dev/null && /bin/kill -0 "$sentinel" 2>/dev/null; }
+alive || exit 1
+[ "$original" = 0 ] && [ "$(/usr/sbin/sysctl -n "$key")" = "$original" ] || exit 1
+restore() { /usr/sbin/sysctl "$key=$original" >/dev/null; }
+trap restore EXIT
+trap 'exit 1' INT HUP TERM
+previous=$original
+while alive; do
+    desired=$original
+    if [ -f "$flag" ]; then desired=57344; fi
+    if [ "$desired" != "$previous" ]; then
+        /usr/sbin/sysctl "$key=$desired" >/dev/null
+        previous=$desired
+    fi
+    /bin/sleep 0.5
+done
+"""
+AUTH = """
+on run argv
+  with timeout of 604800 seconds
+    do shell script (item 1 of argv) with administrator privileges with prompt "Local AI Bench: temporarily test the 56 GiB GPU wired limit and restore the original setting."
+  end timeout
+end run
+"""
+
+
+class LimitGuard:
+    def __init__(self, directory, interactive):
+        self.flag = Path(directory) / "raised"
+        self.interactive = interactive
+        self.proc = self.sentinel = None
+        self.original = wired_limit()
+        if self.original != 0:
+            raise Deferred(f"Stock comparison requires automatic mode (0); current sysctl is {self.original}.")
+
+    def start(self):
+        self.sentinel = subprocess.Popen(["/bin/cat"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL)
+        command = ["/bin/sh", "-c", GUARD, "localai-bench-limit", str(os.getpid()),
+                   str(self.sentinel.pid), str(self.flag), str(self.original)]
+        self.proc = subprocess.Popen(["/usr/bin/sudo", "-n", *command], stderr=subprocess.DEVNULL)
+        try:
+            self.proc.wait(timeout=0.6)
+        except subprocess.TimeoutExpired:
+            return
+        if not self.interactive:
+            raise Deferred("The raised profile needs macOS administrator authorization.")
+        self.proc = subprocess.Popen(["/usr/bin/osascript", "-e", AUTH, shlex.join(command)],
+                                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+    def wait_for(self, expected, timeout):
+        deadline = time.monotonic() + timeout
+        while True:
+            if wired_limit() == expected:
+                return
+            if (self.proc is not None and self.proc.poll() is not None) or time.monotonic() >= deadline:
+                raise Deferred(f"Could not verify {KEY}={expected}; check macOS authorization.")
+            time.sleep(0.25)
+
+    @contextmanager
+    def profile(self, name):
+        if name == "default":
+            self.wait_for(self.original, 3)
+            yield
+            return
+        if self.proc is None:
+            self.start()
+        try:
+            self.flag.touch()
+            self.wait_for(RAISED, 100)
+            event("raised profile verified", wired_limit_mb=RAISED)
+            yield
+        finally:
+            self.flag.unlink(missing_ok=True)
+            self.wait_for(self.original, 12)
+            event("original setting verified", wired_limit_mb=self.original)
+
+    def close(self):
+        self.flag.unlink(missing_ok=True)
+        if self.sentinel:
+            self.sentinel.stdin.close()
+            self.sentinel.wait(timeout=5)
+        if self.proc is not None:
+            try:
+                self.proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                # A pending authorization can return late; the guard checks both
+                # PIDs before it can change anything.
+                self.proc.terminate()
+        self.wait_for(self.original, 12)
+
+
+def stage(variant, backend):
+    location = OLLAMA_STORE if variant["backend"] == "ollama" else CACHE / "weights"
+    location.mkdir(parents=True, exist_ok=True)
+    free = shutil.disk_usage(location).free
+    event("checked physical disk before staging", engine=variant["backend"], quant=variant["quant"],
+          free_bytes=free, required_free_bytes=REQUIRED_FREE)
+    if free < REQUIRED_FREE:
+        raise Deferred(f"Physical storage has {free / 1e9:.2f} GB available; 70 GB is required before a 120B download.")
+    if variant["backend"] == "ollama":
+        backend.verify_private_daemon()
+    artifact = backend.prepare(variant)
+    if variant.get("sha256") and artifact["sha256"] != variant["sha256"]:
+        backend.cleanup(variant, artifact)
+        raise ValueError("120B weight digest differs from its pinned catalog entry")
+    return artifact
+
+
+def pending():
+    rows = json.loads((ROOT / "data/attempts.json").read_text())
+    return [(v, profile, prompts) for v, profile, prompts in selected_work(rows) if v["slug"] == SPECIAL]
+
+
+def timed_profile(command, profile, guard, lock, end):
+    while end is None or datetime.now().astimezone() < end:
+        with guard.profile(profile):
+            child = subprocess.Popen(command, cwd=ROOT, pass_fds=(lock.fileno(),))
+            try:
+                status = child.wait()
+            finally:
+                if child.poll() is None:
+                    child.terminate()
+                    child.wait()
+        if status != 75:
+            return status
+        if end and datetime.now().astimezone() >= end:
+            break
+        event("waiting for a clean measurement window; weights retained", profile=profile)
+        time.sleep(30)
+    return 75
+
+
+def run(args, lock, directory):
+    guard = LimitGuard(directory, args.authorize)
+    schedule = []
+    end = None
+    if args.stop_at_hour is not None:
+        now = datetime.now().astimezone()
+        end = now.replace(hour=args.stop_at_hour, minute=0, second=0, microsecond=0)
+        if end <= now:
+            end += timedelta(days=1)
+        schedule = ["--stop-at-hour", str(args.stop_at_hour)]
+    try:
+        grouped = {}
+        authorization_pending = False
+        for variant, profile, prompts in pending():
+            key = (variant["backend"], variant["quant"])
+            _, profiles = grouped.setdefault(key, (variant, {}))
+            profiles[profile] = prompts
+        for variant, profiles in grouped.values():
+            if authorization_pending and "default" not in profiles:
+                continue
+            if end and datetime.now().astimezone() >= end:
+                return 75
+            backend = importlib.import_module("backends." + variant["backend"])
+            artifact = stage(variant, backend)
+            selection = Path(directory) / "variant.json"
+            try:
+                selection.write_text(json.dumps({"models": [variant]}))
+                for profile, prompts in profiles.items():
+                    if authorization_pending and profile == "wired-57344":
+                        continue
+                    if end and datetime.now().astimezone() >= end:
+                        return 75
+                    command = [sys.executable, "bench.py", "--models", str(selection), "--campaign", CAMPAIGN,
+                               "--gpu-lock-fd", str(lock.fileno()), "--gpu-memory-profile", profile, "--resume",
+                               "--prompts", ",".join(map(str, prompts)), *schedule]
+                    try:
+                        status = timed_profile(command, profile, guard, lock, end)
+                    except Deferred as exc:
+                        if profile != "wired-57344" or wired_limit() != guard.original:
+                            raise
+                        event("elevated measurement deferred", reason=str(exc))
+                        authorization_pending = True
+                        continue
+                    if args.publish:
+                        subprocess.run([ROOT / "scripts/publish-results.sh"], cwd=ROOT, check=True)
+                    if status == 75:
+                        return 75
+            finally:
+                backend.cleanup(variant, artifact)
+                event("private weights removed", engine=variant["backend"], quant=variant["quant"])
+        return 75 if pending() else 0
+    finally:
+        guard.close()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--publish", action="store_true")
+    parser.add_argument("--authorize", action="store_true", help="Show the native macOS administrator dialog if sudo needs it")
+    parser.add_argument("--stop-at-hour", type=int, choices=range(24))
+    args = parser.parse_args()
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(75))
+    with (ROOT / "results/.lock").open("a") as lock, tempfile.TemporaryDirectory(dir=CACHE) as directory:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return run(args, lock, directory)
+        except (BlockingIOError, Deferred) as exc:
+            event("120B deferred", reason=str(exc))
+            return 75
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

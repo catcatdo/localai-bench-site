@@ -15,9 +15,21 @@
       "id":{"type":"string"},"family":{"type":"string"},"name":{"type":"string"},"params_b":{"type":["number","null"]},
       "active_params_b":{"type":["number","null"]},"architecture":{"enum":["dense","moe"]},"hf_repo":{"type":"string"},"file":{"type":"string"},"sha256":{"type":"string","pattern":"^[0-9a-f]{12}$"}}},
     "quant":{"type":"object","required":["name","bits_per_weight","file_size_gb"],"properties":{"name":{"type":"string"},"bits_per_weight":{"type":["number","null"],"exclusiveMinimum":0},"file_size_gb":{"type":"number","exclusiveMinimum":0}}},
-    "test":{"type":"object","required":["prompt_tokens","gen_tokens","context_size","repeats","batch"],"properties":{"prompt_tokens":{"type":"integer","minimum":1},"gen_tokens":{"type":"integer","minimum":1},"context_size":{"type":"integer","minimum":1},"repeats":{"const":3},"batch":{"const":1}}},
+    "test":{"type":"object","required":["prompt_tokens","gen_tokens","context_size","repeats","batch"],"properties":{"prompt_tokens":{"type":"integer","minimum":1},"gen_tokens":{"type":"integer","minimum":1},"context_size":{"type":"integer","minimum":1},"repeats":{"enum":[3,5]},"batch":{"const":1}}},
     "results":{"type":"object","required":["prompt_tps","gen_tps","gen_tps_stdev","ttft_ms","load_time_s","peak_memory_gb","avg_power_w"],"additionalProperties":{"type":["number","null"],"minimum":0}},
     "status":{"enum":["ok","oom","error"]},"notes":{"type":"string"}
   },
-  "allOf":[{"if":{"properties":{"status":{"const":"ok"}}},"then":{"properties":{"results":{"properties":{"gen_tps":{"type":"number","exclusiveMinimum":0},"prompt_tps":{"type":"number","exclusiveMinimum":0},"gen_tps_stdev":{"type":"number"}}}}}}]
+  "allOf":[
+    {"if":{"properties":{"status":{"const":"ok"}}},"then":{"properties":{"results":{"properties":{"gen_tps":{"type":"number","exclusiveMinimum":0},"prompt_tps":{"type":"number","exclusiveMinimum":0},"gen_tps_stdev":{"type":"number"}}}}}},
+    {"if":{"required":["protocol"],"properties":{"protocol":{"const":5}}},
+     "then":{"required":["measurement"],"properties":{
+       "test":{"required":["warmups","cooldown_s","temperature","prompt_recipe"],"properties":{
+         "repeats":{"const":5},"warmups":{"const":1},"cooldown_s":{"const":30},"temperature":{"const":0},"prompt_recipe":{"const":"river-station-v1"}}},
+       "measurement":{"required":["gpu_memory_profile","wired_limit_mb"],"properties":{
+         "gpu_memory_profile":{"enum":["default","wired-57344"]},"wired_limit_mb":{"type":"integer","minimum":0}}}},
+       "if":{"properties":{"status":{"const":"ok"}}},"then":{"properties":{
+         "test":{"required":["prompt_sha256","prompt_word_count"],"properties":{"prompt_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"},"prompt_word_count":{"type":"integer","minimum":0}}},
+         "results":{"required":["gen_tps_min","gen_tps_max","gen_tps_variation_pct","prompt_tps_min","prompt_tps_max","prompt_tps_variation_pct"]}}}},
+     "else":{"properties":{"test":{"properties":{"repeats":{"const":3}}}}}}
+  ]
 }

@@ -1,4 +1,5 @@
 export type Backend = 'llama.cpp' | 'mlx' | 'ollama';
+export type GpuMemoryProfile = 'default' | 'wired-57344';
 export interface Model {
   slug: string; name: string; family: string; params_b: number; active_params_b: number | null;
   architecture: string; layers: number; hidden_size: number; kv_heads: number; head_dim: number;
@@ -11,11 +12,11 @@ export interface Device {
   gpu_cores:number | null; platform:string; release_date:string | null; price_usd:number | null; source:string;
 }
 export interface Run {
-  aggregation?:string; protocol?:number; notes?:string; measurement?:{memory:string}; id:string; timestamp:string; status:'ok'|'oom'|'error';
-  model:{id?:string;slug?:string;name:string;sha256?:string;params_b?:number}; device:{id?:string;chip:string;memory_gb:number};
+  aggregation?:string; protocol?:number; artifact_revision?:string; notes?:string; measurement?:{memory:string;gpu_memory_profile?:GpuMemoryProfile;wired_limit_mb?:number|null}; preflight?:{metal_recommended_working_set_bytes?:number|null}; id:string; timestamp:string; status:'ok'|'oom'|'error';
+  model:{id?:string;slug?:string;name:string;sha256?:string;params_b?:number}; device:{id?:string;chip:string;memory_gb:number;os?:string};
   backend:{name:string;version:string}; quant:{name:string;bits_per_weight:number | null};
-  test:{prompt_tokens:number;gen_tokens:number;context_size:number;batch:number;repeats:number};
-  results:{gen_tps:number|null;prompt_tps:number|null;gen_tps_stdev:number|null;peak_memory_gb:number|null;ttft_ms?:number|null;load_time_s?:number|null;avg_power_w?:number|null};
+  test:{prompt_tokens:number;gen_tokens:number;context_size:number;batch:number;repeats:number;prompt_recipe?:string;prompt_sha256?:string};
+  results:{gen_tps:number|null;prompt_tps:number|null;gen_tps_stdev:number|null;gen_tps_min?:number|null;gen_tps_max?:number|null;gen_tps_variation_pct?:number|null;peak_memory_gb:number|null;ttft_ms?:number|null;load_time_s?:number|null;avg_power_w?:number|null};
 }
 export interface Selection { model:string; device:string; backend:Backend; quant:string; prompt:number; context:number }
 export interface Catalog {models:Model[];devices:Device[];runs:Run[]}
@@ -39,11 +40,23 @@ export const approxBpw:Record<string,number>={Q2_K:3.35,Q3_K_S:3.5,Q3_K_M:3.9,Q4
 const positive=(n:number|null|undefined):n is number=> typeof n==='number' && Number.isFinite(n) && n>0;
 export function matchesModel(r:Run,m:Model) { return (r.model.id || r.model.slug) ? (r.model.id || r.model.slug)===m.slug : r.model.name===m.name }
 export function matchesDevice(r:Run,d:Device) { return r.device.id ? r.device.id===d.id : r.device.chip===d.chip && r.device.memory_gb===d.memory_gb }
+export function gpuProfileLabel(r:Run) {
+  switch (r.measurement?.gpu_memory_profile) {
+    case 'default': return 'macOS default GPU limit';
+    case 'wired-57344': return '56 GiB GPU wired limit';
+  }
+}
+function ordinaryGpuLimit(r:Run) {
+  if (r.measurement?.gpu_memory_profile) return r.measurement.gpu_memory_profile==='default';
+  const model=r.model.id || r.model.slug || r.model.name.toLowerCase();
+  const onTestMac=r.device.id ? r.device.id==='m4-max-64gb' : r.device.chip==='M4 Max' && r.device.memory_gb===64;
+  return !(model==='gpt-oss-120b' && onTestMac);
+}
 export function availableQuants(model:Model,backend:Backend,runs:Run[]) {
   return [...new Set([...(model.quantizations?.[backend]||[]), ...runs.filter(r=>matchesModel(r,model)&&r.backend.name===backend).map(r=>r.quant.name)])];
 }
 export function selectRun(runs:Run[],model:Model,device:Device,s:Selection):Run|undefined {
-  return runs.filter(r=>matchesModel(r,model)&&matchesDevice(r,device)&&r.backend.name===s.backend&&r.quant.name===s.quant&&
+  return runs.filter(r=>ordinaryGpuLimit(r)&&matchesModel(r,model)&&matchesDevice(r,device)&&r.backend.name===s.backend&&r.quant.name===s.quant&&
     r.test.context_size===s.context&&r.test.prompt_tokens===s.prompt&&r.test.gen_tokens===128&&r.test.batch===1).sort((a,b)=>b.timestamp.localeCompare(a.timestamp))[0];
 }
 export function footprints(m:Model,quant:string,ctx:number,bpw=approxBpw[quant]) {
@@ -63,7 +76,7 @@ export function speedRange(c:Catalog,m:Model,d:Device,s:Selection,bpw:number) {
   const bandwidth=d.bandwidth_gbs;
   const grouped=new Map<string,{x:number;y:number}>();
   for(const r of [...c.runs].sort((a,b)=>a.timestamp.localeCompare(b.timestamp))) {
-    if(r.status!=='ok'||!positive(r.results.gen_tps)||r.backend.name!==s.backend || !matchesDevice(r,d) ||
+    if(!ordinaryGpuLimit(r)||r.status!=='ok'||!positive(r.results.gen_tps)||r.backend.name!==s.backend || !matchesDevice(r,d) ||
       r.test.prompt_tokens!==s.prompt || r.test.context_size!==s.context || r.test.batch!==1 || r.test.gen_tokens!==128)continue;
     const other=c.models.find(item=>matchesModel(r,item));
     const sampleBits=r.quant.bits_per_weight??approxBpw[r.quant.name];
@@ -94,7 +107,7 @@ export function assess(c:Catalog,s:Selection) {
 }
 export function initial(c:Catalog,model?:Model,device?:Device):Selection {
   const d=device||c.devices.find(v=>v.id==='m4-max-64gb')||c.devices[0];
-  const rows=c.runs.filter(r=>matchesDevice(r,d)&&(!model||matchesModel(r,model))&&r.test.gen_tokens===128&&r.test.batch===1).sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
+  const rows=c.runs.filter(r=>ordinaryGpuLimit(r)&&matchesDevice(r,d)&&(!model||matchesModel(r,model))&&r.test.gen_tokens===128&&r.test.batch===1).sort((a,b)=>b.timestamp.localeCompare(a.timestamp));
   const run=rows.find(r=>c.models.some(m=>matchesModel(r,m)));
   const m=model||(run&&c.models.find(v=>matchesModel(run,v)))||c.models.find(v=>v.slug==='qwen3-32b')||c.models[0];
   const b=run?.backend.name as Backend ||backends.find(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length)||'llama.cpp';

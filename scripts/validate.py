@@ -11,6 +11,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from export import aggregate, key
+from backends.prompt import evidence, text
 
 
 def main():
@@ -23,6 +24,7 @@ def main():
     seen = set()
     combos = set()
     repeated = defaultdict(list)
+    prompts = {}
     for r in rows:
         validator.validate(r)
         assert r["id"] not in seen
@@ -32,13 +34,27 @@ def main():
         if r["status"] != "ok":
             continue
         assert r["model"]["sha256"] and r["backend"]["version"]
-        assert len(raw["samples"]) == r["test"]["repeats"] == 3
+        strict = r.get("protocol") == 5
+        assert len(raw["samples"]) == r["test"]["repeats"] == (5 if strict else 3)
         assert raw["warmup"] and all(s["prompt_tokens"] == r["test"]["prompt_tokens"] and
             s["gen_tokens"] == r["test"]["gen_tokens"] for s in raw["samples"])
         speeds = [s["gen_tps"] for s in raw["samples"]]
         stat = statistics.median if r.get("aggregation") == "median" else statistics.mean
         assert math.isclose(stat(speeds), r["results"]["gen_tps"])
         assert math.isclose(statistics.stdev(speeds), r["results"]["gen_tps_stdev"])
+        if strict:
+            test, measurement = r["test"], r["measurement"]
+            expected = evidence(text(test["prompt_word_count"]), test["prompt_word_count"])
+            reference = (r["model"]["id"], test["prompt_recipe"], test["prompt_tokens"])
+            assert prompts.setdefault(reference, expected) == expected
+            assert all(test[k] == v for k, v in expected.items())
+            if measurement["gpu_memory_profile"] == "wired-57344":
+                assert measurement["wired_limit_mb"] == 57344
+            for sample in [raw["warmup"], *raw["samples"]]:
+                assert all(sample[k] == v for k, v in expected.items())
+                assert all(sample[k] == test[k] for k in ("prompt_tokens", "gen_tokens"))
+                assert all(sample[k]["wired_limit_mb"] == measurement["wired_limit_mb"]
+                           for k in ("conditions_before", "conditions_after"))
         combos.add((r["device"]["id"], r["model"]["id"], r["quant"]["name"], r["backend"]["name"]))
         same = key(r) + (r.get("protocol", 1), r["backend"]["version"], r["model"]["sha256"], r["device"]["os"])
         repeated[same].append(statistics.median(speeds))
@@ -49,7 +65,9 @@ def main():
         validator.validate(row)
         if row["status"] == "ok":
             samples = json.loads((ROOT / "results/raw" / (row["id"] + ".json")).read_text())["samples"]
-            assert all(math.isclose(row["results"][field], actual) for field, actual in aggregate(samples).items())
+            for field, actual in aggregate(samples, with_range=row.get("protocol") == 5).items():
+                result = row["results"][field]
+                assert (result is None if actual is None else math.isclose(result, actual)), field
     assert all(r["id"] in seen for r in exported)
     assert len(exported) == len({key(r) for r in exported})
     deltas = []

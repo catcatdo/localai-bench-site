@@ -1,7 +1,6 @@
 """Use only the dedicated benchmark daemon and its private model store."""
 import json
 import logging
-from hashlib import sha256
 import subprocess
 import urllib.request
 
@@ -9,6 +8,7 @@ import psutil
 import time
 
 from .common import OLLAMA_STORE, OLLAMA_URL, Monitor, digest_weights, request
+from .prompt import evidence, fixed_prompt, text
 
 
 def verify_private_daemon():
@@ -25,13 +25,28 @@ def version():
     return request(OLLAMA_URL + "/api/version")["version"]
 
 
+def pull(tag):
+    body = json.dumps({"model": tag, "stream": True}).encode()
+    req = urllib.request.Request(OLLAMA_URL + "/api/pull", data=body,
+                                 headers={"Content-Type": "application/json"})
+    # The timeout applies to a stalled socket read, not the whole weight transfer.
+    with urllib.request.urlopen(req, timeout=1800) as response:
+        for line in response:
+            update = json.loads(line)
+            if "error" in update:
+                raise RuntimeError(update["error"])
+            if update.get("status") == "success":
+                return
+    raise RuntimeError(f"Private model transfer ended before Ollama confirmed {tag}")
+
+
 def prepare(variant):
     tag = variant["tag"]
     name, label = tag.rsplit(":", 1)
     name = name if "/" in name else "library/" + name
     manifest = OLLAMA_STORE / "manifests" / "registry.ollama.ai" / name / label
     if not manifest.is_file():
-        request(OLLAMA_URL + "/api/pull", {"model": tag, "stream": False})
+        pull(tag)
     layer = next(x for x in json.loads(manifest.read_text())["layers"]
                  if x["mediaType"] == "application/vnd.ollama.image.model")
     blob = OLLAMA_STORE / "blobs" / layer["digest"].replace(":", "-")
@@ -54,14 +69,6 @@ def sample(artifact, test):
             "keep_alive": "1m", "options": {"num_ctx": test["context_size"],
                 "num_predict": n, "temperature": 0, "seed": 42, "repeat_penalty": 1.0}})
 
-    words = (" the river runs through a green valley where people work and live "
-             "the sun rises over the water and a small boat leaves the shore").split()
-    ending = ("\n\nWrite a detailed chapter of a novel about a surveyor discovering an abandoned "
-              "railway station beside this river. Describe the rooms, the weather and what the surveyor "
-              "finds in an old notebook. Continue for at least a thousand words.\n\nChapter One\n\n")
-    def prompt_text(count):
-        return "".join(" " + words[i % len(words)] for i in range(count)) + ending
-
     def unload():
         request(OLLAMA_URL + "/api/generate", {"model": tag, "keep_alive": 0, "stream": False})
         for _ in range(200):
@@ -74,20 +81,16 @@ def sample(artifact, test):
     try:
         # Observe the actual tokenizer, including BOS. Cache only input text,
         # never KV state. Calibration probes do not enter the statistics.
-        counts = artifact.setdefault("prompt_word_counts", {})
-        if target not in counts:
-            count = max(0, target - 60)
-            for _ in range(6):
-                probe = generate(prompt_text(count), 1)
-                observed = probe["prompt_eval_count"]
-                unload()
-                if observed == target:
-                    counts[target] = count
-                    break
-                count = max(0, count + target - observed)
-            else:
-                raise ValueError("Could not construct the requested number of prompt tokens")
-        prompt = prompt_text(counts[target])
+        def count_tokens(passage):
+            probe = generate(passage, 1)
+            unload()
+            return probe["prompt_eval_count"]
+
+        count = test.get("prompt_word_count")
+        if count is None:
+            prompt, count = fixed_prompt(target, count_tokens)
+        else:
+            prompt = text(count)
         with Monitor(daemon, children_only=True) as monitor:
             r = generate(prompt, test["gen_tokens"])
         if r.get("prompt_eval_cached_count", 0):
@@ -96,7 +99,7 @@ def sample(artifact, test):
                 "prompt_tps": r["prompt_eval_count"] * 1e9 / r["prompt_eval_duration"],
                 "gen_tps": r["eval_count"] * 1e9 / r["eval_duration"],
                 "load_time_s": r["load_duration"] / 1e9, "ttft_ms": None,
-                "peak_memory_gb": monitor.peak / 1e9 or None, "prompt_sha256": sha256(prompt.encode()).hexdigest(), "native":
+                "peak_memory_gb": monitor.peak / 1e9 or None, **evidence(prompt, count), "native":
                 {k: v for k, v in r.items() if k.endswith(("_duration", "_count", "_reason"))}}
         # Capture the private runner's placement after timing, before unloading.
         try:

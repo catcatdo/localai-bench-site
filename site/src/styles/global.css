@@ -21,3 +21,4 @@ footer{background:#e8edf6;border-top:1px solid var(--line)}.foot{min-height:7rem
 .outcome-oom { background: #fce4de; color: #812f22; }
 .outcome-error { background: #f9edc4; color: #694a12; }
 .calc-fields{min-inline-size:0;margin:0;padding:0;border:0}.instrument-head button{margin-inline-start:auto;color:var(--accent);text-decoration:underline;font-size:.875rem}
+.decode-variation>span{display:block}.variation-flag{display:inline-block;margin-inline-start:.35rem;padding:0 .35rem;border-radius:.25rem;background:#f9edc4;color:#694a12;font-size:.75rem}.gpu-limit-link{margin-top:.75rem;color:var(--mint);text-decoration:underline}

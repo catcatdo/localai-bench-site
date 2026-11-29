@@ -9,7 +9,7 @@ const failures=observed.filter(r=>matchesDevice(r,rig)&&r.status!=='ok');
 const oom=failures.filter(r=>r.status==='oom');
 const faq:[string,string][]=[
  ['What is the largest model measured so far?',model?model.name+' with '+num(model.params_b,2)+' billion total parameters completed the recorded '+largest.quant.name+' workload in '+largest.backend.name+' '+largest.backend.version+'.':'No successful run has been published for this device.'],
- ['What counts as a successful fit?','A published successful attempt completes the test with actual token counts, three timed runs and an identified artifact. Short generation, skipped downloads and estimates do not establish fit.'],
+ ['What counts as a successful fit?','A published successful attempt completes the test with actual token counts, the recorded number of timed runs and an identified artifact. Short generation, skipped downloads and estimates do not establish fit.'],
  ['Which memory failures have been observed?',oom.length?oom.length+' memory-related failed attempts have been recorded on the rig. See their model, quantization and prompt below.':'No observed out-of-memory attempt has been published on this rig. A memory budget can still rule out a proposed workload in the calculator as an estimate.'],
 ];
 ---

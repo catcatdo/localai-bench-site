@@ -3,6 +3,15 @@
 set -eu
 base=$(cd "$(dirname "$0")/.." && pwd -P)
 cd "$base"
+if [ "${1:-}" != "--journal-locked" ]; then
+    exec .venv/bin/python -c '
+import fcntl
+import subprocess
+with open("results/.journal.lock", "a") as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    raise SystemExit(subprocess.call(["./scripts/publish-results.sh", "--journal-locked"]))
+'
+fi
 [ "$(git branch --show-current)" = main ]
 [ "$(git remote get-url origin)" = https://github.com/catcatdo/localai-bench-site.git ]
 git_remote() {
