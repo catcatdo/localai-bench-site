@@ -17,13 +17,34 @@ from pathlib import Path
 import yaml
 import psutil
 
-from backends.common import Busy, CACHE, ROOT, checkpoint, hardware, oom_error, thermal
+from backends.common import Busy, CACHE, OLLAMA_STORE, ROOT, checkpoint, hardware, oom_error, thermal
 from export import aggregate, atomic, export, journal_lock, key
 
 RESULTS = ROOT / "results"
 METRICS = ("prompt_tps", "gen_tps", "ttft_ms", "load_time_s", "peak_memory_gb", "avg_power_w")
 PROTOCOL = 1
 cutoff = None
+
+
+def remaining_download(variant, expected):
+    if variant["backend"] == "ollama":
+        digest = variant.get("sha256")
+        if not digest:
+            return expected
+        blob = OLLAMA_STORE / "blobs" / ("sha256-" + digest)
+        cached = blob.stat().st_size if blob.is_file() else 0
+    else:
+        folder = CACHE / "weights" / variant["repo"] / variant["revision"] / variant["quant"]
+        cached = 0
+        for path in folder.rglob("*"):
+            if path.suffix not in (".safetensors", ".gguf", ".incomplete"):
+                continue
+            try:
+                info = path.stat()
+            except FileNotFoundError:
+                continue
+            cached += min(info.st_size, info.st_blocks * 512) if path.suffix == ".incomplete" else info.st_size
+    return max(0, expected - cached)
 
 
 def idle(stop_if_late=True):
@@ -138,6 +159,8 @@ def main():
                         handlers=[logging.StreamHandler(), logging.FileHandler(RESULTS / "bench.log")])
     for logger in ("httpx", "httpcore", "huggingface_hub"):
         logging.getLogger(logger).setLevel(logging.WARNING)
+    for handler in logging.getLogger().handlers:
+        handler.addFilter(lambda event: event.levelno >= logging.WARNING or not event.name.startswith(("httpx", "httpcore")))
     rows = reconcile()
     export()
     device = hardware()
@@ -209,7 +232,7 @@ def main():
                 if needed and needed > installed_bytes and v["backend"] != "ollama":
                     logging.warning("Deferred %s: weights exceed physical memory; no observed OOM.", v)
                     break
-                if needed + 10e9 > shutil.disk_usage(ROOT).free:
+                if remaining_download(v, needed) + 10e9 > shutil.disk_usage(ROOT).free:
                     failures += 1
                     logging.warning("Deferred %s: insufficient free disk with 10 GB reserve.", v)
                     break

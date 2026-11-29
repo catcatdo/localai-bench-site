@@ -1,5 +1,84 @@
 [
   {
+    "id": "38c44288-6289-48c3-aa1b-639e9cb05986",
+    "timestamp": "2026-11-29T01:44:44.434655+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "Llama 3.3",
+      "name": "Llama-3.3-70B-Instruct",
+      "params_b": 70.553706496,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "meta-llama/Llama-3.3-70B-Instruct",
+      "id": "llama-3-3-70b",
+      "file": "model-00001-of-00006.safetensors, model-00002-of-00006.safetensors, model-00003-of-00006.safetensors, model-00004-of-00006.safetensors, model-00005-of-00006.safetensors, model-00006-of-00006.safetensors",
+      "sha256": "0dca755113c2",
+      "artifact_repo": "mlx-community/Llama-3.3-70B-Instruct-3bit",
+      "revision": "abc291acd216b0dab5ba759a438f4714588806f4"
+    },
+    "quant": {
+      "name": "3bit",
+      "file_size_gb": 30.869518365,
+      "bits_per_weight": 3.5002575936106353
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 32768,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 85.56133714000403,
+      "gen_tps": 12.1156257577011,
+      "ttft_ms": 192550.0542089576,
+      "load_time_s": 5.480115166050382,
+      "peak_memory_gb": 37.080813596,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.038468559306322626,
+      "prompt_tps_mean": 85.46404000702259,
+      "prompt_tps_stdev": 0.44325129627133647,
+      "gen_tps_mean": 12.129194379711448,
+      "ttft_ms_mean": 192938.7291809932,
+      "ttft_ms_stdev": 822.5974915442437,
+      "load_time_s_mean": 5.474830666362929,
+      "load_time_s_stdev": 0.011477624139683921,
+      "peak_memory_gb_mean": 37.080813596,
+      "peak_memory_gb_stdev": 0.0,
+      "peak_memory_gb_max": 37.080813596
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "abc291acd216b0dab5ba759a438f4714588806f4",
+    "measurement": {
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
     "id": "f39e82d4-9461-47b6-aaf1-f0e26eafbdb5",
     "timestamp": "2026-11-29T01:39:57.593903+00:00",
     "device": {
