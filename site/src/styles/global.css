@@ -20,3 +20,4 @@ footer{background:#e8edf6;border-top:1px solid var(--line)}.foot{min-height:7rem
 .outcome-ok { background: #d9f5e8; color: #145337; }
 .outcome-oom { background: #fce4de; color: #812f22; }
 .outcome-error { background: #f9edc4; color: #694a12; }
+.calc-fields{min-inline-size:0;margin:0;padding:0;border:0}.instrument-head button{margin-inline-start:auto;color:var(--accent);text-decoration:underline;font-size:.875rem}

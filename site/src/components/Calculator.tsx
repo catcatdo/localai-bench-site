@@ -1,5 +1,5 @@
 import {useEffect,useState} from 'preact/hooks';
-import {assess,availableQuants,backends,date,initial,num,scenariosFor,windowCohort,type Backend,type Catalog,type Selection} from '../lib/engine';
+import {assess,availableQuants,backends,date,num,scenariosFor,windowCohort,type Backend,type Catalog,type Selection} from '../lib/engine';
 import Field from './Field';
 const choices=(items:string[])=>items.map(value=>({label:value,value}));
 function valid(c:Catalog,input:Selection):Selection {
@@ -13,29 +13,61 @@ function valid(c:Catalog,input:Selection):Selection {
  const scenario=scenarios.find(v=>v.prompt===Number(input.prompt)&&v.context===Number(input.context))||scenarios.find(v=>v.prompt===Number(input.prompt))||scenarios[0];
  return {device:d.id,model:m.slug,backend,quant,...scenario};
 }
-export default function Calculator({catalog:c}:{catalog:Catalog}){
- const [s,set]=useState<Selection>(()=>valid(c,initial(c)));
+interface CalculatorProps {
+ catalogUrl:string;
+ defaultSelection:Selection;
+ defaultResult:ReturnType<typeof assess>;
+}
+export default function Calculator({catalogUrl,defaultSelection,defaultResult}:CalculatorProps){
+ const [loaded,setLoaded]=useState<{catalog:Catalog; selection:Selection} | null>(null);
+ const [failure,setFailure]=useState<'network'|'outdated'|null>(null);
+ const [attempt,retry]=useState(0);
  useEffect(()=>{
+  const controller=new AbortController();
+  let catalog:Catalog;
   function restore(){
+   if(!catalog)return;
    const params=new URLSearchParams(location.search);
-   const base=initial(c);
-   const incoming=Object.fromEntries(Object.keys(base).filter(k=>params.has(k)).map(k=>[k,params.get(k)]));
-   set(valid(c,{...base,...incoming}));
+   const incoming=Object.fromEntries(Object.keys(defaultSelection).filter(k=>params.has(k)).map(k=>[k,params.get(k)]));
+   setLoaded({catalog,selection:valid(catalog,{...defaultSelection,...incoming})});
   }
-  restore(); addEventListener('popstate',restore); return ()=>removeEventListener('popstate',restore);
- },[]);
+  async function load(){
+   try {
+    const response=await fetch(catalogUrl,{signal:controller.signal});
+    if(response.status===404 || response.status===410){
+     if(!controller.signal.aborted)setFailure('outdated');
+     return;
+    }
+    if(!response.ok)throw new Error(String(response.status));
+    catalog=await response.json();
+    if(!controller.signal.aborted)restore();
+   } catch {
+    if(!controller.signal.aborted)setFailure('network');
+   }
+  }
+  setFailure(null);
+  void load();
+  addEventListener('popstate',restore);
+  return ()=>{controller.abort();removeEventListener('popstate',restore)};
+ },[catalogUrl,defaultSelection,attempt]);
+ const c=loaded?.catalog;
+ const s=loaded?.selection??defaultSelection;
  function change(p:Partial<Selection>){
+  if(!c)return;
   const next=valid(c,{...s,...p});
-  set(next);
+  setLoaded({catalog:c,selection:next});
   const url=new URL(location.href);
   for(const [key,value] of Object.entries(next))url.searchParams.set(key,String(value));
   history.replaceState(null,'',url);
  }
- const {model:m,device:d,memory,run,fit,speed,budgetHigh,budgetLow}=assess(c,s);
+ const {model:m,device:d,memory,run,fit,speed,budgetHigh,budgetLow}=c?assess(c,s):defaultResult;
+ const models=c?.models??[m];
+ const devices=c?.devices??[d];
  const deviceClass=(d:{chip:string;platform:string})=>d.platform+'/'+d.chip;
- const chips=[...new Map(c.devices.map(v=>[deviceClass(v),v])).values()];
- const bs=backends.filter(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length);
- const scenarios=scenariosFor(s.backend,c.runs,m,d,s.quant);
+ const chips=[...new Map(devices.map(v=>[deviceClass(v),v])).values()];
+ const bs=c?backends.filter(b=>(b!=='mlx'||d.platform==='apple')&&availableQuants(m,b,c.runs).length):[s.backend];
+ const quants=c?availableQuants(m,s.backend,c.runs):[s.quant];
+ const scenarios=c?scenariosFor(s.backend,c.runs,m,d,s.quant):[s];
  const measured=!!run;
  const speedMeasured=run?.status==='ok' && run.results.gen_tps!=null;
  const memoryMeasured=run?.status==='ok'&&run.results.peak_memory_gb!=null;
@@ -47,15 +79,15 @@ export default function Calculator({catalog:c}:{catalog:Catalog}){
   return <i key={i} class={'segment '+['weight','cache','overhead'][index]} />;
  });
  return <section class="instrument" aria-label="Hardware and model calculator">
-  <div class="control-pane"><header class="instrument-head"><span class="icon-controls" aria-hidden="true">☷</span><h2>Run configuration</h2></header>
-  <div class="controls-grid">
-   <Field id="model" label="Language model" value={s.model} options={c.models.map(v=>({value:v.slug,label:v.name}))} change={v=>change({model:v})}/>
-   <Field id="hardware" label="Hardware" value={deviceClass(d)} options={chips.map(v=>({value:deviceClass(v),label:v.chip}))} change={v=>{const members=c.devices.filter(d=>deviceClass(d)===v); change({device:(members.find(d1=>d1.memory_gb===d.memory_gb)||members[0]).id})}}/>
-   <Field id="memory" label={d.platform==='apple'?'Unified memory':'Video memory'} value={d.id} options={c.devices.filter(v=>deviceClass(v)===deviceClass(d)).map(v=>({value:v.id,label:v.memory_gb+' GB · '+v.name}))} change={v=>change({device:v})}/>
+  <div class="control-pane"><header class="instrument-head"><span class="icon-controls" aria-hidden="true">☷</span><h2>Run configuration</h2>{failure&&<button type="button" onClick={()=>failure==='outdated'?location.reload():retry(attempt+1)}>Retry loading options</button>}</header>
+  <fieldset class="controls-grid calc-fields" disabled={!loaded} aria-busy={!loaded&&!failure} aria-label="Run configuration">
+   <Field id="model" label="Language model" value={s.model} options={models.map(v=>({value:v.slug,label:v.name}))} change={v=>change({model:v})}/>
+   <Field id="hardware" label="Hardware" value={deviceClass(d)} options={chips.map(v=>({value:deviceClass(v),label:v.chip}))} change={v=>{const members=devices.filter(d=>deviceClass(d)===v); change({device:(members.find(d1=>d1.memory_gb===d.memory_gb)||members[0]).id})}}/>
+   <Field id="memory" label={d.platform==='apple'?'Unified memory':'Video memory'} value={d.id} options={devices.filter(v=>deviceClass(v)===deviceClass(d)).map(v=>({value:v.id,label:v.memory_gb+' GB · '+v.name}))} change={v=>change({device:v})}/>
    <Field id="runtime" label="Backend" value={s.backend} options={bs.length?choices(bs):[{value:'llama.cpp',label:'No cataloged runtime'}]} change={v=>change({backend:v as Backend})}/>
-   <Field id="quant" label="Quantization" value={s.quant} options={s.quant?choices(availableQuants(m,s.backend,c.runs)):[{value:'',label:'No artifact listed'}]} change={v=>change({quant:v})}/>
+   <Field id="quant" label="Quantization" value={s.quant} options={s.quant?choices(quants):[{value:'',label:'No artifact listed'}]} change={v=>change({quant:v})}/>
    <Field id="context" label="Prompt / context window" value={s.prompt+'/'+s.context} options={scenarios.map(v=>({value:v.prompt+'/'+v.context,label:num(v.prompt,0)+' / '+num(v.context,0)+' · '+windowCohort(v.prompt,v.context,s.backend)}))} change={v=>change(scenarios.find(p=>p.prompt+'/'+p.context===v)!)}/>
-  </div></div>
+  </fieldset></div>
   <div class="display-pane" aria-live="polite" aria-atomic="true">
    <div class="readout-top"><span class="kicker">Configuration result</span><span class={'badge '+(measured?'measured':'estimated')}>{measured?'Measured':'Estimated'}</span></div>
    <div class="fit">{fit}</div><p class="fit-context">{m.name} · {s.quant||'Unspecified quantization'} · {s.backend}</p>

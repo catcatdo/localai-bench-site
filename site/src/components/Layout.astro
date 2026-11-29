@@ -4,7 +4,7 @@ import '@fontsource/barlow-condensed/latin-700.css';
 import '../styles/global.css';
 import Faq from './Faq.astro';
 import Ads from './Ads.astro';
-interface Props {title:string;desc:string;trail?:[string,string][];faq?:[string,string][];og?:string;schema?:object;noindex?:boolean}
+interface Props {title:string;desc:string;trail?:[string,string][];faq?:[string,string][];og?:string;schema?:object;noindex?:boolean;measurements?:{timestamp:string}[]}
 const pageKey = Astro.url.pathname.split('/').filter(Boolean).join('-') || 'home';
 const {title,desc,trail=[],faq=[],og=pageKey,schema,noindex=false}=Astro.props;
 const absolute=(path:string)=>new URL(path,Astro.site).href;
@@ -13,8 +13,10 @@ const bread:[string,string][]=[['Home','/'],...trail];
 const structured=[...(schema?[schema]:[]),...(trail.length?[{'@context':'https://schema.org','@type':'BreadcrumbList',itemListElement:bread.map(([name,url],i)=>({'@type':'ListItem',position:i+1,name,item:absolute(url)}))}]:[]),...(faq.length?[{'@context':'https://schema.org','@type':'FAQPage',mainEntity:faq.map(([name,text])=>({'@type':'Question',name,acceptedAnswer:{'@type':'Answer',text}}))}]:[])];
 const nav=[['Calculator','/calculator/'],['Models','/models/'],['Hardware','/devices/'],['Data','/data/'],['Methodology','/methodology/']];
 const token=import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const latestMeasurement=Astro.props.measurements?.reduce((latest,row)=>Math.max(latest,Date.parse(row.timestamp)), -Infinity);
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="theme-color" content="#182443"/><title>{title} | Local AI Bench</title><meta name="description" content={desc}/><link rel="icon" href="/favicon.svg" type="image/svg+xml"/>{noindex&&<meta name="robots" content="noindex,follow"/>}<link rel="canonical" href={canonical}/><meta property="og:site_name" content="Local AI Bench"/><meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={desc}/><meta property="og:url" content={canonical}/><meta property="og:image" content={absolute('/og/'+og+'.png')}/><meta name="twitter:card" content="summary_large_image"/>{structured.length>0&&<script type="application/ld+json" set:html={JSON.stringify(structured).replaceAll('<','\\u003c')}/>}
+{latestMeasurement!=null&&Number.isFinite(latestMeasurement)&&<meta name="dcterms.modified" content={new Date(latestMeasurement).toISOString()}/>}
 {token&&<script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({token})}></script>}
 </head><body><a href="#main" class="skip">Skip to content</a><header class="mast"><div class="shell mast-inner"><a class="brand" href="/" aria-label="Local AI Bench home"><i class="brandmark" aria-hidden="true"><b></b><b></b><b></b></i>Local AI Bench</a><nav aria-label="Primary">{nav.map(([name,url])=><a href={url} aria-current={Astro.url.pathname.startsWith(url)?'page':undefined}>{name}</a>)}</nav></div></header><main id="main" class="shell">
 {trail.length>0&&<nav class="crumbs" aria-label="Breadcrumb">{bread.map(([name,url],i)=>i===bread.length-1?<span aria-current="page">{name}</span>:<a href={url}>{name}</a>)}</nav>}

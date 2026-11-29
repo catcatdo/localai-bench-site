@@ -42,7 +42,7 @@ export function matchesDevice(r:Run,d:Device) { return r.device.id ? r.device.id
 export function availableQuants(model:Model,backend:Backend,runs:Run[]) {
   return [...new Set([...(model.quantizations?.[backend]||[]), ...runs.filter(r=>matchesModel(r,model)&&r.backend.name===backend).map(r=>r.quant.name)])];
 }
-export function selectRun(runs:Run[],model:Model,device:Device,s:Selection) {
+export function selectRun(runs:Run[],model:Model,device:Device,s:Selection):Run|undefined {
   return runs.filter(r=>matchesModel(r,model)&&matchesDevice(r,device)&&r.backend.name===s.backend&&r.quant.name===s.quant&&
     r.test.context_size===s.context&&r.test.prompt_tokens===s.prompt&&r.test.gen_tokens===128&&r.test.batch===1).sort((a,b)=>b.timestamp.localeCompare(a.timestamp))[0];
 }
