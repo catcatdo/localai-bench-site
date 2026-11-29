@@ -1,5 +1,245 @@
 [
   {
+    "id": "616e0cb1-61e4-4811-94ea-b9bccaf3d4c7",
+    "timestamp": "2026-11-29T03:12:22.675615+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "Gemma 3",
+      "name": "gemma-3-27b-it",
+      "params_b": 27.43240664,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "google/gemma-3-27b-it",
+      "id": "gemma-3-27b",
+      "file": "model-00001-of-00004.safetensors, model-00002-of-00004.safetensors, model-00003-of-00004.safetensors, model-00004-of-00004.safetensors",
+      "sha256": "eff0a71175df",
+      "artifact_repo": "mlx-community/gemma-3-27b-it-4bit",
+      "revision": "83acee3d10064661a7a39ead3732dddb16fe15bb"
+    },
+    "quant": {
+      "name": "4bit",
+      "file_size_gb": 16.834020537,
+      "bits_per_weight": 4.909236220624936
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 16512,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 242.70676812414513,
+      "gen_tps": 25.895215163648842,
+      "ttft_ms": 67608.95308305044,
+      "load_time_s": 2.016040249960497,
+      "peak_memory_gb": 19.585074732,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.03571361529049257,
+      "prompt_tps_mean": 242.69957911072348,
+      "prompt_tps_stdev": 0.02904896852673507,
+      "gen_tps_mean": 25.893930011515252,
+      "ttft_ms_mean": 67621.19920838934,
+      "ttft_ms_stdev": 28.24024447033011,
+      "load_time_s_mean": 2.280666555627249,
+      "load_time_s_stdev": 0.5994562287172498,
+      "peak_memory_gb_mean": 19.585074732,
+      "peak_memory_gb_stdev": 0.0,
+      "peak_memory_gb_max": 19.585074732
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "83acee3d10064661a7a39ead3732dddb16fe15bb",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "dffd8e96-e08c-4ad1-998b-262b68081af1",
+    "timestamp": "2026-11-29T03:10:03.781078+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "Gemma 3",
+      "name": "gemma-3-27b-it",
+      "params_b": 27.43240664,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "google/gemma-3-27b-it",
+      "id": "gemma-3-27b",
+      "file": "model-00001-of-00004.safetensors, model-00002-of-00004.safetensors, model-00003-of-00004.safetensors, model-00004-of-00004.safetensors",
+      "sha256": "eff0a71175df",
+      "artifact_repo": "mlx-community/gemma-3-27b-it-4bit",
+      "revision": "83acee3d10064661a7a39ead3732dddb16fe15bb"
+    },
+    "quant": {
+      "name": "4bit",
+      "file_size_gb": 16.834020537,
+      "bits_per_weight": 4.909236220624936
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 244.91376416549517,
+      "gen_tps": 26.96994913324712,
+      "ttft_ms": 16831.90937503241,
+      "load_time_s": 1.878598332987167,
+      "peak_memory_gb": 18.570002508,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.10236268400296207,
+      "prompt_tps_mean": 244.7111769167937,
+      "prompt_tps_stdev": 2.135327585632552,
+      "gen_tps_mean": 26.999028715545272,
+      "ttft_ms_mean": 16848.054958313394,
+      "ttft_ms_stdev": 142.16429060351595,
+      "load_time_s_mean": 2.119638263985204,
+      "load_time_s_stdev": 0.6435665470255595,
+      "peak_memory_gb_mean": 18.56720680666667,
+      "peak_memory_gb_stdev": 0.004842296752121695,
+      "peak_memory_gb_max": 18.570002508
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "83acee3d10064661a7a39ead3732dddb16fe15bb",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
+    "id": "1e518bb6-7b6a-4117-bbc1-3af3b1915cf8",
+    "timestamp": "2026-11-29T02:47:56.331106+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "Gemma 3",
+      "name": "gemma-3-27b-it",
+      "params_b": 27.43240664,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "google/gemma-3-27b-it",
+      "id": "gemma-3-27b",
+      "file": "model-00001-of-00004.safetensors, model-00002-of-00004.safetensors, model-00003-of-00004.safetensors, model-00004-of-00004.safetensors",
+      "sha256": "eff0a71175df",
+      "artifact_repo": "mlx-community/gemma-3-27b-it-4bit",
+      "revision": "83acee3d10064661a7a39ead3732dddb16fe15bb"
+    },
+    "quant": {
+      "name": "4bit",
+      "file_size_gb": 16.834020537,
+      "bits_per_weight": 4.909236220624936
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 3,
+      "batch": 1
+    },
+    "results": {
+      "prompt_tps": 244.55487759111327,
+      "gen_tps": 28.50058082211185,
+      "ttft_ms": 2202.3192499764264,
+      "load_time_s": 1.3470602500019595,
+      "peak_memory_gb": 16.777021044,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.22718845120345596,
+      "prompt_tps_mean": 244.42861356186202,
+      "prompt_tps_stdev": 0.3176896303775949,
+      "gen_tps_mean": 28.369490067935,
+      "ttft_ms_mean": 2206.0942916432396,
+      "ttft_ms_stdev": 7.9927246139226655,
+      "load_time_s_mean": 1.3509161526259656,
+      "load_time_s_stdev": 0.013814929573625987,
+      "peak_memory_gb_mean": 16.777021044,
+      "peak_memory_gb_stdev": 0.0,
+      "peak_memory_gb_max": 16.777021044
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2",
+    "protocol": 1,
+    "artifact_revision": "83acee3d10064661a7a39ead3732dddb16fe15bb",
+    "measurement": {
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null
+    },
+    "preflight": {
+      "services": {
+        "comfyui": "online, queue empty",
+        "ollama": "online, no loaded models"
+      },
+      "prior_busy": []
+    }
+  },
+  {
     "id": "fc060e59-a9d3-4734-9374-12ebb10994af",
     "timestamp": "2026-11-29T02:37:43.302876+00:00",
     "device": {
