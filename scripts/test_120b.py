@@ -13,12 +13,13 @@ import run_120b as runner
 
 class PairedProfiles(unittest.TestCase):
     def test_insufficient_physical_space_never_starts_download(self):
-        with tempfile.TemporaryDirectory() as folder, patch.object(runner, "OLLAMA_STORE", Path(folder)), \
+        with tempfile.TemporaryDirectory() as folder, patch.object(runner, "CACHE", Path(folder)), \
+             patch.object(runner, "OLLAMA_STORE", Path(folder)), \
              patch.object(runner.shutil, "disk_usage", return_value=Mock(free=42_000_000_000)), \
              patch.object(runner, "event"):
             backend = Mock()
             with self.assertRaises(runner.Deferred):
-                runner.stage({"backend": "ollama", "quant": "MXFP4"}, backend)
+                runner.stage({"backend": "ollama", "quant": "MXFP4", "sha256": "fixed", "expected_bytes": 65_000_000_000}, backend)
             backend.prepare.assert_not_called()
 
     def test_guard_restores_after_loss_of_owner_or_end_of_window(self):

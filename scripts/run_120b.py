@@ -142,11 +142,38 @@ class LimitGuard:
 def stage(variant, backend):
     location = OLLAMA_STORE if variant["backend"] == "ollama" else CACHE / "weights"
     location.mkdir(parents=True, exist_ok=True)
-    free = shutil.disk_usage(location).free
+    size = variant.get("expected_bytes") or variant["download_bytes"]
+    revision = variant.get("sha256") or variant["revision"]
+    receipt = CACHE / f"120b-staging-{variant['backend']}-{revision}.json"
+    if variant["backend"] == "ollama":
+        files = (location / "blobs").glob("sha256-" + revision + "*")
+    else:
+        files = (location / variant["repo"] / revision / variant["quant"]).rglob("*")
+    cached = 0
+    for path in files:
+        if path.is_file() and (path.name.endswith((".gguf", ".safetensors", ".incomplete", "-partial"))
+                               or path.name == "sha256-" + revision):
+            info = path.stat()
+            cached += min(info.st_size, info.st_blocks * 512)
+    cached = min(size, cached)
+    volume = location.stat().st_dev
+    previous = json.loads(receipt.read_text()) if receipt.is_file() else {}
+    already_started = previous.get("volume") == volume and previous.get("free_bytes", 0) >= REQUIRED_FREE and cached > 0
+    # APFS can expose the released blocks shortly after the preceding artifact was removed.
+    cleanup = CACHE / "120b-recent-cleanup"
+    can_reclaim = cleanup.exists() and time.time() - cleanup.stat().st_mtime < 120
+    timeout = time.monotonic() + (120 if can_reclaim else 0)
+    while True:
+        free = shutil.disk_usage(location).free
+        if free >= REQUIRED_FREE or (already_started and free + cached >= REQUIRED_FREE):
+            break
+        if time.monotonic() >= timeout:
+            raise Deferred(f"Physical storage has {free / 1e9:.2f} GB available; 70 GB is required before a 120B download.")
+        time.sleep(10)
     event("checked physical disk before staging", engine=variant["backend"], quant=variant["quant"],
-          free_bytes=free, required_free_bytes=REQUIRED_FREE)
-    if free < REQUIRED_FREE:
-        raise Deferred(f"Physical storage has {free / 1e9:.2f} GB available; 70 GB is required before a 120B download.")
+          free_bytes=free, required_free_bytes=REQUIRED_FREE, existing_pinned_bytes=cached)
+    if free >= REQUIRED_FREE:
+        receipt.write_text(json.dumps({"volume": volume, "free_bytes": free}))
     if variant["backend"] == "ollama":
         backend.verify_private_daemon()
     artifact = backend.prepare(variant)
@@ -229,6 +256,9 @@ def run(args, lock, directory):
                         return 75
             finally:
                 backend.cleanup(variant, artifact)
+                revision = variant.get("sha256") or variant["revision"]
+                (CACHE / f"120b-staging-{variant['backend']}-{revision}.json").unlink(missing_ok=True)
+                (CACHE / "120b-recent-cleanup").touch()
                 event("private weights removed", engine=variant["backend"], quant=variant["quant"])
         return 75 if pending() else 0
     finally:
