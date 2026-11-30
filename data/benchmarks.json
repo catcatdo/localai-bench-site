@@ -1,5 +1,152 @@
 [
   {
+    "id": "ff132703-5189-45f5-8f07-8688e1784738",
+    "timestamp": "2026-11-30T07:31:08.825394+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-120b",
+      "params_b": 116.829156672,
+      "active_params_b": 5.1,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-120b",
+      "id": "gpt-oss-120b",
+      "file": "sha256-a5b03e4c678e1671191c0115861445b61529f518e751ce38a2bb6030cca9b1d0",
+      "sha256": "a5b03e4c678e",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "MXFP4",
+      "file_size_gb": 65.369800832,
+      "bits_per_weight": 4.476266212587799
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 16512,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "46782d1649279c92bb5758b22fae2b4f767f37c7877879b56e881da067a4ad82",
+      "prompt_word_count": 16335
+    },
+    "results": {
+      "prompt_tps": 515.5816003704484,
+      "gen_tps": 27.256207068812127,
+      "ttft_ms": null,
+      "load_time_s": 20.036423958,
+      "peak_memory_gb": 60.2136576,
+      "avg_power_w": null,
+      "gen_tps_stdev": 1.539044294975342,
+      "gen_tps_min": 24.455020816381197,
+      "gen_tps_max": 27.68961327993853,
+      "gen_tps_variation_pct": 10.277241603569207,
+      "prompt_tps_min": 495.73991663678225,
+      "prompt_tps_max": 532.1278351380664,
+      "prompt_tps_variation_pct": 3.848408034617567,
+      "prompt_tps_mean": 511.97473350217695,
+      "prompt_tps_stdev": 14.488056295358911,
+      "gen_tps_mean": 26.397060052423356,
+      "load_time_s_mean": 20.4857260334,
+      "load_time_s_stdev": 0.9693009276565364,
+      "load_time_s_min": 19.548398709,
+      "load_time_s_max": 21.9516425,
+      "load_time_s_variation_pct": 9.558684453945702,
+      "peak_memory_gb_mean": 60.0998772736,
+      "peak_memory_gb_stdev": 0.4481091800792212,
+      "peak_memory_gb_min": 59.331608576,
+      "peak_memory_gb_max": 60.494430208,
+      "peak_memory_gb_variation_pct": 1.4648653796443634
+    },
+    "status": "ok",
+    "notes": "Ollama reported partial GPU residency.",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "a5b03e4c678e1671191c0115861445b61529f518e751ce38a2bb6030cca9b1d0",
+    "measurement": {
+      "gpu_memory_profile": "wired-57344",
+      "wired_limit_mb": 57344,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private runner RSS",
+      "power": null,
+      "ollama_reported_residency_bytes": [
+        {
+          "size": 65604660753,
+          "size_vram": 58123249253
+        },
+        {
+          "size": 65604660753,
+          "size_vram": 58123249253
+        },
+        {
+          "size": 65604660753,
+          "size_vram": 58123249253
+        },
+        {
+          "size": 65604660753,
+          "size_vram": 58123249253
+        },
+        {
+          "size": 65604660753,
+          "size_vram": 58123249253
+        }
+      ],
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 57344,
+      "metal_recommended_working_set_bytes": 60129542144,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 6.9,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 57344,
+      "metal_recommended_working_set_bytes": 60129542144,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 23.0,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
     "id": "0051f52d-3b6f-4fbe-b1f1-5940f432f3ab",
     "timestamp": "2026-11-30T07:05:34.906922+00:00",
     "device": {
