@@ -1,5 +1,389 @@
 [
   {
+    "id": "990238b6-58d2-4a8a-ad75-2f0a495120a8",
+    "timestamp": "2026-11-30T04:13:44.794454+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-120b",
+      "params_b": 116.829156672,
+      "active_params_b": 5.1,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-120b",
+      "id": "gpt-oss-120b",
+      "file": "model-00001-of-00013.safetensors, model-00002-of-00013.safetensors, model-00003-of-00013.safetensors, model-00004-of-00013.safetensors, model-00005-of-00013.safetensors, model-00006-of-00013.safetensors, model-00007-of-00013.safetensors, model-00008-of-00013.safetensors, model-00009-of-00013.safetensors, model-00010-of-00013.safetensors, model-00011-of-00013.safetensors, model-00012-of-00013.safetensors, model-00013-of-00013.safetensors",
+      "sha256": "88e4c802216d",
+      "artifact_repo": "mlx-community/gpt-oss-120b-MXFP4-Q8",
+      "revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b"
+    },
+    "quant": {
+      "name": "MXFP4-Q8",
+      "file_size_gb": 63.386948506,
+      "bits_per_weight": 4.34048830354635
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 16512,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "46782d1649279c92bb5758b22fae2b4f767f37c7877879b56e881da067a4ad82",
+      "prompt_word_count": 16335
+    },
+    "results": {
+      "prompt_tps": null,
+      "gen_tps": null,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": null,
+      "avg_power_w": null,
+      "gen_tps_stdev": null,
+      "gen_tps_min": null,
+      "gen_tps_max": null,
+      "gen_tps_variation_pct": null,
+      "prompt_tps_min": null,
+      "prompt_tps_max": null,
+      "prompt_tps_variation_pct": null
+    },
+    "status": "oom",
+    "notes": "Backend exited 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"$PROJECT/backends/mlx.py\", line 58, in <module>\n    worker()\n    ~~~~~~^^\n  File \"$PROJECT/backends/mlx.py\", line 47, in worker\n    for response in stream_generate(model, tok, prompt, max_tokens=test[\"gen_tokens\"],\n                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    max_kv_size=test[\"context_size\"], sampler=make_sampler(temp=0.0)):\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 734, in stream_generate\n    for n, (token, logprobs, from_draft) in enumerate(token_generator):\n                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 722, in <genexpr>\n    (token, logprobs, False) for token, logprobs in token_generator\n                                                    ^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 450, in generate_step\n    mx.eval([c.state for c in prompt_cache])\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 8.7,
+      "sustained_competing_processes": 0
+    },
+    "last_sample_preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 8.7,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 2.9,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
+    "id": "3ef2045d-2696-4e01-84e2-f294efeec89e",
+    "timestamp": "2026-11-30T04:12:13.114818+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-120b",
+      "params_b": 116.829156672,
+      "active_params_b": 5.1,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-120b",
+      "id": "gpt-oss-120b",
+      "file": "model-00001-of-00013.safetensors, model-00002-of-00013.safetensors, model-00003-of-00013.safetensors, model-00004-of-00013.safetensors, model-00005-of-00013.safetensors, model-00006-of-00013.safetensors, model-00007-of-00013.safetensors, model-00008-of-00013.safetensors, model-00009-of-00013.safetensors, model-00010-of-00013.safetensors, model-00011-of-00013.safetensors, model-00012-of-00013.safetensors, model-00013-of-00013.safetensors",
+      "sha256": "88e4c802216d",
+      "artifact_repo": "mlx-community/gpt-oss-120b-MXFP4-Q8",
+      "revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b"
+    },
+    "quant": {
+      "name": "MXFP4-Q8",
+      "file_size_gb": 63.386948506,
+      "bits_per_weight": 4.34048830354635
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "6f97d13e8e63dce8f048415213506f1a9128cd604c5bbb6c9ab1f9518930b1be",
+      "prompt_word_count": 4047
+    },
+    "results": {
+      "prompt_tps": null,
+      "gen_tps": null,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": null,
+      "avg_power_w": null,
+      "gen_tps_stdev": null,
+      "gen_tps_min": null,
+      "gen_tps_max": null,
+      "gen_tps_variation_pct": null,
+      "prompt_tps_min": null,
+      "prompt_tps_max": null,
+      "prompt_tps_variation_pct": null
+    },
+    "status": "oom",
+    "notes": "Backend exited 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"$PROJECT/backends/mlx.py\", line 58, in <module>\n    worker()\n    ~~~~~~^^\n  File \"$PROJECT/backends/mlx.py\", line 47, in worker\n    for response in stream_generate(model, tok, prompt, max_tokens=test[\"gen_tokens\"],\n                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    max_kv_size=test[\"context_size\"], sampler=make_sampler(temp=0.0)):\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 734, in stream_generate\n    for n, (token, logprobs, from_draft) in enumerate(token_generator):\n                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 722, in <genexpr>\n    (token, logprobs, False) for token, logprobs in token_generator\n                                                    ^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 450, in generate_step\n    mx.eval([c.state for c in prompt_cache])\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 9.6,
+      "sustained_competing_processes": 0
+    },
+    "last_sample_preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 9.6,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 2.8,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
+    "id": "98a1eae8-e5da-464f-8c12-49398bab32ba",
+    "timestamp": "2026-11-30T04:09:56.490062+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "gpt-oss",
+      "name": "gpt-oss-120b",
+      "params_b": 116.829156672,
+      "active_params_b": 5.1,
+      "architecture": "moe",
+      "hf_repo": "openai/gpt-oss-120b",
+      "id": "gpt-oss-120b",
+      "file": "model-00001-of-00013.safetensors, model-00002-of-00013.safetensors, model-00003-of-00013.safetensors, model-00004-of-00013.safetensors, model-00005-of-00013.safetensors, model-00006-of-00013.safetensors, model-00007-of-00013.safetensors, model-00008-of-00013.safetensors, model-00009-of-00013.safetensors, model-00010-of-00013.safetensors, model-00011-of-00013.safetensors, model-00012-of-00013.safetensors, model-00013-of-00013.safetensors",
+      "sha256": "88e4c802216d",
+      "artifact_repo": "mlx-community/gpt-oss-120b-MXFP4-Q8",
+      "revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b"
+    },
+    "quant": {
+      "name": "MXFP4-Q8",
+      "file_size_gb": 63.386948506,
+      "bits_per_weight": 4.34048830354635
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "164f39f0bce22c563df31d7d048bed276b587b803de9357a106a05399a8ace86",
+      "prompt_word_count": 463
+    },
+    "results": {
+      "prompt_tps": null,
+      "gen_tps": null,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": null,
+      "avg_power_w": null,
+      "gen_tps_stdev": null,
+      "gen_tps_min": null,
+      "gen_tps_max": null,
+      "gen_tps_variation_pct": null,
+      "prompt_tps_min": null,
+      "prompt_tps_max": null,
+      "prompt_tps_variation_pct": null
+    },
+    "status": "oom",
+    "notes": "Backend exited 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"$PROJECT/backends/mlx.py\", line 58, in <module>\n    worker()\n    ~~~~~~^^\n  File \"$PROJECT/backends/mlx.py\", line 47, in worker\n    for response in stream_generate(model, tok, prompt, max_tokens=test[\"gen_tokens\"],\n                    ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n                                    max_kv_size=test[\"context_size\"], sampler=make_sampler(temp=0.0)):\n                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 734, in stream_generate\n    for n, (token, logprobs, from_draft) in enumerate(token_generator):\n                                            ~~~~~~~~~^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 722, in <genexpr>\n    (token, logprobs, False) for token, logprobs in token_generator\n                                                    ^^^^^^^^^^^^^^^\n  File \"$PROJECT/.venv/lib/python3.13/site-packages/mlx_lm/generate.py\", line 450, in generate_step\n    mx.eval([c.state for c in prompt_cache])\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: [METAL] Command buffer execution failed: Insufficient Memory (00000008:kIOGPUCommandBufferCallbackErrorOutOfMemory).",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "81e5ac3ad0af6efb1298a8e8c7a10ed2990c137b",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 10.3,
+      "sustained_competing_processes": 0
+    },
+    "last_sample_preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 10.3,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 5.1,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
     "id": "48aa3418-6a10-4c17-b450-0dc7e527a9cb",
     "timestamp": "2026-11-30T02:54:27.010143+00:00",
     "device": {
