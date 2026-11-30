@@ -1,5 +1,380 @@
 [
   {
+    "id": "392d6bf5-d656-478d-bc07-492be057612f",
+    "timestamp": "2026-11-30T17:08:14.223504+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Llama 3.1",
+      "name": "Llama-3.1-8B-Instruct",
+      "params_b": 8.030261248,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "id": "llama-3-1-8b",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf",
+      "sha256": "9da71c45c90a",
+      "artifact_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067"
+    },
+    "quant": {
+      "name": "Q8_0",
+      "file_size_gb": 8.54077584,
+      "bits_per_weight": 8.508590768079578
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 16512,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "bc516b095d1aa37997e7d9a8ff76d508dcd75f75a577733c213c52bcf146ac78",
+      "prompt_word_count": 16334
+    },
+    "results": {
+      "prompt_tps": 666.944478785373,
+      "gen_tps": 44.122730675894225,
+      "ttft_ms": null,
+      "load_time_s": 0.6386803749483079,
+      "peak_memory_gb": 10.952081408,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.0840831690696368,
+      "gen_tps_min": 44.052863436123346,
+      "gen_tps_max": 44.27175747722096,
+      "gen_tps_variation_pct": 0.3377551639344762,
+      "prompt_tps_min": 666.7829250013684,
+      "prompt_tps_max": 667.024470361034,
+      "prompt_tps_variation_pct": 0.02422297344732511,
+      "prompt_tps_mean": 666.9381646555465,
+      "prompt_tps_stdev": 0.09837058071593438,
+      "gen_tps_mean": 44.131098094161445,
+      "load_time_s_mean": 0.6391024167882279,
+      "load_time_s_stdev": 0.0057592652873489705,
+      "load_time_s_min": 0.632394416956231,
+      "load_time_s_max": 0.6467094169929624,
+      "load_time_s_variation_pct": 1.2571299134256828,
+      "peak_memory_gb_mean": 10.9521436672,
+      "peak_memory_gb_stdev": 0.00043846718644269554,
+      "peak_memory_gb_min": 10.95155712,
+      "peak_memory_gb_max": 10.952638464,
+      "peak_memory_gb_variation_pct": 0.00508630258713184
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private llama-server RSS",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 12.2,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 6.8,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
+    "id": "bc8045ed-31eb-43b6-8965-a39768dc2d69",
+    "timestamp": "2026-11-30T16:57:40.448745+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Llama 3.1",
+      "name": "Llama-3.1-8B-Instruct",
+      "params_b": 8.030261248,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "id": "llama-3-1-8b",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf",
+      "sha256": "9da71c45c90a",
+      "artifact_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067"
+    },
+    "quant": {
+      "name": "Q8_0",
+      "file_size_gb": 8.54077584,
+      "bits_per_weight": 8.508590768079578
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "3c3deca0a509c7c44c3db3c0aff569b59912cf00ef8b9af25649b7bc8adc6454",
+      "prompt_word_count": 4046
+    },
+    "results": {
+      "prompt_tps": 864.0480694242373,
+      "gen_tps": 52.690295982551625,
+      "ttft_ms": null,
+      "load_time_s": 0.5417162079829723,
+      "peak_memory_gb": 9.313058816,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.039574681879869955,
+      "gen_tps_min": 52.61027756271083,
+      "gen_tps_max": 52.7084682172087,
+      "gen_tps_variation_pct": 0.15186557286999428,
+      "prompt_tps_min": 863.7532567356832,
+      "prompt_tps_max": 865.0312591801337,
+      "prompt_tps_variation_pct": 0.11378877989410777,
+      "prompt_tps_mean": 864.3336159866577,
+      "prompt_tps_stdev": 0.6423010242140262,
+      "gen_tps_mean": 52.672575138142555,
+      "load_time_s_mean": 0.5427880496019497,
+      "load_time_s_stdev": 0.00748026371587769,
+      "load_time_s_min": 0.5359901660121977,
+      "load_time_s_max": 0.5547541660489514,
+      "load_time_s_variation_pct": 2.4067875160177974,
+      "peak_memory_gb_mean": 9.3129408512,
+      "peak_memory_gb_stdev": 0.0004002192356638878,
+      "peak_memory_gb_min": 9.312256,
+      "peak_memory_gb_max": 9.313304576,
+      "peak_memory_gb_variation_pct": 0.008620325672387614
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private llama-server RSS",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 12.3,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 6.9,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
+    "id": "2f989a12-0f99-4ec1-a2f3-06d565cac9b7",
+    "timestamp": "2026-11-30T16:54:10.014370+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Llama 3.1",
+      "name": "Llama-3.1-8B-Instruct",
+      "params_b": 8.030261248,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "meta-llama/Llama-3.1-8B-Instruct",
+      "id": "llama-3-1-8b",
+      "file": "Meta-Llama-3.1-8B-Instruct-Q8_0.gguf",
+      "sha256": "9da71c45c90a",
+      "artifact_repo": "bartowski/Meta-Llama-3.1-8B-Instruct-GGUF",
+      "revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067"
+    },
+    "quant": {
+      "name": "Q8_0",
+      "file_size_gb": 8.54077584,
+      "bits_per_weight": 8.508590768079578
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+      "prompt_word_count": 462
+    },
+    "results": {
+      "prompt_tps": 937.6636790846059,
+      "gen_tps": 56.00553528723564,
+      "ttft_ms": null,
+      "load_time_s": 0.5409583750879392,
+      "peak_memory_gb": 8.834727936,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.01812768863056837,
+      "gen_tps_min": 55.98297059747936,
+      "gen_tps_max": 56.028414788501564,
+      "gen_tps_variation_pct": 0.04085221424736694,
+      "prompt_tps_min": 930.6891098467635,
+      "prompt_tps_max": 938.0588045613109,
+      "prompt_tps_variation_pct": 0.743824187010348,
+      "prompt_tps_mean": 936.3121173545417,
+      "prompt_tps_stdev": 3.157464600760563,
+      "gen_tps_mean": 56.00621670900865,
+      "load_time_s_mean": 0.542314583179541,
+      "load_time_s_stdev": 0.005688166863664953,
+      "load_time_s_min": 0.5343142919009551,
+      "load_time_s_max": 0.5484815830131993,
+      "load_time_s_variation_pct": 1.3907184492775586,
+      "peak_memory_gb_mean": 8.8347344896,
+      "peak_memory_gb_stdev": 0.0004423073143555815,
+      "peak_memory_gb_min": 8.834072576,
+      "peak_memory_gb_max": 8.83515392,
+      "peak_memory_gb_variation_pct": 0.0074179986610474
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "bf5b95e96dac0462e2a09145ec66cae9a3f12067",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private llama-server RSS",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 12.9,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 6.4,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
     "id": "dd046d67-be3f-4f4a-9930-0330e201ca8b",
     "timestamp": "2026-11-30T16:40:56.948955+00:00",
     "device": {
