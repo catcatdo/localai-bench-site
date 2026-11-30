@@ -1,0 +1,148 @@
+{
+  "record": {
+    "id": "bb89448d-85f7-485e-8bf1-2063b45940e3",
+    "timestamp": "2026-11-30T18:46:29.435567+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "mlx",
+      "version": "mlx-lm 0.32.2 / mlx 0.32.5"
+    },
+    "model": {
+      "family": "Gemma 3",
+      "name": "gemma-3-4b-it",
+      "params_b": 4.300079472,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "google/gemma-3-4b-it",
+      "id": "gemma-3-4b",
+      "file": "model-00001-of-00002.safetensors, model-00002-of-00002.safetensors",
+      "sha256": "939a0c3e3458",
+      "artifact_repo": "mlx-community/gemma-3-4b-it-8bit",
+      "revision": "61cfff4de4bc5b975437be840d504f07f0424df2"
+    },
+    "quant": {
+      "name": "8bit",
+      "file_size_gb": 5.676143295,
+      "bits_per_weight": 10.560071425582247
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+      "prompt_word_count": 462
+    },
+    "results": {
+      "prompt_tps": null,
+      "gen_tps": null,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": null,
+      "avg_power_w": null,
+      "gen_tps_stdev": null,
+      "gen_tps_min": null,
+      "gen_tps_max": null,
+      "gen_tps_variation_pct": null,
+      "prompt_tps_min": null,
+      "prompt_tps_max": null,
+      "prompt_tps_variation_pct": null
+    },
+    "status": "error",
+    "notes": "Backend exited 1: Traceback (most recent call last):\n  File \"<frozen runpy>\", line 203, in _run_module_as_main\n  File \"<frozen runpy>\", line 88, in _run_code\n  File \"$PROJECT/backends/mlx.py\", line 58, in <module>\n    worker()\n    ~~~~~~^^\n  File \"$PROJECT/backends/mlx.py\", line 42, in worker\n    passage, count = fixed_prompt(target, lambda value: len(tokenize(value)), test.get(\"prompt_word_count\"))\n                     ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"$PROJECT/backends/prompt.py\", line 25, in fixed_prompt\n    raise ValueError(f\"Fixed prompt tokenized to {observed} tokens, expected {target}\")\nValueError: Fixed prompt tokenized to 511 tokens, expected 512",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "61cfff4de4bc5b975437be840d504f07f0424df2",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "MLX peak allocated bytes",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 11.9,
+      "sustained_competing_processes": 0
+    },
+    "last_sample_preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 11.9,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 15.5,
+      "sustained_competing_processes": 0
+    }
+  },
+  "samples": [],
+  "warmup": null,
+  "weights": [
+    {
+      "file": "model-00001-of-00002.safetensors",
+      "sha256": "6556f7057794310ca9a3b05922f23df06e7509dec5516d07270e9ece7f9c744a",
+      "bytes": 4957036416
+    },
+    {
+      "file": "model-00002-of-00002.safetensors",
+      "sha256": "3b68e4a8c7287bf65a8eb64fd3d8601c0f0ed67e19f0ca3bda295a1a0f784e23",
+      "bytes": 719106879
+    }
+  ],
+  "thermal": [
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  ]
+}
