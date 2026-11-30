@@ -1,5 +1,446 @@
 [
   {
+    "id": "1eee3352-0e65-4819-b10e-e9d8e2a0a925",
+    "timestamp": "2026-11-30T12:36:16.350458+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-14B",
+      "params_b": 14.7683072,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "Qwen/Qwen3-14B",
+      "id": "qwen3-14b",
+      "file": "sha256-6335adf2028978aee1cd610abcb7047e9b882ad2ebb8214ceee799fd3ddf423b",
+      "sha256": "6335adf20289",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "Q8_0",
+      "file_size_gb": 15.895141696,
+      "bits_per_weight": 8.610406856108735
+    },
+    "test": {
+      "prompt_tokens": 16384,
+      "gen_tokens": 128,
+      "context_size": 16512,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "46782d1649279c92bb5758b22fae2b4f767f37c7877879b56e881da067a4ad82",
+      "prompt_word_count": 16335
+    },
+    "results": {
+      "prompt_tps": 377.6237028202871,
+      "gen_tps": 26.247499566813726,
+      "ttft_ms": null,
+      "load_time_s": 1.277970917,
+      "peak_memory_gb": 18.964463616,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.03389567613969306,
+      "gen_tps_min": 26.19123571682445,
+      "gen_tps_max": 26.28597456380171,
+      "gen_tps_variation_pct": 0.21435889481988085,
+      "prompt_tps_min": 377.4866101001998,
+      "prompt_tps_max": 377.69985720298916,
+      "prompt_tps_variation_pct": 0.036304055879816645,
+      "prompt_tps_mean": 377.600306896469,
+      "prompt_tps_stdev": 0.07996526412780373,
+      "gen_tps_mean": 26.242520360718405,
+      "load_time_s_mean": 1.2780548418,
+      "load_time_s_stdev": 0.0014128485843363276,
+      "load_time_s_min": 1.276585667,
+      "load_time_s_max": 1.280070625,
+      "load_time_s_variation_pct": 0.16430013954691847,
+      "peak_memory_gb_mean": 18.9642539008,
+      "peak_memory_gb_stdev": 0.0007824453619896754,
+      "peak_memory_gb_min": 18.96341504,
+      "peak_memory_gb_max": 18.965266432,
+      "peak_memory_gb_variation_pct": 0.005529162444194206
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "6335adf2028978aee1cd610abcb7047e9b882ad2ebb8214ceee799fd3ddf423b",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private runner RSS",
+      "power": null,
+      "ollama_reported_residency_bytes": [
+        {
+          "size": 17294300282,
+          "size_vram": 17294300282
+        },
+        {
+          "size": 17294300282,
+          "size_vram": 17294300282
+        },
+        {
+          "size": 17294300282,
+          "size_vram": 17294300282
+        },
+        {
+          "size": 17294300282,
+          "size_vram": 17294300282
+        },
+        {
+          "size": 17294300282,
+          "size_vram": 17294300282
+        }
+      ],
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 12.5,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 8.1,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
+    "id": "059c3937-4c5c-4d74-89de-c1c19f983cbe",
+    "timestamp": "2026-11-30T12:29:07.740779+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-14B",
+      "params_b": 14.7683072,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "Qwen/Qwen3-14B",
+      "id": "qwen3-14b",
+      "file": "sha256-6335adf2028978aee1cd610abcb7047e9b882ad2ebb8214ceee799fd3ddf423b",
+      "sha256": "6335adf20289",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "Q8_0",
+      "file_size_gb": 15.895141696,
+      "bits_per_weight": 8.610406856108735
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "6f97d13e8e63dce8f048415213506f1a9128cd604c5bbb6c9ab1f9518930b1be",
+      "prompt_word_count": 4047
+    },
+    "results": {
+      "prompt_tps": 470.0231706734918,
+      "gen_tps": 29.836190000083025,
+      "ttft_ms": null,
+      "load_time_s": 1.278862125,
+      "peak_memory_gb": 16.898523136,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.04657646133605707,
+      "gen_tps_min": 29.809355207300626,
+      "gen_tps_max": 29.92980058802705,
+      "gen_tps_variation_pct": 0.3137484643440185,
+      "prompt_tps_min": 469.39328854691837,
+      "prompt_tps_max": 470.5520140338462,
+      "prompt_tps_variation_pct": 0.1340108670963749,
+      "prompt_tps_mean": 470.0203670086177,
+      "prompt_tps_stdev": 0.45093838037319983,
+      "gen_tps_mean": 29.853888577386538,
+      "load_time_s_mean": 1.279953425,
+      "load_time_s_stdev": 0.0057530370688017845,
+      "load_time_s_min": 1.27517,
+      "load_time_s_max": 1.2898125,
+      "load_time_s_variation_pct": 0.8562592312286953,
+      "peak_memory_gb_mean": 16.8987656192,
+      "peak_memory_gb_stdev": 0.0008987635808126211,
+      "peak_memory_gb_min": 16.898048,
+      "peak_memory_gb_max": 16.900308992,
+      "peak_memory_gb_variation_pct": 0.010568118797277601
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "6335adf2028978aee1cd610abcb7047e9b882ad2ebb8214ceee799fd3ddf423b",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private runner RSS",
+      "power": null,
+      "ollama_reported_residency_bytes": [
+        {
+          "size": 15255868538,
+          "size_vram": 15255868538
+        },
+        {
+          "size": 15255868538,
+          "size_vram": 15255868538
+        },
+        {
+          "size": 15255868538,
+          "size_vram": 15255868538
+        },
+        {
+          "size": 15255868538,
+          "size_vram": 15255868538
+        },
+        {
+          "size": 15255868538,
+          "size_vram": 15255868538
+        }
+      ],
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 16.8,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 6.2,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
+    "id": "2eacfd10-132c-4d23-af68-259df0ccd3d4",
+    "timestamp": "2026-11-30T11:49:40.749167+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "ollama",
+      "version": "0.40.16"
+    },
+    "model": {
+      "family": "Qwen3",
+      "name": "Qwen3-14B",
+      "params_b": 14.7683072,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "Qwen/Qwen3-14B",
+      "id": "qwen3-14b",
+      "file": "sha256-6335adf2028978aee1cd610abcb7047e9b882ad2ebb8214ceee799fd3ddf423b",
+      "sha256": "6335adf20289",
+      "artifact_repo": null,
+      "revision": null
+    },
+    "quant": {
+      "name": "Q8_0",
+      "file_size_gb": 15.895141696,
+      "bits_per_weight": 8.610406856108735
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "164f39f0bce22c563df31d7d048bed276b587b803de9357a106a05399a8ace86",
+      "prompt_word_count": 463
+    },
+    "results": {
+      "prompt_tps": 501.00200400801606,
+      "gen_tps": 31.389828812625773,
+      "ttft_ms": null,
+      "load_time_s": 1.024214791,
+      "peak_memory_gb": 16.231186432,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.03957164230459749,
+      "gen_tps_min": 31.314770198516072,
+      "gen_tps_max": 31.40945512938487,
+      "gen_tps_variation_pct": 0.23911762806272402,
+      "prompt_tps_min": 500.82264031348365,
+      "prompt_tps_max": 501.34197103770936,
+      "prompt_tps_variation_pct": 0.06785741912678231,
+      "prompt_tps_mean": 501.04599090535896,
+      "prompt_tps_stdev": 0.18982116730168277,
+      "gen_tps_mean": 31.37272431028968,
+      "load_time_s_mean": 1.0248064496,
+      "load_time_s_stdev": 0.002408471055692716,
+      "load_time_s_min": 1.022132583,
+      "load_time_s_max": 1.028072583,
+      "load_time_s_variation_pct": 0.37665849330621776,
+      "peak_memory_gb_mean": 16.230989824,
+      "peak_memory_gb_stdev": 0.0011103711313824862,
+      "peak_memory_gb_min": 16.229203968,
+      "peak_memory_gb_max": 16.232022016,
+      "peak_memory_gb_variation_pct": 0.012213919224614178
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "6335adf2028978aee1cd610abcb7047e9b882ad2ebb8214ceee799fd3ddf423b",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private runner RSS",
+      "power": null,
+      "ollama_reported_residency_bytes": [
+        {
+          "size": 14511620750,
+          "size_vram": 14511620750
+        },
+        {
+          "size": 14511620750,
+          "size_vram": 14511620750
+        },
+        {
+          "size": 14511620750,
+          "size_vram": 14511620750
+        },
+        {
+          "size": 14511620750,
+          "size_vram": 14511620750
+        },
+        {
+          "size": 14511620750,
+          "size_vram": 14511620750
+        }
+      ],
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 9.9,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 6.8,
+      "sustained_competing_processes": 0
+    }
+  },
+  {
     "id": "3e9bae8a-5930-449e-9a9f-9998e2a008bd",
     "timestamp": "2026-11-30T11:20:53.644436+00:00",
     "device": {
