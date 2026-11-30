@@ -1,0 +1,143 @@
+{
+  "record": {
+    "id": "cce3df16-c1fd-48f8-bc06-872ed1b96baf",
+    "timestamp": "2026-11-30T18:50:56.255118+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "Gemma 3",
+      "name": "gemma-3-4b-it",
+      "params_b": 4.300079472,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "google/gemma-3-4b-it",
+      "id": "gemma-3-4b",
+      "file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+      "sha256": "499603024258",
+      "artifact_repo": "bartowski/google_gemma-3-4b-it-GGUF",
+      "revision": "71506238f970075ca85125cd749c28b1b0eee84e"
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 2.489758112,
+      "bits_per_weight": 4.632022506955193
+    },
+    "test": {
+      "prompt_tokens": 4096,
+      "gen_tokens": 128,
+      "context_size": 4224,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "3c3deca0a509c7c44c3db3c0aff569b59912cf00ef8b9af25649b7bc8adc6454",
+      "prompt_word_count": 4046
+    },
+    "results": {
+      "prompt_tps": null,
+      "gen_tps": null,
+      "ttft_ms": null,
+      "load_time_s": null,
+      "peak_memory_gb": null,
+      "avg_power_w": null,
+      "gen_tps_stdev": null,
+      "gen_tps_min": null,
+      "gen_tps_max": null,
+      "gen_tps_variation_pct": null,
+      "prompt_tps_min": null,
+      "prompt_tps_max": null,
+      "prompt_tps_variation_pct": null
+    },
+    "status": "error",
+    "notes": "Fixed prompt tokenized to 4095 tokens, expected 4096\n0.00.067.723 I srv  llama_server: initializing ...\n0.00.067.729 I cmn  common_param: common_params_print_info: verbosity = 3 (adjust with the `-lv N` CLI arg)\n0.00.067.821 I srv  init_listene: The UI is disabled\n0.00.067.822 I srv  init_listene: Use --ui/--no-ui (or deprecated --webui/--no-webui) to enable/disable\n0.00.067.866 W srv  server_setup: security: no API key is set and CORS allows all origins (see [download URL]\n0.00.069.608 I srv    load_model: loading model '~/Library/Caches/LocalAIBench/Mac-Studio/weights/bartowski/google_gemma-3-4b-it-GGUF/71506238f970075ca85125cd749c28b1b0eee84e/Q4_K_M/google_gemma-3-4b-it-Q4_K_M.gguf'\n0.00.128.160 W load: control-looking token:    212 '</s>' was not control-type; this is probably a bug in the model. its type will be overridden\n0.00.220.224 I cmn          init: llama threadpool init, n_threads = 12\n0.00.241.544 I srv    load_model: initializing, n_slots = 1, n_ctx_slot = 4352, kv_unified = 'false'\n0.00.244.711 I srv  server_run_i: model loaded\n0.00.244.747 I srv  server_on_li: listening on unix:///tmp/localai-oygqzqcp/server.sock",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "71506238f970075ca85125cd749c28b1b0eee84e",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private llama-server RSS",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 17.8,
+      "sustained_competing_processes": 0
+    },
+    "last_sample_preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 17.8,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 15.6,
+      "sustained_competing_processes": 0
+    }
+  },
+  "samples": [],
+  "warmup": null,
+  "weights": [
+    {
+      "file": "google_gemma-3-4b-it-Q4_K_M.gguf",
+      "sha256": "4996030242583a40aa151ff93f49ed787ac8c25e4120c3ae4588b2e2a7d1ae94",
+      "bytes": 2489758112
+    }
+  ],
+  "thermal": [
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  ]
+}
