@@ -394,6 +394,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--authorize", action="store_true", help="Show the native macOS administrator dialog if sudo needs it")
+    parser.add_argument("--wait-lock", action="store_true", help="Queue behind the current benchmark before testing 120B")
     parser.add_argument("--variant", action="append", choices=("ollama/MXFP4", "llamacpp/MXFP4", "mlx/MXFP4-Q4", "mlx/MXFP4-Q8"),
                         help="Run this backend/encoding group. Can be repeated; a space-blocked transfer can finish an already staged 120B artifact first.")
     parser.add_argument("--stop-at-hour", type=int, choices=range(24))
@@ -401,7 +402,7 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(75))
     with (ROOT / "results/.lock").open("a") as lock, tempfile.TemporaryDirectory(dir=CACHE) as directory:
         try:
-            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            fcntl.flock(lock, fcntl.LOCK_EX if args.wait_lock else fcntl.LOCK_EX | fcntl.LOCK_NB)
             return run(args, lock, directory)
         except (BlockingIOError, Deferred) as exc:
             event("120B deferred", reason=str(exc))
