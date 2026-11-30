@@ -13,6 +13,83 @@ import run_120b as runner
 
 
 class PairedProfiles(unittest.TestCase):
+    def test_resend_checks_space_then_authorizes_before_waiting_for_gpu(self):
+        variant = {"slug": "gpt-oss-120b", "backend": "ollama", "quant": "MXFP4"}
+        args = Mock(variant=["ollama/MXFP4"], authorize=True, resend_approval=True, wait_lock=True)
+        steps = []
+        guard = Mock(original=0)
+        guard.ensure_ready.side_effect = lambda: steps.append("authorized")
+        with tempfile.TemporaryDirectory() as temp, (Path(temp) / "gpu.lock").open("a") as lock:
+            def space(candidate, *, record):
+                self.assertEqual(candidate, variant)
+                self.assertFalse(record)
+                steps.append("space checked")
+
+            def flock(target, mode):
+                self.assertIn(target, (lock, lock.fileno()))
+                self.assertEqual(mode, runner.fcntl.LOCK_EX)
+                steps.append("waiting for GPU")
+
+            with patch.object(runner, "pending", return_value=[(variant, "wired-57344", [512])]) as pending, \
+                    patch.object(runner, "check_staging_space", side_effect=space), patch.object(runner, "event"), \
+                    patch.object(runner.fcntl, "flock", side_effect=flock):
+                runner.authorize_then_wait(args, lock, guard)
+                pending.assert_called_once_with(args.variant)
+        self.assertEqual(steps, ["space checked", "authorized", "waiting for GPU"])
+
+    def test_resend_without_pending_elevated_work_never_requests_approval(self):
+        variant = {"slug": "gpt-oss-120b", "backend": "ollama", "quant": "MXFP4"}
+        args = Mock(variant=["ollama/MXFP4"])
+        guard = Mock(original=0)
+        with patch.object(runner, "pending", return_value=[(variant, "default", [512])]), \
+                patch.object(runner, "check_staging_space") as space, patch.object(runner, "event"), \
+                patch.object(runner.fcntl, "flock") as flock:
+            with self.assertRaises(runner.Deferred):
+                runner.authorize_then_wait(args, Mock(), guard)
+            space.assert_not_called()
+            guard.ensure_ready.assert_not_called()
+            flock.assert_not_called()
+
+    def test_resend_with_insufficient_space_never_requests_approval_or_waits(self):
+        variant = {"slug": "gpt-oss-120b", "backend": "ollama", "quant": "MXFP4"}
+        args = Mock(variant=["ollama/MXFP4"], authorize=True, resend_approval=True, wait_lock=True)
+        guard = Mock(original=0)
+        with tempfile.TemporaryDirectory() as temp, (Path(temp) / "gpu.lock").open("a") as lock, \
+                patch.object(runner, "pending", return_value=[(variant, "wired-57344", [512])]), \
+                patch.object(runner, "check_staging_space", side_effect=runner.InsufficientStagingSpace("Disk full")), \
+                patch.object(runner, "event"), patch.object(runner.fcntl, "flock") as flock:
+            with self.assertRaises(runner.InsufficientStagingSpace):
+                runner.authorize_then_wait(args, lock, guard)
+            guard.ensure_ready.assert_not_called()
+            flock.assert_not_called()
+
+    def test_idle_guard_preserves_another_actors_limit_when_it_exits(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            state, checked, flag, utility = [folder / f for f in ("state", "checked", "raised", "sysctl")]
+            state.write_text("0\n")
+            utility.write_text("#!/bin/sh\nstate=" + shlex.quote(str(state)) + "\nchecked=" + shlex.quote(str(checked)) +
+                '\nif [ "$1" = "-n" ]; then cat "$state"; touch "$checked"; else echo "${1#*=}" > "$state"; fi\n')
+            utility.chmod(0o700)
+            script = runner.GUARD.replace("/usr/sbin/sysctl", shlex.quote(str(utility)))
+            with subprocess.Popen(["/bin/cat"], stdin=subprocess.PIPE, stdout=subprocess.DEVNULL) as sentinel:
+                proc = subprocess.Popen(["/bin/sh", "-c", script, "test", str(os.getpid()), str(sentinel.pid), str(flag), "0"])
+                try:
+                    deadline = time.monotonic() + 5
+                    while not checked.exists() and proc.poll() is None and time.monotonic() < deadline:
+                        time.sleep(.02)
+                    self.assertTrue(checked.exists())
+                    self.assertIsNone(proc.poll())
+                    state.write_text("57344\n")
+                    sentinel.stdin.close()
+                    sentinel.wait(timeout=5)
+                    self.assertEqual(proc.wait(timeout=5), 0)
+                    self.assertEqual(state.read_text().strip(), "57344")
+                finally:
+                    if proc.poll() is None:
+                        proc.terminate()
+                        proc.wait(timeout=5)
+
     def test_unavailable_disk_has_a_distinct_exit_and_does_not_request_authorization(self):
         variant = {"backend":"ollama","quant":"MXFP4"}
         target = [(variant, "wired-57344", [512])]

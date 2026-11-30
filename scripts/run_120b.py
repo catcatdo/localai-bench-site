@@ -56,10 +56,10 @@ key=iogpu.wired_limit_mb
 alive() { /bin/kill -0 "$owner" 2>/dev/null && /bin/kill -0 "$sentinel" 2>/dev/null; }
 alive || exit 1
 [ "$original" = 0 ] && [ "$(/usr/sbin/sysctl -n "$key")" = "$original" ] || exit 1
-restore() { /usr/sbin/sysctl "$key=$original" >/dev/null; }
+previous=$original
+restore() { if [ "$previous" != "$original" ]; then /usr/sbin/sysctl "$key=$original" >/dev/null; fi; }
 trap restore EXIT
 trap 'exit 1' INT HUP TERM
-previous=$original
 if [ "${5:-}" = notify ]; then
     [ "$(/usr/bin/id -u)" = 0 ] && [ ! -f "$flag" ] && alive || exit 1
     [ "$(LC_ALL=C TZ=UTC0 /bin/ps -p "$owner" -o lstart=)" = "$6" ] || exit 1
@@ -71,6 +71,7 @@ while alive; do
     desired=$original
     if [ -f "$flag" ]; then desired=57344; fi
     if [ "$desired" != "$previous" ]; then
+        if [ "$desired" = 57344 ]; then previous=$desired; fi
         /usr/sbin/sysctl "$key=$desired" >/dev/null
         previous=$desired
     fi
@@ -292,8 +293,17 @@ def timed_profile(command, profile, guard, lock, end):
     return 75
 
 
-def run(args, lock, directory):
-    guard = LimitGuard(directory, args.authorize)
+def authorize_then_wait(args, lock, guard):
+    variant = next((v for v, profile, _ in pending(args.variant) if profile == "wired-57344"), None)
+    if variant is None:
+        raise Deferred("No elevated measurement is pending for the selected artifacts.")
+    check_staging_space(variant, record=False)
+    guard.ensure_ready()
+    fcntl.flock(lock, fcntl.LOCK_EX)
+
+
+def run(args, lock, directory, *, resend=False):
+    guard = LimitGuard(directory, args.authorize or resend)
     schedule = []
     end = None
     if args.stop_at_hour is not None:
@@ -303,6 +313,8 @@ def run(args, lock, directory):
             end += timedelta(days=1)
         schedule = ["--stop-at-hour", str(args.stop_at_hour)]
     try:
+        if resend:
+            authorize_then_wait(args, lock, guard)
         grouped = {}
         authorization_pending = False
         for variant, profile, prompts in pending():
@@ -394,6 +406,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--publish", action="store_true")
     parser.add_argument("--authorize", action="store_true", help="Show the native macOS administrator dialog if sudo needs it")
+    parser.add_argument("--resend-approval", action="store_true",
+                        help="Request approval now, then wait for the GPU without changing its current limit")
     parser.add_argument("--wait-lock", action="store_true", help="Queue behind the current benchmark before testing 120B")
     parser.add_argument("--variant", action="append", choices=("ollama/MXFP4", "llamacpp/MXFP4", "mlx/MXFP4-Q4", "mlx/MXFP4-Q8"),
                         help="Run this backend/encoding group. Can be repeated; a space-blocked transfer can finish an already staged 120B artifact first.")
@@ -402,6 +416,10 @@ def main():
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(75))
     with (ROOT / "results/.lock").open("a") as lock, tempfile.TemporaryDirectory(dir=CACHE) as directory:
         try:
+            if args.resend_approval:
+                with (CACHE / "120b-resend.lock").open("a") as request_lock:
+                    fcntl.flock(request_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    return run(args, lock, directory, resend=True)
             fcntl.flock(lock, fcntl.LOCK_EX if args.wait_lock else fcntl.LOCK_EX | fcntl.LOCK_NB)
             return run(args, lock, directory)
         except (BlockingIOError, Deferred) as exc:
