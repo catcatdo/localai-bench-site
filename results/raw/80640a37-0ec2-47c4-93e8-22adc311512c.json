@@ -1,0 +1,464 @@
+{
+  "record": {
+    "id": "80640a37-0ec2-47c4-93e8-22adc311512c",
+    "timestamp": "2026-12-01T00:23:13.916949+00:00",
+    "device": {
+      "id": "m4-max-64gb",
+      "chip": "M4 Max",
+      "cpu_cores": 16,
+      "gpu_cores": 40,
+      "memory_gb": 64,
+      "os": "macOS 27.2.1",
+      "machine": "Mac Studio",
+      "hardware_identifier": "Mac16,9"
+    },
+    "backend": {
+      "name": "llama.cpp",
+      "version": "1.1.0 (build 12774, commit 171527522)"
+    },
+    "model": {
+      "family": "DeepSeek-R1-Distill",
+      "name": "DeepSeek-R1-Distill-Qwen-14B",
+      "params_b": 14.770033664,
+      "active_params_b": null,
+      "architecture": "dense",
+      "hf_repo": "deepseek-ai/DeepSeek-R1-Distill-Qwen-14B",
+      "id": "deepseek-r1-distill-14b",
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+      "sha256": "0b319bd0572f",
+      "artifact_repo": "bartowski/DeepSeek-R1-Distill-Qwen-14B-GGUF",
+      "revision": "9f5d77d401799416e0702290a691038b44012e0c"
+    },
+    "quant": {
+      "name": "Q4_K_M",
+      "file_size_gb": 8.98811024,
+      "bits_per_weight": 4.868295059831761
+    },
+    "test": {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "context_size": 640,
+      "repeats": 5,
+      "batch": 1,
+      "warmups": 1,
+      "cooldown_s": 30,
+      "temperature": 0,
+      "prompt_recipe": "river-station-v1",
+      "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+      "prompt_word_count": 462
+    },
+    "results": {
+      "prompt_tps": 475.98816351309017,
+      "gen_tps": 48.293655848761,
+      "ttft_ms": null,
+      "load_time_s": 0.5416968340286985,
+      "peak_memory_gb": 9.32347904,
+      "avg_power_w": null,
+      "gen_tps_stdev": 0.03978971404262415,
+      "gen_tps_min": 48.2405494104777,
+      "gen_tps_max": 48.32436225159565,
+      "gen_tps_variation_pct": 0.1099656618451331,
+      "prompt_tps_min": 473.6355226641998,
+      "prompt_tps_max": 476.4403947010895,
+      "prompt_tps_variation_pct": 0.49426456984274564,
+      "prompt_tps_mean": 475.6179154712778,
+      "prompt_tps_stdev": 1.126749500447389,
+      "gen_tps_mean": 48.28346630084565,
+      "load_time_s_mean": 0.5443881418323144,
+      "load_time_s_stdev": 0.007491718419707062,
+      "load_time_s_min": 0.5359280840493739,
+      "load_time_s_max": 0.5557088750647381,
+      "load_time_s_variation_pct": 2.586694282820425,
+      "peak_memory_gb_mean": 9.3235740672,
+      "peak_memory_gb_stdev": 0.0005784967441525729,
+      "peak_memory_gb_min": 9.322971136,
+      "peak_memory_gb_max": 9.324331008,
+      "peak_memory_gb_variation_pct": 0.009137876498076018
+    },
+    "status": "ok",
+    "notes": "",
+    "aggregation": "median",
+    "campaign": "phase2-precision",
+    "protocol": 5,
+    "artifact_revision": "9f5d77d401799416e0702290a691038b44012e0c",
+    "measurement": {
+      "gpu_memory_profile": "default",
+      "wired_limit_mb": 0,
+      "comfyui_before": "running, queue empty",
+      "ollama_models_unloaded": 0,
+      "installed_memory_bytes": 68719476736,
+      "memory": "sampled private llama-server RSS",
+      "power": null,
+      "comfyui_during": "offline"
+    },
+    "preflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 13.0,
+      "sustained_competing_processes": 0
+    },
+    "postflight": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 7.5,
+      "sustained_competing_processes": 0
+    }
+  },
+  "samples": [
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 475.98816351309017,
+      "gen_tps": 48.31599727452123,
+      "ttft_ms": null,
+      "load_time_s": 0.5359280840493739,
+      "peak_memory_gb": 9.322971136,
+      "prompt_word_count": 462,
+      "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+      "native": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 1075.657,
+        "prompt_per_token_ms": 2.100892578125,
+        "prompt_per_second": 475.98816351309017,
+        "predicted_n": 128,
+        "predicted_ms": 2628.529,
+        "predicted_per_token_ms": 20.69707874015748,
+        "predicted_per_second": 48.31599727452123
+      },
+      "conditions_before": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 7.3,
+        "sustained_competing_processes": 0
+      },
+      "conditions_after": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 7.2,
+        "sustained_competing_processes": 0
+      }
+    },
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 476.4403947010895,
+      "gen_tps": 48.2405494104777,
+      "ttft_ms": null,
+      "load_time_s": 0.5413442080607638,
+      "peak_memory_gb": 9.32347904,
+      "prompt_word_count": 462,
+      "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+      "native": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 1074.636,
+        "prompt_per_token_ms": 2.0988984375,
+        "prompt_per_second": 476.4403947010895,
+        "predicted_n": 128,
+        "predicted_ms": 2632.64,
+        "predicted_per_token_ms": 20.729448818897637,
+        "predicted_per_second": 48.2405494104777
+      },
+      "conditions_before": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 6.0,
+        "sustained_competing_processes": 0
+      },
+      "conditions_after": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 6.9,
+        "sustained_competing_processes": 0
+      }
+    },
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 475.9054286680968,
+      "gen_tps": 48.242766718872694,
+      "ttft_ms": null,
+      "load_time_s": 0.5557088750647381,
+      "peak_memory_gb": 9.324331008,
+      "prompt_word_count": 462,
+      "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+      "native": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 1075.844,
+        "prompt_per_token_ms": 2.1012578125,
+        "prompt_per_second": 475.9054286680968,
+        "predicted_n": 128,
+        "predicted_ms": 2632.519,
+        "predicted_per_token_ms": 20.728496062992125,
+        "predicted_per_second": 48.242766718872694
+      },
+      "conditions_before": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 8.3,
+        "sustained_competing_processes": 0
+      },
+      "conditions_after": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 8.3,
+        "sustained_competing_processes": 0
+      }
+    },
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 476.1200678099128,
+      "gen_tps": 48.32436225159565,
+      "ttft_ms": null,
+      "load_time_s": 0.5416968340286985,
+      "peak_memory_gb": 9.323102208,
+      "prompt_word_count": 462,
+      "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+      "native": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 1075.359,
+        "prompt_per_token_ms": 2.100310546875,
+        "prompt_per_second": 476.1200678099128,
+        "predicted_n": 128,
+        "predicted_ms": 2628.074,
+        "predicted_per_token_ms": 20.693496062992125,
+        "predicted_per_second": 48.32436225159565
+      },
+      "conditions_before": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 7.1,
+        "sustained_competing_processes": 0
+      },
+      "conditions_after": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 6.5,
+        "sustained_competing_processes": 0
+      }
+    },
+    {
+      "prompt_tokens": 512,
+      "gen_tokens": 128,
+      "prompt_tps": 473.6355226641998,
+      "gen_tps": 48.293655848761,
+      "ttft_ms": null,
+      "load_time_s": 0.5472627079579979,
+      "peak_memory_gb": 9.323986944,
+      "prompt_word_count": 462,
+      "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+      "native": {
+        "cache_n": 0,
+        "prompt_n": 512,
+        "prompt_ms": 1081.0,
+        "prompt_per_token_ms": 2.111328125,
+        "prompt_per_second": 473.6355226641998,
+        "predicted_n": 128,
+        "predicted_ms": 2629.745,
+        "predicted_per_token_ms": 20.706653543307088,
+        "predicted_per_second": 48.293655848761
+      },
+      "conditions_before": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 7.3,
+        "sustained_competing_processes": 0
+      },
+      "conditions_after": {
+        "power_source": "AC",
+        "low_power_mode": 0,
+        "wired_limit_mb": 0,
+        "metal_recommended_working_set_bytes": 55662788608,
+        "services": {
+          "comfyui": "offline",
+          "ollama": "online, no loaded models",
+          "comfyui_launch_agent": "unloaded",
+          "comfyui_listeners": 0,
+          "comfyui_processes": 0,
+          "private_ollama_loaded_models": 0
+        },
+        "background_cpu_pct": 7.5,
+        "sustained_competing_processes": 0
+      }
+    }
+  ],
+  "warmup": {
+    "prompt_tokens": 512,
+    "gen_tokens": 128,
+    "prompt_tps": 473.48003199689276,
+    "gen_tps": 48.38366186601687,
+    "ttft_ms": null,
+    "load_time_s": 0.6601590829668567,
+    "peak_memory_gb": 9.322233856,
+    "prompt_word_count": 462,
+    "prompt_sha256": "32b5434736ff1c0f6bb2c12563d5970c6a51e86f609c2f6bc2108e0b418f93ad",
+    "native": {
+      "cache_n": 0,
+      "prompt_n": 512,
+      "prompt_ms": 1081.355,
+      "prompt_per_token_ms": 2.112021484375,
+      "prompt_per_second": 473.48003199689276,
+      "predicted_n": 128,
+      "predicted_ms": 2624.853,
+      "predicted_per_token_ms": 20.668133858267716,
+      "predicted_per_second": 48.38366186601687
+    },
+    "conditions_before": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 13.0,
+      "sustained_competing_processes": 0
+    },
+    "conditions_after": {
+      "power_source": "AC",
+      "low_power_mode": 0,
+      "wired_limit_mb": 0,
+      "metal_recommended_working_set_bytes": 55662788608,
+      "services": {
+        "comfyui": "offline",
+        "ollama": "online, no loaded models",
+        "comfyui_launch_agent": "unloaded",
+        "comfyui_listeners": 0,
+        "comfyui_processes": 0,
+        "private_ollama_loaded_models": 0
+      },
+      "background_cpu_pct": 10.5,
+      "sustained_competing_processes": 0
+    }
+  },
+  "weights": [
+    {
+      "file": "DeepSeek-R1-Distill-Qwen-14B-Q4_K_M.gguf",
+      "sha256": "0b319bd0572f2730bfe11cc751defe82045fad5085b4e60591ac2cd2d9633181",
+      "bytes": 8988110240
+    }
+  ],
+  "thermal": [
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded",
+    "Note: No thermal warning level has been recorded\nNote: No performance warning level has been recorded\nNote: No CPU power status has been recorded"
+  ]
+}
