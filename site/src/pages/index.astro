@@ -14,8 +14,23 @@ const faq:[string,string][]=[
 ---
 <Layout measurements={latest} title="Local LLM Hardware Benchmarks & Fit Calculator" desc="Check whether your local LLM fits. Explore first-party on-device benchmarks, model memory estimates and decode speed by hardware, quantization and context." faq={faq}>
 <div class="hero"><div><div class="kicker"><span class="hero-mark"></span>Local LLM calculator</div><h1>Will it run locally?</h1></div><p>Check memory fit and generation speed for your model, runtime and hardware. Start with the test rig or choose your own configuration.</p></div>
+<aside class="relay-card" aria-labelledby="relay-name">
+  <div><h2 id="relay-name">Pocket Relay</h2><p>Bring a KakaoTalk text export into a private workspace. Pick the messages you want to use with your AI.</p></div>
+  <div class="relay-links"><a class="relay-open" href="/pocket/" hreflang="ko">Open workspace <span lang="ko">한국어</span></a><a href="https://github.com/catcatdo/pocket-relay/releases/latest">Desktop downloads</a></div>
+</aside>
 <Calculator {...calculatorProps} client:load/><LargestRun/>
 <section class="block"><div class="section-head"><div><h2>Recent measurements</h2><p>The latest 20 workloads, ordered by total model size.</p></div><a href="/data/">View all data</a></div><RunTable rows={latest.slice(0,20).sort(bySize).slice(0,8)}/></section>
 <section class="block"><div class="section-head"><h2>Models to explore</h2><a href="/models/">Browse models</a></div><div class="index-grid">{names.map(s=>models.find(m=>m.slug===s)).filter(m=>!!m).map(m=><a class="index-card" href={'/models/'+m.slug+'/'}><span>{m.family}</span><strong>{m.name}</strong><small>{m.params_b}B parameters · {m.architecture.toUpperCase()}</small></a>)}</div></section>
 {rig&&<section class="block"><div class="section-head"><h2>On the test bench</h2></div><a class="row-link rowset" href={'/devices/'+rig.id+'/'}><strong>{rig.name}</strong><span>{rig.memory_gb} GB unified memory</span></a></section>}
 </Layout>
+
+<style>
+  .relay-card { display:flex; gap:1rem 2rem; align-items:center; justify-content:space-between; margin:0 0 1.5rem; padding:1.15rem 1.4rem; background:#ebf4ef; border:1px solid #b7cbbf; border-radius:.7rem; color:#203d32; }
+  .relay-card h2 { margin:0 0 .25rem; font-size:1.25rem; }
+  .relay-card p { margin:0; max-width:47rem; font-size:1rem; }
+  .relay-links { display:flex; align-items:center; gap:.8rem; flex-wrap:wrap; }
+  .relay-links a { color:#254535; white-space:nowrap; font-weight:600; }
+  .relay-links .relay-open { background:#254535; color:white; border-radius:.4rem; padding:.55rem .8rem; text-decoration:none; }
+  .relay-open span { font-size:.8rem; font-weight:500; margin-left:.3rem; }
+  @media (max-width: 800px) { .relay-card { align-items:flex-start; flex-direction:column; } }
+</style>

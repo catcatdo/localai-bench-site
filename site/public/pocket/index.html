@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f3">
+  <meta name="description" content="카카오톡 대화 내보내기 파일을 기기에서 읽고, 할 일과 질문을 찾고, 직접 고른 메시지로 AI와 MCP 도구를 사용하세요.">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>Pocket Relay · 카카오톡 대화 작업실</title>
+  <script type="module" crossorigin src="./assets/index-DTbpKQpM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-dEtJ9sQa.css">
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 이동</a>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a href="./" aria-label="Pocket Relay 홈" class="brand"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Pocket Relay</a>
+      <nav aria-label="작업 메뉴">
+        <button id="nav-chat" class="nav-item active" type="button" aria-current="page"><span data-icon="chat"></span>대화 작업실</button>
+        <button id="nav-mcp" class="nav-item" type="button"><span data-icon="plug"></span>연결 도구<span class="nav-count" id="tool-count" hidden></span></button>
+        <button id="nav-settings" class="nav-item" type="button"><span data-icon="settings"></span>AI 설정</button>
+      </nav>
+      <div class="side-bottom"><a id="desktop-link" href="https://github.com/catcatdo/pocket-relay/releases/latest" class="sub-link"><span data-icon="monitor"></span>데스크톱 다운로드<span data-icon="external"></span></a><a href="https://github.com/catcatdo/pocket-relay" class="sub-link"><span data-icon="code"></span>GitHub<span data-icon="external"></span></a></div>
+    </aside>
+    <main id="main">
+      <header class="topbar"><span class="crumb"><span data-icon="grid"></span>작업 공간 <b>/</b> <strong id="breadcrumb">대화 작업실</strong></span><span class="local-indicator"><i></i>로컬 작업 공간</span></header>
+      <div class="page">
+        <section id="chat-page" aria-labelledby="chat-title">
+          <div class="page-head"><div><h1 id="chat-title">대화 작업실</h1><p>카카오톡 대화에서 다시 보고 싶은 내용과 할 일을 찾으세요.</p></div><button type="button" class="secondary" id="open-import"><span data-icon="plus"></span>대화 불러오기</button></div>
+          <div class="work-grid">
+            <div class="main-column">
+              <section id="welcome" class="surface intake" aria-labelledby="welcome-title">
+                <div class="intake-head"><span class="icon-square sage" data-icon="inbox"></span><div><h2 id="welcome-title">카카오톡 대화 가져오기</h2><p>복사한 카톡을 붙여넣거나 내보낸 TXT 파일을 여세요.</p></div></div>
+                <div class="drop-zone" id="drop-zone">
+                  <div class="file-art" aria-hidden="true"><i></i><span data-icon="file"></span><b>TXT</b></div>
+                  <strong>여기에 대화 파일을 놓으세요</strong><small>카카오톡 내보내기 파일 (.txt)</small>
+                  <button type="button" class="primary" id="pick-file"><span data-icon="folder"></span>파일 선택</button>
+                </div>
+                <div class="intake-foot"><button class="text-action" type="button" id="open-paste"><span data-icon="clipboard"></span>텍스트 붙여넣기</button><button class="text-action" type="button" id="load-sample"><span data-icon="play"></span>샘플로 체험</button></div>
+                <p id="native-hint" class="shortcut-hint" hidden>⌘⇧V로 클립보드 가져오기 · 파일 메뉴에서 ⌘⌥⇧K를 켜면 다른 앱에서도 가져올 수 있습니다.</p>
+              </section>
+              <section id="conversation" class="surface conversation" aria-labelledby="conversation-title" hidden>
+                <div class="section-head"><div><h2 id="conversation-title" tabindex="-1">대화 내용</h2><p id="source-meta"></p></div><button type="button" class="text-button" id="clear-chat">비우기</button></div>
+                <div class="filters">
+                  <label class="search"><span data-icon="search"></span><input id="text-filter" type="search" placeholder="내용 검색" aria-label="메시지 내용 검색"></label>
+                  <label><span class="sr-label">참여자</span><select id="speaker-filter"><option value="">참여자 전체</option></select></label>
+                  <details class="date-filter"><summary>날짜 범위</summary><div><label>시작일<input type="date" id="from-date"></label><label>종료일<input type="date" id="to-date"></label></div></details>
+                </div>
+                <div class="selection-bar"><label class="check-line"><input id="select-all" type="checkbox"><span id="select-label">필터 결과 전체 선택</span></label><span id="selection-info"></span></div>
+                <div id="messages" class="messages"></div>
+                <div class="paging"><button type="button" class="text-button" id="prev-page">이전</button><span id="page-info"></span><button type="button" class="text-button" id="next-page">다음</button></div>
+              </section>
+              <p class="feedback" id="chat-status" role="status" aria-live="polite"></p>
+              <details class="guide" id="export-guide"><summary><span data-icon="book"></span>카카오톡에서 대화 내보내기<span data-icon="chevron"></span></summary><p>Mac 앱에서는 ⌘⇧V로 복사한 대화를 가져옵니다. 앱의 파일 메뉴에서 ‘다른 앱에서도 가져오기 단축키 사용’을 켜면 카카오톡에서 복사한 직후 ⌘⌥⇧K를 누를 수 있습니다. 분석할 채팅방의 메뉴 또는 채팅방 설정에서 ‘대화 내용 내보내기’ 혹은 ‘대화 저장’을 선택하세요. 텍스트(.txt)로 저장하면 이곳에서 불러올 수 있습니다. 기기와 카카오톡 버전에 따라 메뉴 위치가 다를 수 있습니다.</p></details>
+            </div>
+            <aside class="analysis-column">
+              <section class="surface analysis" aria-labelledby="analysis-title">
+                <div class="section-head"><h2 id="analysis-title">대화로 할 수 있는 일</h2></div>
+                <button class="feature primary-feature" type="button" id="copy-prompt"><span class="icon-square green" data-icon="clipboard"></span><span><strong>AI에 붙여넣을 대화 복사</strong><small>사용 중인 AI에 바로 붙여넣기</small></span><span data-icon="chevron"></span></button>
+                <button class="feature" type="button" id="followups"><span class="icon-square sage" data-icon="checklist"></span><span><strong>할 일과 질문 찾기</strong><small>기기에서 관련 메시지 추리기</small></span><span data-icon="chevron"></span></button>
+                <button class="feature" type="button" id="ask-ai"><span class="icon-square lilac" data-icon="spark"></span><span><strong>AI에게 물어보기</strong><small>고른 대화로 요약하거나 질문하기</small></span><span data-icon="chevron"></span></button>
+                <button class="feature" type="button" id="send-tools"><span class="icon-square amber" data-icon="plug"></span><span><strong>대화에 도구 사용</strong><small>연결한 MCP 도구에 내용 넣기</small></span><span data-icon="chevron"></span></button>
+              </section>
+              <div class="privacy"><span data-icon="shield"></span><div><strong>이 기기에서 열어요</strong><p>대화는 이 탭의 메모리에 보관합니다. AI나 외부 도구로 보낼 내용은 실행 전에 확인합니다.</p></div></div>
+              <section class="surface output" id="chat-output" hidden><div class="section-head"><h2 tabindex="-1" id="output-title">결과</h2><button type="button" class="text-button" id="copy-output">복사</button></div><div id="output-content"></div><p class="feedback" id="copy-status" role="status"></p></section>
+            </aside>
+          </div>
+        </section>
+
+        <section id="tools-page" aria-labelledby="tools-title" hidden>
+          <div class="page-head"><div><h1 id="tools-title">연결 도구</h1><p>MCP 서버를 연결해 제공하는 도구를 직접 실행하세요.</p></div></div>
+          <div class="work-grid">
+            <div class="main-column">
+              <section class="surface panel"><div class="section-head"><h2>서버 연결</h2><button type="button" id="disconnect" class="text-button" hidden>연결 해제</button></div>
+                <p id="connection-state" class="connection-state">연결된 서버 없음</p>
+                <button type="button" class="secondary" id="demo-connect"><span data-icon="clock"></span>시간 도구로 연결 체험</button>
+                <form id="connect-form" class="split"><label for="server-url">MCP 서버 주소</label><input id="server-url" type="url" inputmode="url" placeholder="https://example.com/mcp" autocomplete="off" spellcheck="false" autocapitalize="none" required><p class="field-help">브라우저 연결(CORS)을 허용한 Streamable HTTP 주소를 입력하세요.</p>
+                  <details><summary>인증 토큰 입력 <small>선택</small></summary><label for="server-token">Bearer 토큰</label><input id="server-token" type="password" autocomplete="off" spellcheck="false"><p class="field-help">입력한 서버에만 전송됩니다.</p></details>
+                  <button class="primary" id="connect-submit" type="submit"><span data-icon="plug"></span>서버 연결</button>
+                </form><p class="feedback" id="connect-status" role="status"></p>
+              </section>
+              <section id="tool-editor" class="surface panel" hidden><div class="section-head"><div><h2 id="tool-name" tabindex="-1">도구 입력</h2><p id="tool-desc"></p></div></div>
+                <p id="tool-scope" class="field-help"></p>
+                <form id="tool-form"><div id="tool-fields"></div><p class="feedback" id="tool-error" role="status"></p><button class="primary" type="submit">실행 내용 확인</button></form>
+              </section>
+            </div>
+            <aside class="analysis-column">
+              <section class="surface panel"><div class="section-head"><h2>사용할 수 있는 도구</h2></div><div id="tools-list"><p class="muted">서버를 연결하면 도구가 표시됩니다.</p></div></section>
+              <section class="surface panel" id="tool-output" hidden><h2 tabindex="-1" id="tool-result-title">도구 실행 결과</h2><pre id="tool-result"></pre></section>
+            </aside>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <input id="file-input" type="file" accept=".txt,text/plain" hidden>
+  <dialog id="import-dialog" aria-labelledby="import-title">
+    <div class="dialog-head"><h2 id="import-title">대화 불러오기</h2><button type="button" class="icon-button" data-close="import-dialog" aria-label="닫기"><span data-icon="close"></span></button></div>
+    <div class="import-buttons"><button type="button" class="secondary" id="pick-another"><span data-icon="folder"></span>파일 선택</button><button type="button" class="secondary" id="read-clipboard"><span data-icon="clipboard"></span>클립보드 읽기</button></div>
+    <form id="paste-form"><label for="paste-input">대화 원문</label><textarea id="paste-input" rows="7" placeholder="복사한 카카오톡 대화 내용을 붙여넣으세요." required></textarea><p class="field-help">새 대화를 열면 현재 열어 둔 대화와 분석 결과가 교체됩니다.</p><button class="primary" type="submit">대화 열기</button></form>
+    <p class="feedback" id="import-status" role="status"></p>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <div class="dialog-head"><h2 id="settings-title">AI 설정</h2><button class="icon-button" data-close="settings-dialog" type="button" aria-label="닫기"><span data-icon="close"></span></button></div>
+    <p>Gemini를 사용하려면 개인 Google AI API 키를 입력하세요. 키는 이 탭의 메모리에만 보관되며, 사용량은 본인 계정에 적용됩니다.</p>
+    <form id="ai-settings-form"><label for="api-key">Gemini API 키</label><input id="api-key" type="password" autocomplete="off" spellcheck="false" required><div class="actions"><button class="primary" type="submit">이 탭에서 사용</button><button type="button" id="clear-key" class="secondary" hidden>키 지우기</button></div></form>
+    <p class="feedback" id="key-status" role="status"></p>
+  </dialog>
+  <dialog id="ask-dialog" aria-labelledby="ask-title">
+    <div class="dialog-head"><h2 id="ask-title">AI에게 물어보기</h2><button class="icon-button" data-close="ask-dialog" type="button" aria-label="닫기"><span data-icon="close"></span></button></div>
+    <form id="question-form"><label for="question">질문</label><textarea id="question" placeholder="다음 회의 전에 무엇을 준비해야 해?" rows="3" required></textarea><p class="field-help" id="ask-scope"></p><button class="primary" id="question-next" type="submit">전송 내용 확인</button></form>
+    <p class="feedback" id="ask-status" role="status"></p>
+  </dialog>
+  <dialog id="review-dialog" aria-labelledby="review-title">
+    <div class="dialog-head"><h2 id="review-title">실행 전 확인</h2><button class="icon-button" data-close="review-dialog" type="button" aria-label="닫기"><span data-icon="close"></span></button></div>
+    <p id="review-intro"></p><pre id="review-data"></pre>
+    <div class="actions"><button class="primary" type="button" id="run-now">실행</button><button class="secondary" type="button" data-close="review-dialog">취소</button></div>
+    <p class="feedback" id="run-status" role="status"></p>
+  </dialog>
+  <noscript><p>작업 공간을 사용하려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+</body>
+</html>

@@ -8,7 +8,7 @@ const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8'
 
 function sourceDate(pathname) {
   const name = pathname || 'index';
-  const sources = [`src/pages/${name}.astro`, `src/pages/${name}/index.astro`];
+  const sources = [`src/pages/${name}.astro`, `src/pages/${name}/index.astro`, `public/${name}/index.html`];
   const source = sources.find(path => existsSync(fileURLToPath(new URL(path, root))));
   if (!source) throw new Error(`Missing lastmod source for /${pathname}`);
   // A shallow boundary can appear to have changed every file in the checkout.
@@ -30,7 +30,7 @@ export default function sitemap() {
       'astro:config:done': ({ config }) => { site = config.site; },
       'astro:build:done': async ({ pages, dir }) => {
         const urls = [];
-        for (const { pathname } of pages) {
+        for (const { pathname } of [...pages, { pathname: 'pocket/' }]) {
           const relative = pathname.replace(/^\/+|\/+$/g, '');
           if (relative === '404' || relative === '404.html') continue;
           const file = new URL(relative ? relative + '/index.html' : 'index.html', dir);
