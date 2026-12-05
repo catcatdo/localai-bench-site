@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f6f7f3">
-  <meta name="description" content="카카오톡 대화 내보내기 파일을 기기에서 읽고, 할 일과 질문을 찾고, 직접 고른 메시지로 AI와 MCP 도구를 사용하세요.">
+  <meta name="description" content="여러 카카오톡 채팅방을 기기에서 함께 검색하고, 할 일과 질문을 찾고, 직접 고른 메시지로 AI와 MCP 도구를 사용하세요.">
   <link rel="icon" href="./icon.svg" type="image/svg+xml">
   <link rel="manifest" href="./manifest.webmanifest">
   <title>Pocket Relay · 카카오톡 대화 작업실</title>
-  <script type="module" crossorigin src="./assets/index-DTbpKQpM.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-dEtJ9sQa.css">
+  <script type="module" crossorigin src="./assets/index-CQO3D5rg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BHGcAR7P.css">
 </head>
 <body>
   <a class="skip" href="#main">본문으로 이동</a>
@@ -27,21 +27,27 @@
       <header class="topbar"><span class="crumb"><span data-icon="grid"></span>작업 공간 <b>/</b> <strong id="breadcrumb">대화 작업실</strong></span><span class="local-indicator"><i></i>로컬 작업 공간</span></header>
       <div class="page">
         <section id="chat-page" aria-labelledby="chat-title">
-          <div class="page-head"><div><h1 id="chat-title">대화 작업실</h1><p>카카오톡 대화에서 다시 보고 싶은 내용과 할 일을 찾으세요.</p></div><button type="button" class="secondary" id="open-import"><span data-icon="plus"></span>대화 불러오기</button></div>
+          <div class="page-head"><div><h1 id="chat-title">대화 작업실</h1><p>여러 채팅방에서 다시 보고 싶은 내용과 할 일을 찾으세요.</p></div><button type="button" class="secondary" id="open-import"><span data-icon="plus"></span>채팅방 추가</button></div>
+          <section id="capture-panel" class="surface capture-panel" aria-labelledby="capture-title" hidden>
+            <span class="icon-square sage" data-icon="chat"></span>
+            <div><h2 id="capture-title">열린 카톡방 가져오기</h2><p id="capture-help"></p><p class="feedback" id="capture-status" role="status"></p></div>
+            <button type="button" class="secondary" id="capture-toggle" hidden>단축키 켜기</button>
+            <a class="secondary" id="capture-download" href="https://github.com/catcatdo/pocket-relay/releases/latest" hidden>데스크톱 다운로드</a>
+          </section>
           <div class="work-grid">
             <div class="main-column">
               <section id="welcome" class="surface intake" aria-labelledby="welcome-title">
-                <div class="intake-head"><span class="icon-square sage" data-icon="inbox"></span><div><h2 id="welcome-title">카카오톡 대화 가져오기</h2><p>복사한 카톡을 붙여넣거나 내보낸 TXT 파일을 여세요.</p></div></div>
+                <div class="intake-head"><span class="icon-square sage" data-icon="inbox"></span><div><h2 id="welcome-title">카카오톡 대화 가져오기</h2><p>여러 채팅방의 파일을 한꺼번에 열거나 복사한 대화를 붙여넣으세요.</p></div></div>
                 <div class="drop-zone" id="drop-zone">
                   <div class="file-art" aria-hidden="true"><i></i><span data-icon="file"></span><b>TXT</b></div>
-                  <strong>여기에 대화 파일을 놓으세요</strong><small>카카오톡 내보내기 파일 (.txt)</small>
+                  <strong>여기에 대화 파일을 놓으세요</strong><small>카카오톡 내보내기 파일 (.txt, .csv) · 여러 개 선택 가능</small>
                   <button type="button" class="primary" id="pick-file"><span data-icon="folder"></span>파일 선택</button>
                 </div>
                 <div class="intake-foot"><button class="text-action" type="button" id="open-paste"><span data-icon="clipboard"></span>텍스트 붙여넣기</button><button class="text-action" type="button" id="load-sample"><span data-icon="play"></span>샘플로 체험</button></div>
-                <p id="native-hint" class="shortcut-hint" hidden>⌘⇧V로 클립보드 가져오기 · 파일 메뉴에서 ⌘⌥⇧K를 켜면 다른 앱에서도 가져올 수 있습니다.</p>
               </section>
               <section id="conversation" class="surface conversation" aria-labelledby="conversation-title" hidden>
-                <div class="section-head"><div><h2 id="conversation-title" tabindex="-1">대화 내용</h2><p id="source-meta"></p></div><button type="button" class="text-button" id="clear-chat">비우기</button></div>
+                <div class="section-head"><div><h2 id="conversation-title" tabindex="-1">대화 내용</h2><p id="source-meta"></p></div><button type="button" class="text-button" id="clear-chat">이 방 닫기</button></div>
+                <label class="room-picker" for="room-filter"><span>가져온 채팅방</span><select id="room-filter"></select></label>
                 <div class="filters">
                   <label class="search"><span data-icon="search"></span><input id="text-filter" type="search" placeholder="내용 검색" aria-label="메시지 내용 검색"></label>
                   <label><span class="sr-label">참여자</span><select id="speaker-filter"><option value="">참여자 전체</option></select></label>
@@ -52,7 +58,7 @@
                 <div class="paging"><button type="button" class="text-button" id="prev-page">이전</button><span id="page-info"></span><button type="button" class="text-button" id="next-page">다음</button></div>
               </section>
               <p class="feedback" id="chat-status" role="status" aria-live="polite"></p>
-              <details class="guide" id="export-guide"><summary><span data-icon="book"></span>카카오톡에서 대화 내보내기<span data-icon="chevron"></span></summary><p>Mac 앱에서는 ⌘⇧V로 복사한 대화를 가져옵니다. 앱의 파일 메뉴에서 ‘다른 앱에서도 가져오기 단축키 사용’을 켜면 카카오톡에서 복사한 직후 ⌘⌥⇧K를 누를 수 있습니다. 분석할 채팅방의 메뉴 또는 채팅방 설정에서 ‘대화 내용 내보내기’ 혹은 ‘대화 저장’을 선택하세요. 텍스트(.txt)로 저장하면 이곳에서 불러올 수 있습니다. 기기와 카카오톡 버전에 따라 메뉴 위치가 다를 수 있습니다.</p></details>
+              <details class="guide" id="export-guide"><summary><span data-icon="book"></span>대화 파일로 여러 방 가져오기<span data-icon="chevron"></span></summary><p>카카오톡에서 원하는 채팅방을 열고 메뉴 또는 채팅방 설정에서 ‘대화 내용 내보내기’나 ‘대화 내용 저장’을 선택하세요. 저장한 TXT 또는 CSV 파일을 함께 선택하거나 이 창에 끌어 놓으면 방별로 추가됩니다. ‘가져온 채팅방’에서 한 방을 고르거나 모든 방을 함께 검색할 수 있습니다.</p></details>
             </div>
             <aside class="analysis-column">
               <section class="surface analysis" aria-labelledby="analysis-title">
@@ -94,11 +100,11 @@
       </div>
     </main>
   </div>
-  <input id="file-input" type="file" accept=".txt,text/plain" hidden>
+  <input id="file-input" type="file" accept=".txt,.csv,text/plain,text/csv" multiple hidden>
   <dialog id="import-dialog" aria-labelledby="import-title">
-    <div class="dialog-head"><h2 id="import-title">대화 불러오기</h2><button type="button" class="icon-button" data-close="import-dialog" aria-label="닫기"><span data-icon="close"></span></button></div>
+    <div class="dialog-head"><h2 id="import-title">채팅방 추가</h2><button type="button" class="icon-button" data-close="import-dialog" aria-label="닫기"><span data-icon="close"></span></button></div>
     <div class="import-buttons"><button type="button" class="secondary" id="pick-another"><span data-icon="folder"></span>파일 선택</button><button type="button" class="secondary" id="read-clipboard"><span data-icon="clipboard"></span>클립보드 읽기</button></div>
-    <form id="paste-form"><label for="paste-input">대화 원문</label><textarea id="paste-input" rows="7" placeholder="복사한 카카오톡 대화 내용을 붙여넣으세요." required></textarea><p class="field-help">새 대화를 열면 현재 열어 둔 대화와 분석 결과가 교체됩니다.</p><button class="primary" type="submit">대화 열기</button></form>
+    <form id="paste-form"><label for="paste-name">채팅방 이름 <small>선택</small></label><input id="paste-name" type="text" maxlength="180" placeholder="예: 가족 단톡방"><label for="paste-input">대화 원문</label><textarea id="paste-input" rows="7" placeholder="복사한 카카오톡 대화 내용을 붙여넣으세요." required></textarea><p class="field-help">붙여넣은 대화를 새 방으로 추가합니다. 추가한 방은 이 창을 닫을 때까지 함께 볼 수 있습니다.</p><button class="primary" type="submit">대화 열기</button></form>
     <p class="feedback" id="import-status" role="status"></p>
   </dialog>
   <dialog id="settings-dialog" aria-labelledby="settings-title">
